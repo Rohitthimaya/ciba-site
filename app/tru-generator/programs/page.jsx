@@ -132,9 +132,8 @@ export default function TruGeneratorProgramsPage() {
       <div className="row">
         <div className="medium-8 columns">
           <p>
-            Four programs share one calendar in 2027. Drop into a workshop, book office hours,
-            practise for a job, or join a cohort if you already have a venture. Dates and times
-            for each session are on the calendar.
+            TRU Generator offers four programs in 2027. Drop into a workshop, book office hours,
+            practise for a job, or join a cohort if you already have a venture.
           </p>
           {PROGRAMS.map((program) => (
             <article className="program-block" id={program.id} key={program.id}>
@@ -156,11 +155,6 @@ export default function TruGeneratorProgramsPage() {
                 <strong>Your next step. </strong>
                 {program.next}
               </p>
-              <p>
-                <a className="button tealbg nomargin" href="/tru-generator#calendar">
-                  See the calendar
-                </a>
-              </p>
             </article>
           ))}
           <p>
@@ -176,11 +170,6 @@ export default function TruGeneratorProgramsPage() {
                 {program.title}
               </a>
             ))}
-            <p>
-              <a className="button tealbg nomargin" href="/tru-generator#calendar">
-                See the calendar
-              </a>
-            </p>
           </div>
         </div>
       </div>
