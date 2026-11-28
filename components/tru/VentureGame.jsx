@@ -278,7 +278,7 @@ const FLOOR_W = 110;
 const FLOOR_H = 26;
 const BASE_H = 14;
 
-export default function VentureGame({ email = "hello@acceleratebusiness.ca" }) {
+export default function VentureGame({ contactHref = "/tru-generator/contact" }) {
   const [round, setRound] = useState(0);
   const [stats, setStats] = useState(START);
   const [floors, setFloors] = useState([]); // tone per completed round
@@ -500,7 +500,7 @@ export default function VentureGame({ email = "hello@acceleratebusiness.ca" }) {
             </p>
             <div className="vg-actions">
               <button type="button" className="vg-btn" onClick={restart}>Try again</button>
-              <a className="vg-btn vg-btn--gold" href={`mailto:${email}?subject=Help%20me%20extend%20my%20runway`}>
+              <a className="vg-btn vg-btn--gold" href={contactHref}>
                 Talk to a real mentor
               </a>
             </div>
@@ -517,7 +517,7 @@ export default function VentureGame({ email = "hello@acceleratebusiness.ca" }) {
             </p>
             <div className="vg-actions">
               <button type="button" className="vg-btn" onClick={restart}>Play again</button>
-              <a className="vg-btn vg-btn--gold" href={`mailto:${email}?subject=Let%27s%20build%20my%20venture%20for%20real`}>
+              <a className="vg-btn vg-btn--gold" href={contactHref}>
                 Build it for real — contact us
               </a>
             </div>

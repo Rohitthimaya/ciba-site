@@ -69,7 +69,7 @@ export default async function TruGeneratorPage() {
           watch your headquarters grow, and keep an eye on the runway — then come build the real
           thing with us.
         </p>
-        <VentureGame email="hello@acceleratebusiness.ca" />
+        <VentureGame />
       </section>
 
       <hr className="spacer" />

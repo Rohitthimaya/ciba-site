@@ -588,15 +588,6 @@
   background: #ffcd00;
   color: #243238;
 }
-/* tru-port.css decorates every contentArea mailto link with a blue colour and an
-   envelope glyph; the game's CTA buttons opt back out at higher specificity. */
-.tru .contentArea .vg .vg-actions a[href^="mailto:"]:not(.button) {
-  color: #fff !important;
-}
-.tru .contentArea .vg .vg-actions a.vg-btn--gold[href^="mailto:"]:not(.button) {
-  color: #243238 !important;
-}
-.tru .contentArea .vg .vg-actions a[href^="mailto:"]:not(.button):after,
 .tru .contentArea a.vg-btn:after {
   content: none;
 }
