@@ -35,7 +35,7 @@ function programFromDraft(draft) {
   };
 }
 
-export default function ProgramBoard({ initial, writable }) {
+export default function ProgramBoard({ initial, siteUrl, writable }) {
   const [content, setContent] = useState(initial);
   const [editing, setEditing] = useState(null);
   const [draft, setDraft] = useState(null);
@@ -56,22 +56,6 @@ export default function ProgramBoard({ initial, writable }) {
     return json.content;
   }
 
-  async function savePage(event) {
-    event.preventDefault();
-    if (!writable) return;
-    setSaving(true);
-    setError("");
-    setNotice("");
-    try {
-      await persist(content);
-      setNotice("Saved. The public Programs page uses this copy.");
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSaving(false);
-    }
-  }
-
   function edit(program) {
     setEditing(program.id);
     setDraft(draftFrom(program));
@@ -88,6 +72,24 @@ export default function ProgramBoard({ initial, writable }) {
       ...current,
       sections: current.sections.map((section, i) => (i === index ? { ...section, [key]: value } : section)),
     }));
+  }
+
+  function addSection() {
+    setDraft((current) => ({
+      ...current,
+      sections: [...current.sections, { heading: "", itemsText: "" }],
+    }));
+  }
+
+  function removeSection(index) {
+    setDraft((current) => ({
+      ...current,
+      sections: current.sections.filter((_, i) => i !== index),
+    }));
+  }
+
+  function pageHref(id) {
+    return `${siteUrl}/tru-generator/programs/${id}`;
   }
 
   async function saveProgram(event) {
@@ -151,36 +153,39 @@ export default function ProgramBoard({ initial, writable }) {
     }
   }
 
+  async function clearVideo() {
+    if (!draft || !writable) return;
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      const nextDraft = { ...draft, videoUrl: "" };
+      setDraft(nextDraft);
+      const next = {
+        ...content,
+        programs: content.programs.map((program) =>
+          program.id === draft.id ? programFromDraft(nextDraft) : program,
+        ),
+      };
+      await persist(next);
+      setNotice("Video removed from the public page.");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <>
-      <form className="form card" onSubmit={savePage}>
-        <h3 style={{ marginTop: 0 }}>Page</h3>
-        {error && !draft && <div className="alert alert--error">{error}</div>}
-        {notice && !draft && <div className="alert alert--ok">{notice}</div>}
-        <label>
-          Introduction
-          <textarea disabled={!writable} value={content.intro} onChange={(event) => setContent({ ...content, intro: event.target.value })} />
-        </label>
-        <label>
-          Closing note
-          <textarea disabled={!writable} value={content.closing} onChange={(event) => setContent({ ...content, closing: event.target.value })} />
-        </label>
-        {writable && (
-          <div className="form__actions">
-            <button className="btn btn--primary" type="submit" disabled={saving}>
-              {saving && !draft ? "Saving…" : "Save page"}
-            </button>
-          </div>
-        )}
-      </form>
-
-      <div className="table-wrap" style={{ marginTop: "1rem" }}>
+      <div className="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Program</th>
               <th>Schedule</th>
               <th>Video</th>
+              <th>Page</th>
               <th></th>
             </tr>
           </thead>
@@ -190,6 +195,11 @@ export default function ProgramBoard({ initial, writable }) {
                 <td>{program.title}</td>
                 <td>{program.schedule || "—"}</td>
                 <td>{program.videoUrl ? "Yes" : "—"}</td>
+                <td>
+                  <a className="btn btn--ghost btn--sm" href={pageHref(program.id)} target="_blank" rel="noreferrer">
+                    View
+                  </a>
+                </td>
                 <td>
                   <button type="button" className="btn btn--ghost btn--sm" onClick={() => edit(program)}>
                     Edit
@@ -205,16 +215,21 @@ export default function ProgramBoard({ initial, writable }) {
         <form className="form card session-editor" onSubmit={saveProgram} style={{ marginTop: "1rem" }}>
           <div className="toolbar">
             <h3 style={{ margin: 0 }}>Edit program</h3>
-            <button
-              type="button"
-              className="btn btn--ghost btn--sm"
-              onClick={() => {
-                setEditing(null);
-                setDraft(null);
-              }}
-            >
-              Close
-            </button>
+            <div style={{ display: "flex", gap: "0.5rem" }}>
+              <a className="btn btn--ghost btn--sm" href={pageHref(draft.id)} target="_blank" rel="noreferrer">
+                View page
+              </a>
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                onClick={() => {
+                  setEditing(null);
+                  setDraft(null);
+                }}
+              >
+                Close
+              </button>
+            </div>
           </div>
           {error && <div className="alert alert--error">{error}</div>}
           {notice && <div className="alert alert--ok">{notice}</div>}
@@ -232,6 +247,14 @@ export default function ProgramBoard({ initial, writable }) {
           </label>
           {draft.sections.map((section, index) => (
             <div key={`${draft.id}-section-${index}`} className="card">
+              <div className="toolbar">
+                <strong>Section {index + 1}</strong>
+                {writable && (
+                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => removeSection(index)}>
+                    Remove section
+                  </button>
+                )}
+              </div>
               <label>
                 Section heading
                 <input disabled={!writable} value={section.heading} onChange={(event) => setSection(index, "heading", event.target.value)} />
@@ -242,6 +265,13 @@ export default function ProgramBoard({ initial, writable }) {
               </label>
             </div>
           ))}
+          {writable && (
+            <div>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={addSection}>
+                Add section
+              </button>
+            </div>
+          )}
           <label>
             Note
             <textarea disabled={!writable} value={draft.note} onChange={(event) => setField("note", event.target.value)} />
@@ -256,6 +286,13 @@ export default function ProgramBoard({ initial, writable }) {
           </label>
           {draft.videoUrl && (
             <video src={draft.videoUrl} controls playsInline preload="metadata" style={{ width: "100%", maxWidth: 420, borderRadius: 8 }} />
+          )}
+          {writable && draft.videoUrl && (
+            <div>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={clearVideo} disabled={saving || uploading}>
+                Remove video
+              </button>
+            </div>
           )}
           {writable && (
             <div className="form__actions">

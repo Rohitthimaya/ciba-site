@@ -16,17 +16,21 @@ export default async function GeneratorProgramsPage() {
   const content = data?.value?.programs
     ? data.value
     : { intro: "", closing: "", programs: [] };
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
   return (
     <>
       <div className="toolbar">
         <h2>Programs</h2>
+        <a className="btn btn--ghost btn--sm" href={`${siteUrl}/tru-generator/programs`} target="_blank" rel="noreferrer">
+          View programs page
+        </a>
       </div>
       <p className="hint" style={{ marginTop: 0 }}>
-        Edit the public Programs page. A saved change shows the next time someone opens that page.
+        Edit each program. A saved change shows the next time someone opens that page.
       </p>
       {error && <div className="alert alert--error">{error.message}</div>}
-      <ProgramBoard initial={content} writable={canWriteContent(profile.role)} />
+      <ProgramBoard initial={content} siteUrl={siteUrl} writable={canWriteContent(profile.role)} />
     </>
   );
 }

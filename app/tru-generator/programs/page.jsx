@@ -1,3 +1,4 @@
+import Link from "next/link";
 import TruShell from "@/components/tru/TruShell";
 import { findImage } from "@/lib/serverImages";
 import { getSiteSettings } from "@/lib/cms";
@@ -31,42 +32,22 @@ export default async function TruGeneratorProgramsPage() {
       <div className="row">
         <div className="columns">
           <p>{content.intro}</p>
-          <nav className="program-jump" aria-label="Programs">
-            {content.programs.map((program) => (
-              <a key={program.id} href={`#${program.id}`}>
-                {program.title}
-              </a>
-            ))}
-          </nav>
           {content.programs.map((program) => (
             <article
-              className={program.videoUrl ? "program-block program-block--with-video" : "program-block"}
-              id={program.id}
+              className={program.videoUrl ? "program-block program-split" : "program-block"}
               key={program.id}
             >
-              <div className="program-block__body">
-                <h3>{program.title}</h3>
+              <div className="program-split__copy">
+                <h3>
+                  <Link href={`/tru-generator/programs/${program.id}`}>{program.title}</Link>
+                </h3>
                 {program.schedule && <p className="program-kicker">{program.schedule}</p>}
-                {program.summary && <p>{program.summary}</p>}
-                {program.sections.map((section) => (
-                  <div key={section.heading}>
-                    {section.heading && <h4>{section.heading}</h4>}
-                    {section.items.length > 0 && (
-                      <ul>
-                        {section.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                ))}
-                {program.note && <p>{program.note}</p>}
-                {program.next && (
-                  <p>
-                    <strong>Your next step. </strong>
-                    {program.next}
-                  </p>
-                )}
+                {program.summary && <p className="program-teaser">{program.summary}</p>}
+                <p className="program-more">
+                  <Link className="button tealbg" href={`/tru-generator/programs/${program.id}`}>
+                    Read more
+                  </Link>
+                </p>
               </div>
               {program.videoUrl && (
                 <figure className="program-video">
