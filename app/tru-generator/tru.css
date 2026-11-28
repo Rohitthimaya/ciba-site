@@ -165,8 +165,41 @@
 
 /* Anchor targets used by the section menu */
 .tru #calendar,
-.tru #mentorship {
+.tru #mentorship,
+.tru .program-block {
   scroll-margin-top: 1.5rem;
+}
+
+.tru .program-block {
+  margin: 0 0 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #ccc;
+}
+.tru .program-block:first-of-type {
+  padding-top: 0.25rem;
+  border-top: 0;
+}
+.tru .program-block h3 {
+  margin-bottom: 0.35rem;
+}
+.tru .program-kicker {
+  margin: 0 0 0.85rem;
+  color: #007b81;
+  font-weight: 700;
+}
+.tru .program-block h4 {
+  margin-bottom: 0.4rem;
+}
+.tru .program-block ul {
+  margin: 0 0 1rem 1.15rem;
+}
+.tru .program-block li + li {
+  margin-top: 0.35rem;
+}
+.tru .program-jump a {
+  display: block;
+  margin: 0.35rem 0;
+  font-weight: 700;
 }
 
 /* ---------------------------------------------------------------------------

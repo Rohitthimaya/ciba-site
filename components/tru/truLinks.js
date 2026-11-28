@@ -10,7 +10,7 @@ export const GENERATOR_CONTACT_FORM = "https://www.tru.ca/forms/generator/contac
 export const SECTION_NAV = [
   { key: "home", label: "TRU Generator", href: "/tru-generator" },
   { key: "events", label: "Events", href: "/tru-generator#calendar" },
-  { key: "mentorship", label: "Mentorship", href: "/tru-generator#mentorship" },
+  { key: "programs", label: "Programs", href: "/tru-generator/programs" },
   { key: "contact", label: "Contact Us", href: GENERATOR_CONTACT_FORM },
   { key: "resources", label: "Resources", href: "/tru-generator/resources" },
 ];
