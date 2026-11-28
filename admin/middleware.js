@@ -39,6 +39,9 @@ export async function middleware(request) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
+  if (/^\/(news|events|people|partners|programs|faqs|media|settings|users)(\/|$)/.test(path)) {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
   const isLogin = path.startsWith("/login");
   const isAuthCallback = path.startsWith("/auth");
 

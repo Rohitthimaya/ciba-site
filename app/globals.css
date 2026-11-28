@@ -65,6 +65,9 @@ h3 { font-size: 1.35rem; }
 .btn--lg { padding: 0.9rem 2rem; font-size: 1rem; }
 
 /* ============ Navbar ============ */
+@media print {
+  .nav-wrap { display: none !important; }
+}
 .nav-wrap {
   position: fixed;
   top: 16px;

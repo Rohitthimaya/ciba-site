@@ -24,7 +24,7 @@ export default function AdminShell({ profile, children }) {
       <aside className="sidebar">
         <div className="sidebar__brand">
           <strong>CIBA Admin</strong>
-          <span>Content &amp; operations</span>
+          <span>Calendar</span>
         </div>
         <nav className="sidebar__nav">
           {links.map((l) => {

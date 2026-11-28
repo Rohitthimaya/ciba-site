@@ -73,7 +73,7 @@ export default function LoginClient() {
     <div className="login-page">
       <div className="login-card">
         <h1>CIBA Admin</h1>
-        <p>Sign in to manage news, events, people, and site content.</p>
+        <p>Sign in to drop a program document onto the calendar.</p>
 
         {setup && (
           <div className="alert alert--info">

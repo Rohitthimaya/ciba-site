@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   eventEnd,
   eventStart,
@@ -77,10 +78,6 @@ function formatTime(date) {
   const hour = date.getHours();
   const minutes = String(date.getMinutes()).padStart(2, "0");
   return `${hour % 12 || 12}:${minutes} ${hour < 12 ? "a.m." : "p.m."}`;
-}
-
-function formatShortDate(date) {
-  return `${MONTHS[date.getMonth()].slice(0, 3)} ${date.getDate()}`;
 }
 
 function formatRangeLabel(view, cursor) {
@@ -220,14 +217,22 @@ function DayList({ cursor, events }) {
               </span>
             )}
           </div>
-          <h4>{e.title}</h4>
+          <h4>
+            <Link href={`/tru-generator/events/${e.id}`}>{e.title}</Link>
+          </h4>
+          {e.program && <p className="gcal-card__loc">{e.program}</p>}
           {e.description && <p>{e.description}</p>}
           {e.location && <p className="gcal-card__loc">{e.location}</p>}
-          {e.registerUrl && (
-            <a className="button tealbg gcal-card__cta" href={e.registerUrl}>
-              Register
-            </a>
-          )}
+          <p className="gcal-card__actions">
+            <Link className="button tealbg gcal-card__cta" href={`/tru-generator/events/${e.id}`}>
+              Details and poster
+            </Link>
+            {e.tag !== "Deadline" && (
+              <Link className="button gcal-card__cta" href={`/tru-generator/events/${e.id}#register`}>
+                Register
+              </Link>
+            )}
+          </p>
         </article>
       ))}
     </div>
@@ -301,7 +306,7 @@ export default function GenCalendar({ events = [], renderedAt }) {
   const [view, setView] = useState("month");
   const [picked, setCursor] = useState(null); // the date the visitor moved to, if any
   const cursor = picked ?? today;
-  const upcoming = useMemo(() => getUpcomingEvents(events, 6, now), [events, now]);
+  const upcoming = useMemo(() => getUpcomingEvents(events, 5, now), [events, now]);
 
   const label = formatRangeLabel(view, cursor);
 
@@ -391,23 +396,25 @@ export default function GenCalendar({ events = [], renderedAt }) {
           <h4 className="altHead">Upcoming events</h4>
           {upcoming.length === 0 && <p className="gcal-empty">No upcoming events.</p>}
           <ul className="gcal-upcoming">
-            {upcoming.map((e) => (
-              <li key={e.id}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCursor(startOfDay(eventStart(e)));
-                    setView("day");
-                  }}
-                >
-                  <span className="gcal-upcoming__date">{formatShortDate(eventStart(e))}</span>
-                  <span className="gcal-upcoming__body">
-                    <strong>{e.title}</strong>
-                    <span>{e.allDay ? e.tag : `${formatTime(eventStart(e))} · ${e.tag}`}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
+            {upcoming.map((e) => {
+              const start = eventStart(e);
+              return (
+                <li key={e.id}>
+                  <Link href={`/tru-generator/events/${e.id}`}>
+                    <span className="gcal-upcoming__date">
+                      <span>{MONTHS[start.getMonth()].slice(0, 3)}</span>
+                      <strong>{start.getDate()}</strong>
+                    </span>
+                    <span className="gcal-upcoming__body">
+                      <strong>{e.title}</strong>
+                      <span className="gcal-upcoming__meta">
+                        {e.allDay ? e.tag : `${formatTime(start)} · ${e.tag}`}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <a className="button tealbg nomargin" href={GENERATOR_CONTACT_FORM}>
             Suggest an event

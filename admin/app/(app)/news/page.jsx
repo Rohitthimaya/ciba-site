@@ -35,7 +35,9 @@ export default async function NewsListPage() {
             </tr>
           </thead>
           <tbody>
-            {(posts || []).map((p) => (
+            {(posts || [])
+              .filter((p) => p.tag !== "program-plan" && p.tag !== "registration")
+              .map((p) => (
               <tr key={p.id}>
                 <td>
                   <Link href={`/news/${p.id}`}>{p.title}</Link>

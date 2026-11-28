@@ -23,6 +23,8 @@ if (!databaseUrl) {
 
 const files = [
   "supabase/migrations/20260907120000_initial.sql",
+  "supabase/migrations/20261127203000_program_plans.sql",
+  "supabase/migrations/20261127223000_event_registrations.sql",
   "supabase/seed.sql",
   "supabase/seed_faqs.sql",
 ];

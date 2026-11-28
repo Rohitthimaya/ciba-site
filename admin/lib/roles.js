@@ -23,14 +23,6 @@ export function canAccessAdmin(role, active = true) {
 }
 
 export const NAV_MODULES = [
-  { href: "/", label: "Dashboard", roles: ["super_admin", "editor", "viewer"] },
-  { href: "/news", label: "News", roles: ["super_admin", "editor", "viewer"] },
-  { href: "/events", label: "Events", roles: ["super_admin", "editor", "viewer"] },
-  { href: "/people", label: "People", roles: ["super_admin", "editor", "viewer"] },
-  { href: "/partners", label: "Partners", roles: ["super_admin", "editor", "viewer"] },
-  { href: "/programs", label: "Programs", roles: ["super_admin", "editor", "viewer"] },
-  { href: "/faqs", label: "FAQs", roles: ["super_admin", "editor", "viewer"] },
-  { href: "/media", label: "Media", roles: ["super_admin", "editor", "viewer"] },
-  { href: "/settings", label: "Settings", roles: ["super_admin", "editor", "viewer"] },
-  { href: "/users", label: "Users", roles: ["super_admin"] },
+  { href: "/", label: "Calendar", roles: ["super_admin", "editor", "viewer"] },
+  { href: "/registrations", label: "Registrations", roles: ["super_admin", "editor", "viewer"] },
 ];
