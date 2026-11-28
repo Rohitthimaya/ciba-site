@@ -91,7 +91,7 @@ export default async function TruGeneratorPage() {
       <hr className="spacer" />
 
       {/* Powered by CIBA */}
-      <div className="panel greybg-pale">
+      <div className="panel greybg-pale gen-powered">
         <div className="row">
           <div className="medium-3 columns">&nbsp;</div>
           <div className="medium-3 columns">

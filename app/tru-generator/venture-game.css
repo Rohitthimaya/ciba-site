@@ -645,6 +645,42 @@
   text-transform: uppercase;
 }
 
+/* --- phone polish for the TRU Generator home page ------------------------
+   tru-port.css swaps the testimonial photo for a flat colour band on phones
+   while the page keeps its 9rem inline top padding, which reads as a broken
+   empty block; the "Powered by" row also stacks awkwardly with its empty
+   spacer columns. Tidy both without touching the desktop layout. */
+@media only screen and (max-width: 40em) {
+  .tru #background {
+    padding-top: 0 !important;
+    background: none;
+  }
+  .tru #mentorship.bluebg-st {
+    background-color: #003e51;
+    border-radius: 10px;
+    padding: 1.5rem 1.4rem;
+  }
+  .tru #mentorship .size-22 {
+    font-size: 1.05rem !important;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .tru .gen-powered .row > .columns:first-child,
+  .tru .gen-powered .row > .columns:last-child {
+    display: none;
+  }
+  .tru .gen-powered h4 {
+    float: none !important;
+    margin: 0 0 0.75rem;
+    text-align: center;
+  }
+  .tru .gen-powered img {
+    margin: 0 auto !important;
+    max-width: 240px;
+  }
+}
+
 @media (max-width: 900px) {
   .tru .vg {
     grid-template-columns: 1fr;
