@@ -592,6 +592,20 @@
   content: none;
 }
 
+/* --- contact page: full-width manifesto video ---------------------------- */
+
+.tru .gen-manifesto {
+  margin: 2.5rem 0 0;
+}
+.tru .gen-manifesto video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #003e51;
+}
+
 /* --- section intro and the founder quote -------------------------------- */
 
 .tru .vg-lead {

@@ -57,6 +57,12 @@ export default function TruGeneratorContactPage() {
       </div>
       <div className="row">
         <div className="columns">
+          <figure className="gen-manifesto">
+            <video controls preload="metadata" playsInline>
+              {/* #t=4 makes browsers show a frame with the manifesto text instead of the black opening frame */}
+              <source src="/videos/tru-generator-manifesto.mp4#t=4" type="video/mp4" />
+            </video>
+          </figure>
           <figure className="vg-quote">
             <blockquote>
               The people who are crazy enough to think they can change the world are the ones who
