@@ -92,25 +92,16 @@ export default async function TruGeneratorPage() {
 
       {/* Powered by CIBA */}
       <div className="panel greybg-pale gen-powered">
-        <div className="row">
-          <div className="medium-3 columns">&nbsp;</div>
-          <div className="medium-3 columns">
-            <h4 className="right">
-              <TruIcon name="bolt" sp className="yellowtext" />
-              Powered by:
-            </h4>
-          </div>
-          <div className="medium-3 columns">
-            <a className="nobg" href="/">
-              <img
-                style={{ marginTop: 10 }}
-                src={cibaLogo}
-                alt="Central Interior Business Accelerator"
-              />
-            </a>
-          </div>
-          <div className="medium-3 columns">&nbsp;</div>
-        </div>
+        <h4>
+          <TruIcon name="bolt" sp className="yellowtext" />
+          Powered by:
+        </h4>
+        <a className="nobg" href="/">
+          <img
+            src={cibaLogo}
+            alt="Central Interior Business Accelerator"
+          />
+        </a>
       </div>
     </TruShell>
   );
