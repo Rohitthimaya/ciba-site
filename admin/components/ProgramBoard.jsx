@@ -1,0 +1,271 @@
+"use client";
+
+import { useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+
+function linesToItems(text) {
+  return text.split("\n").map((line) => line.trim()).filter(Boolean);
+}
+
+function draftFrom(program) {
+  return {
+    ...program,
+    sections: (program.sections || []).map((section) => ({
+      heading: section.heading,
+      itemsText: (section.items || []).join("\n"),
+    })),
+  };
+}
+
+function programFromDraft(draft) {
+  return {
+    id: draft.id,
+    title: draft.title,
+    schedule: draft.schedule,
+    summary: draft.summary,
+    note: draft.note,
+    next: draft.next,
+    videoUrl: draft.videoUrl || "",
+    sections: draft.sections
+      .map((section) => ({
+        heading: section.heading,
+        items: linesToItems(section.itemsText || ""),
+      }))
+      .filter((section) => section.heading || section.items.length),
+  };
+}
+
+export default function ProgramBoard({ initial, writable }) {
+  const [content, setContent] = useState(initial);
+  const [editing, setEditing] = useState(null);
+  const [draft, setDraft] = useState(null);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  async function persist(next) {
+    const res = await fetch("/api/generator-programs", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(next),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || "The programs could not be saved.");
+    setContent(json.content);
+    return json.content;
+  }
+
+  async function savePage(event) {
+    event.preventDefault();
+    if (!writable) return;
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      await persist(content);
+      setNotice("Saved. The public Programs page uses this copy.");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function edit(program) {
+    setEditing(program.id);
+    setDraft(draftFrom(program));
+    setError("");
+    setNotice("");
+  }
+
+  function setField(key, value) {
+    setDraft((current) => ({ ...current, [key]: value }));
+  }
+
+  function setSection(index, key, value) {
+    setDraft((current) => ({
+      ...current,
+      sections: current.sections.map((section, i) => (i === index ? { ...section, [key]: value } : section)),
+    }));
+  }
+
+  async function saveProgram(event) {
+    event.preventDefault();
+    if (!writable || !draft) return;
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      const nextProgram = programFromDraft(draft);
+      const next = {
+        ...content,
+        programs: content.programs.map((program) => (program.id === nextProgram.id ? nextProgram : program)),
+      };
+      const saved = await persist(next);
+      const fresh = saved.programs.find((program) => program.id === nextProgram.id);
+      if (fresh) setDraft(draftFrom(fresh));
+      setNotice("Saved. The public Programs page uses this copy.");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function uploadVideo(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file || !draft || !writable) return;
+    if (!file.type.startsWith("video/")) {
+      setError("Choose a video file.");
+      return;
+    }
+    setUploading(true);
+    setError("");
+    setNotice("");
+    try {
+      const supabase = createClient();
+      const path = `program-videos/${draft.id}.mp4`;
+      const { error: uploadError } = await supabase.storage.from("media").upload(path, file, {
+        upsert: true,
+        contentType: file.type || "video/mp4",
+      });
+      if (uploadError) throw uploadError;
+      const { data } = supabase.storage.from("media").getPublicUrl(path);
+      const videoUrl = `${data.publicUrl}?v=${Date.now()}`;
+      const nextDraft = { ...draft, videoUrl };
+      setDraft(nextDraft);
+      const next = {
+        ...content,
+        programs: content.programs.map((program) =>
+          program.id === draft.id ? programFromDraft(nextDraft) : program,
+        ),
+      };
+      await persist(next);
+      setNotice("Video replaced on the public page.");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  return (
+    <>
+      <form className="form card" onSubmit={savePage}>
+        <h3 style={{ marginTop: 0 }}>Page</h3>
+        {error && !draft && <div className="alert alert--error">{error}</div>}
+        {notice && !draft && <div className="alert alert--ok">{notice}</div>}
+        <label>
+          Introduction
+          <textarea disabled={!writable} value={content.intro} onChange={(event) => setContent({ ...content, intro: event.target.value })} />
+        </label>
+        <label>
+          Closing note
+          <textarea disabled={!writable} value={content.closing} onChange={(event) => setContent({ ...content, closing: event.target.value })} />
+        </label>
+        {writable && (
+          <div className="form__actions">
+            <button className="btn btn--primary" type="submit" disabled={saving}>
+              {saving && !draft ? "Saving…" : "Save page"}
+            </button>
+          </div>
+        )}
+      </form>
+
+      <div className="table-wrap" style={{ marginTop: "1rem" }}>
+        <table>
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Schedule</th>
+              <th>Video</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {content.programs.map((program) => (
+              <tr key={program.id} className={editing === program.id ? "is-selected" : undefined}>
+                <td>{program.title}</td>
+                <td>{program.schedule || "—"}</td>
+                <td>{program.videoUrl ? "Yes" : "—"}</td>
+                <td>
+                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => edit(program)}>
+                    Edit
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {draft && (
+        <form className="form card session-editor" onSubmit={saveProgram} style={{ marginTop: "1rem" }}>
+          <div className="toolbar">
+            <h3 style={{ margin: 0 }}>Edit program</h3>
+            <button
+              type="button"
+              className="btn btn--ghost btn--sm"
+              onClick={() => {
+                setEditing(null);
+                setDraft(null);
+              }}
+            >
+              Close
+            </button>
+          </div>
+          {error && <div className="alert alert--error">{error}</div>}
+          {notice && <div className="alert alert--ok">{notice}</div>}
+          <label>
+            Title
+            <input required disabled={!writable} value={draft.title} onChange={(event) => setField("title", event.target.value)} />
+          </label>
+          <label>
+            Schedule line
+            <input disabled={!writable} value={draft.schedule} onChange={(event) => setField("schedule", event.target.value)} />
+          </label>
+          <label>
+            Summary
+            <textarea disabled={!writable} value={draft.summary} onChange={(event) => setField("summary", event.target.value)} />
+          </label>
+          {draft.sections.map((section, index) => (
+            <div key={`${draft.id}-section-${index}`} className="card">
+              <label>
+                Section heading
+                <input disabled={!writable} value={section.heading} onChange={(event) => setSection(index, "heading", event.target.value)} />
+              </label>
+              <label>
+                Points, one per line
+                <textarea disabled={!writable} value={section.itemsText} onChange={(event) => setSection(index, "itemsText", event.target.value)} />
+              </label>
+            </div>
+          ))}
+          <label>
+            Note
+            <textarea disabled={!writable} value={draft.note} onChange={(event) => setField("note", event.target.value)} />
+          </label>
+          <label>
+            Next step
+            <textarea disabled={!writable} value={draft.next} onChange={(event) => setField("next", event.target.value)} />
+          </label>
+          <label>
+            Promotional video
+            <input disabled={!writable || uploading} type="file" accept="video/mp4,video/webm" onChange={uploadVideo} />
+          </label>
+          {draft.videoUrl && (
+            <video src={draft.videoUrl} controls playsInline preload="metadata" style={{ width: "100%", maxWidth: 420, borderRadius: 8 }} />
+          )}
+          {writable && (
+            <div className="form__actions">
+              <button className="btn btn--primary" type="submit" disabled={saving || uploading}>
+                {saving ? "Saving…" : uploading ? "Uploading…" : "Save program"}
+              </button>
+            </div>
+          )}
+        </form>
+      )}
+    </>
+  );
+}
