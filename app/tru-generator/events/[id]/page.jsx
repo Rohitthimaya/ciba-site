@@ -103,7 +103,7 @@ export default async function GeneratorEventPage({ params }) {
             </>
           )}
           <p className="event-detail__actions">
-            <Link href="/tru-generator#calendar">Back to the calendar</Link>
+            <Link href="/tru-generator/events">Back to the calendar</Link>
           </p>
         </div>
         <div className="medium-4 columns">

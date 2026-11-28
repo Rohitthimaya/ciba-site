@@ -9,7 +9,7 @@ export const GENERATOR_CONTACT_FORM = "https://www.tru.ca/forms/generator/contac
 /** Section menu under the banner. `key` is matched against TruShell's `active` prop. */
 export const SECTION_NAV = [
   { key: "home", label: "TRU Generator", href: "/tru-generator" },
-  { key: "events", label: "Events", href: "/tru-generator#calendar" },
+  { key: "events", label: "Events", href: "/tru-generator/events" },
   { key: "programs", label: "Programs", href: "/tru-generator/programs" },
   { key: "contact", label: "Contact Us", href: "/tru-generator/contact" },
   { key: "resources", label: "Resources", href: "/tru-generator/resources" },

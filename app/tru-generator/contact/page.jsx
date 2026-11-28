@@ -1,7 +1,6 @@
 import TruShell from "@/components/tru/TruShell";
 import TruIcon from "@/components/tru/TruIcon";
-import ContactGallery from "@/components/tru/ContactGallery";
-import { findImage, listImages } from "@/lib/serverImages";
+import { findImage } from "@/lib/serverImages";
 
 export const metadata = {
   title: "Contact Us — TRU Generator",
@@ -15,14 +14,6 @@ const SOCIALS = [
 
 export default function TruGeneratorContactPage() {
   const banner = findImage("images/generator/hero") ?? undefined;
-  const about = findImage("images/about");
-  const images = [
-    ...listImages("images/hero").map((src) => ({
-      src,
-      alt: "Central Interior Business Accelerator",
-    })),
-    ...(about ? [{ src: about, alt: "People working together at CIBA" }] : []),
-  ];
 
   return (
     <TruShell
@@ -39,7 +30,7 @@ export default function TruGeneratorContactPage() {
       <div className="row gen-contact">
         <div className="medium-3 columns">
           <h2>Location</h2>
-          <p>Brown Family House of Learning, Basement</p>
+          <p>Old Main Building, OM 1662</p>
         </div>
         <div className="medium-3 columns">
           <h2>Email</h2>
@@ -66,7 +57,13 @@ export default function TruGeneratorContactPage() {
       </div>
       <div className="row">
         <div className="columns">
-          <ContactGallery images={images} />
+          <figure className="vg-quote">
+            <blockquote>
+              The people who are crazy enough to think they can change the world are the ones who
+              do.
+            </blockquote>
+            <figcaption>Steve Jobs</figcaption>
+          </figure>
         </div>
       </div>
     </TruShell>

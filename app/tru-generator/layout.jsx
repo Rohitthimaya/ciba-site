@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import "./tru-port.css";
 import "./tru.css";
+import "./venture-game.css";
 
 /*
  * Shared wrapper for /tru-generator and its sub-pages.

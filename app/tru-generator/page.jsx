@@ -1,14 +1,15 @@
 import TruShell from "@/components/tru/TruShell";
 import TruIcon from "@/components/tru/TruIcon";
-import GenCalendar from "@/components/GenCalendar";
+import VentureGame from "@/components/tru/VentureGame";
 import { findImage } from "@/lib/serverImages";
 import { dummyImage } from "@/lib/siteImages";
-import { getPublishedEvents, getSiteSettings } from "@/lib/cms";
+import { getSiteSettings } from "@/lib/cms";
 
 /*
  * TRU Generator home — a like-for-like rebuild of https://www.tru.ca/generator.html, plus the
- * events calendar (which tru.ca does not have). Markup and class names follow TRU's page so the
- * ported stylesheet (./tru-port.css) applies unchanged.
+ * Venture Builder game (which tru.ca does not have; the events calendar moved to its own page
+ * at /tru-generator/events). Markup and class names follow TRU's page so the ported stylesheet
+ * (./tru-port.css) applies unchanged.
  */
 
 export const metadata = {
@@ -23,7 +24,7 @@ export default async function TruGeneratorPage() {
   const banner = findImage("images/generator/hero") ?? undefined;
   const quoteImg = findImage("images/generator/quote") ?? dummyImage("ciba-gen-quote", 1100, 300);
   const cibaLogo = findImage("images/generator/ciba-logo") ?? "/images/ciba-logo.png";
-  const [events, settings] = await Promise.all([getPublishedEvents(), getSiteSettings()]);
+  const settings = await getSiteSettings();
   const videoId = settings.generator?.videoId || VIDEO_ID;
 
   return (
@@ -60,14 +61,15 @@ export default async function TruGeneratorPage() {
 
       <hr className="spacer" />
 
-      {/* Events calendar — our addition; everything else on this page mirrors tru.ca */}
-      <section id="calendar" aria-labelledby="calendar-heading">
-        <h2 id="calendar-heading">Upcoming events</h2>
-        <p>
-          Workshops, mentorship hours, speaker nights, and more — browse by month, week, day, or
-          year.
+      {/* Venture Builder game — our addition; everything else on this page mirrors tru.ca */}
+      <section id="venture-game" aria-labelledby="venture-heading">
+        <h2 id="venture-heading">Think you could run a startup? Prove it.</h2>
+        <p className="vg-lead">
+          Nine decisions stand between your idea and a regional anchor company. Make the calls,
+          watch your headquarters grow, and keep an eye on the runway — then come build the real
+          thing with us.
         </p>
-        <GenCalendar events={events} renderedAt={new Date().toISOString()} />
+        <VentureGame email="hello@acceleratebusiness.ca" />
       </section>
 
       <hr className="spacer" />
