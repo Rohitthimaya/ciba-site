@@ -2,13 +2,16 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
 import PlanUpload from "@/components/PlanUpload";
-import { listPlans } from "@/lib/programPlan/store.mjs";
+import CalendarTable from "@/components/CalendarTable";
+import { listCalendarEvents, listPlans } from "@/lib/programPlan/store.mjs";
 
 export default async function CalendarHomePage() {
   const { allowed, profile, supabase } = await requireStaff();
   if (!allowed) return null;
   const writable = canWriteContent(profile.role);
   const { plans, error } = await listPlans(supabase);
+  const { events, error: eventError } = await listCalendarEvents(supabase);
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
   return (
     <>
@@ -20,9 +23,15 @@ export default async function CalendarHomePage() {
       </p>
 
       {error && <div className="alert alert--error">{error.message}</div>}
+      {eventError && <div className="alert alert--error">{eventError.message}</div>}
       {writable && !error && <PlanUpload />}
 
-      <div className="table-wrap" style={{ marginTop: "1rem" }}>
+      <div style={{ marginTop: "1.5rem" }}>
+        <CalendarTable events={events} writable={writable} site={site} />
+      </div>
+
+      <h3 style={{ marginTop: "1.75rem" }}>Imported documents</h3>
+      <div className="table-wrap">
         <table>
           <thead>
             <tr>

@@ -77,6 +77,87 @@ function summaryFor(plan) {
   };
 }
 
+const EDITABLE_DETAILS = ["program", "outcome", "eligibility", "requirements", "nextStep", "programSchedule"];
+
+function packStored(description, details) {
+  return `${description || ""}${MARKER}${JSON.stringify(details)}`;
+}
+
+/** Interpret a calendar date and time as Kamloops time and return a UTC timestamp. */
+export function vancouverStamp(date, time) {
+  const [year, month, day] = date.split("-").map(Number);
+  const [hour, minute] = time.split(":").map(Number);
+  const utcGuess = new Date(Date.UTC(year, month - 1, day, hour, minute, 0));
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Vancouver",
+      hourCycle: "h23",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    })
+      .formatToParts(utcGuess)
+      .map((part) => [part.type, part.value]),
+  );
+  const asUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour === "24" ? 0 : parts.hour, parts.minute, parts.second);
+  return new Date(utcGuess.getTime() - (asUtc - utcGuess.getTime())).toISOString();
+}
+
+export async function listCalendarEvents(supabase) {
+  const { data, error } = await supabase.from("events").select("*").order("start_at", { ascending: true });
+  if (error) return { events: [], error };
+  return {
+    events: (data || []).map((row) => {
+      const event = unpackEvent(row);
+      return {
+        id: event.id,
+        title: event.title || "",
+        description: event.description || "",
+        location: event.location || "",
+        tag: event.tag || "",
+        start_at: event.start_at,
+        end_at: event.end_at,
+        published: event.published !== false,
+        program: event.details?.program || "",
+        outcome: event.details?.outcome || "",
+        eligibility: event.details?.eligibility || "",
+        requirements: event.details?.requirements || "",
+        nextStep: event.details?.nextStep || "",
+        programSchedule: event.details?.programSchedule || "",
+        allDay: Boolean(event.details?.allDay),
+      };
+    }),
+    error: null,
+  };
+}
+
+export async function updateCalendarEvent(supabase, id, input) {
+  const { data: row, error } = await supabase.from("events").select("*").eq("id", id).maybeSingle();
+  if (error) throw error;
+  if (!row) return null;
+
+  const current = unpackEvent(row);
+  const details = { ...current.details, source: "program_plan", allDay: Boolean(input.allDay) };
+  for (const key of EDITABLE_DETAILS) details[key] = String(input[key] ?? "").trim();
+
+  const payload = {
+    title: String(input.title || "").trim(),
+    location: String(input.location || "").trim() || null,
+    tag: String(input.tag || "").trim() || null,
+    start_at: input.start_at,
+    end_at: input.end_at,
+    published: Boolean(input.published),
+    description: packStored(String(input.description ?? "").trim(), details),
+    updated_at: new Date().toISOString(),
+  };
+  const { error: updateError } = await supabase.from("events").update(payload).eq("id", id);
+  if (updateError) throw updateError;
+  return unpackEvent({ ...row, ...payload });
+}
+
 export async function listPlans(supabase) {
   if (await plansTableReady(supabase)) {
     const { data, error } = await supabase

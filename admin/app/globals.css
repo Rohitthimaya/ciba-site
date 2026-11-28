@@ -230,6 +230,21 @@ tr:last-child td { border-bottom: none; }
   max-width: 760px;
 }
 .form--wide { max-width: 960px; }
+.form--filters {
+  max-width: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+.session-editor { margin-bottom: 1rem; }
+.session-editor textarea { min-height: 72px; }
+.check {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.check input { width: auto; }
+tr.is-selected td { background: rgba(0, 105, 120, 0.08); }
 .form label {
   display: grid;
   gap: 0.35rem;
@@ -411,6 +426,7 @@ tr:last-child td { border-bottom: none; }
   .shell { grid-template-columns: 1fr; }
   .sidebar { position: sticky; top: 0; z-index: 20; }
   .grid-stats { grid-template-columns: 1fr 1fr; }
-  .form__row { grid-template-columns: 1fr; }
+  .form__row,
+  .form--filters { grid-template-columns: 1fr; }
   .poster__body { grid-template-columns: 1fr; }
 }
