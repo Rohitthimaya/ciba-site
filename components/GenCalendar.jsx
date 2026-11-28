@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   eventEnd,
   eventStart,
@@ -110,12 +111,17 @@ function shiftCursor(view, cursor, dir) {
 
 function EventChip({ event, compact = false }) {
   return (
-    <div className={`gcal-chip${compact ? " gcal-chip--compact" : ""}`} title={event.title}>
+    <Link
+      href={`/tru-generator/events/${event.id}`}
+      className={`gcal-chip${compact ? " gcal-chip--compact" : ""}`}
+      title={event.title}
+      onClick={(click) => click.stopPropagation()}
+    >
       {!compact && !event.allDay && (
         <span className="gcal-chip__time">{formatTime(eventStart(event))}</span>
       )}
       <span className="gcal-chip__title">{event.title}</span>
-    </div>
+    </Link>
   );
 }
 
@@ -136,8 +142,7 @@ function MonthGrid({ cursor, today, onSelectDay, events }) {
           const inMonth = day.getMonth() === cursor.getMonth();
           const dayEvents = eventsOnDay(day, events);
           return (
-            <button
-              type="button"
+            <div
               key={day.toISOString()}
               className={[
                 "gcal-day",
@@ -158,7 +163,7 @@ function MonthGrid({ cursor, today, onSelectDay, events }) {
                   <span className="gcal-day__more">+{dayEvents.length - 2} more</span>
                 )}
               </div>
-            </button>
+            </div>
           );
         })}
       </div>
@@ -175,8 +180,7 @@ function WeekGrid({ cursor, today, onSelectDay, events }) {
       {days.map((day) => {
         const dayEvents = eventsOnDay(day, events);
         return (
-          <button
-            type="button"
+          <div
             key={day.toISOString()}
             className={["gcal-week__col", sameDay(day, today) ? "is-today" : ""]
               .filter(Boolean)
@@ -193,7 +197,7 @@ function WeekGrid({ cursor, today, onSelectDay, events }) {
                 <EventChip key={e.id} event={e} />
               ))}
             </div>
-          </button>
+          </div>
         );
       })}
     </div>
@@ -303,10 +307,21 @@ export default function GenCalendar({ events = [], renderedAt }) {
   useEffect(() => setNow(new Date()), []);
 
   const today = useMemo(() => startOfDay(kamloopsTime(now)), [now]);
+  const router = useRouter();
   const [view, setView] = useState("month");
   const [picked, setCursor] = useState(null); // the date the visitor moved to, if any
   const cursor = picked ?? today;
   const upcoming = useMemo(() => getUpcomingEvents(events, 5, now), [events, now]);
+
+  function openDay(day) {
+    const dayEvents = eventsOnDay(day, events);
+    if (dayEvents.length === 1) {
+      router.push(`/tru-generator/events/${dayEvents[0].id}`);
+      return;
+    }
+    setCursor(day);
+    setView("day");
+  }
 
   const label = formatRangeLabel(view, cursor);
 
@@ -361,10 +376,7 @@ export default function GenCalendar({ events = [], renderedAt }) {
               cursor={cursor}
               today={today}
               events={events}
-              onSelectDay={(day) => {
-                setCursor(day);
-                setView("day");
-              }}
+              onSelectDay={openDay}
             />
           )}
           {view === "week" && (
@@ -372,10 +384,7 @@ export default function GenCalendar({ events = [], renderedAt }) {
               cursor={cursor}
               today={today}
               events={events}
-              onSelectDay={(day) => {
-                setCursor(day);
-                setView("day");
-              }}
+              onSelectDay={openDay}
             />
           )}
           {view === "day" && <DayList cursor={cursor} events={events} />}

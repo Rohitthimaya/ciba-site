@@ -304,6 +304,7 @@
   border-width: 0 1px 1px 0;
   background-color: #fff;
   text-align: left;
+  cursor: pointer;
 }
 .tru .gcal .gcal-day:hover {
   background-color: #effbfb !important;
@@ -348,6 +349,11 @@
   color: #003e51;
   font-size: 0.8125rem;
   line-height: 1.35;
+  text-decoration: none;
+}
+.tru a.gcal-chip:hover {
+  background-color: #c5eef0;
+  color: #003e51;
 }
 .tru .gcal-chip--compact {
   overflow: hidden;
@@ -379,6 +385,7 @@
   border-width: 0 1px 1px 0;
   background-color: #fff;
   text-align: left;
+  cursor: pointer;
 }
 .tru .gcal .gcal-week__col:hover {
   background-color: #effbfb !important;
