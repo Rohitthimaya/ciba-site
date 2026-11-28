@@ -1,6 +1,5 @@
 import TruShell from "@/components/tru/TruShell";
 import TruIcon from "@/components/tru/TruIcon";
-import { GENERATOR_CONTACT_FORM } from "@/components/tru/truLinks";
 import GenCalendar from "@/components/GenCalendar";
 import { findImage } from "@/lib/serverImages";
 import { dummyImage } from "@/lib/siteImages";
@@ -19,33 +18,6 @@ export const metadata = {
 };
 
 const VIDEO_ID = "teA9WDKivuY";
-
-const FEATURES = [
-  {
-    title: "Visit Us",
-    text: "Book an appointment to visit us in OM662, our new Generator office at Thompson Rivers University.",
-    cta: "Learn More",
-    href: GENERATOR_CONTACT_FORM,
-    img: "images/generator/visit",
-    fallback: dummyImage("ciba-gen-visit", 700, 300),
-  },
-  {
-    title: "Events",
-    text: "Speakers, workshops, programs, and activities. Look for us where innovative things are happening.",
-    cta: "Learn More",
-    href: "#calendar",
-    img: "images/generator/events",
-    fallback: dummyImage("ciba-gen-events", 700, 300),
-  },
-  {
-    title: "Come Meet Us",
-    text: "Meet with Generator staff, who will help you formulate your idea and get you started down the right path.",
-    cta: "Get Started",
-    href: GENERATOR_CONTACT_FORM,
-    img: "images/generator/meet",
-    fallback: dummyImage("ciba-gen-meet", 700, 300),
-  },
-];
 
 export default async function TruGeneratorPage() {
   const banner = findImage("images/generator/hero") ?? undefined;
@@ -84,22 +56,6 @@ export default async function TruGeneratorPage() {
             take an entrepreneurial approach to building your business or career.
           </p>
         </div>
-      </div>
-
-      <hr className="spacer" />
-
-      {/* Three teasers */}
-      <div className="row">
-        {FEATURES.map((f) => (
-          <div className="medium-4 columns" key={f.title}>
-            <img src={findImage(f.img) ?? f.fallback} alt="" />
-            <h4>{f.title}</h4>
-            <p>{f.text}</p>
-            <a className="button tealbg nomargin" href={f.href}>
-              {f.cta}
-            </a>
-          </div>
-        ))}
       </div>
 
       <hr className="spacer" />

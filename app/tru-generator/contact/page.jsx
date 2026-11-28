@@ -44,9 +44,7 @@ export default function TruGeneratorContactPage() {
         <div className="medium-3 columns">
           <h2>Email</h2>
           <p>
-            <a href="mailto:hello@acceleratebusiness.ca">
-              hello@<wbr />acceleratebusiness.ca
-            </a>
+            <a href="mailto:hello@acceleratebusiness.ca">hello@acceleratebusiness.ca</a>
           </p>
         </div>
         <div className="medium-3 columns">

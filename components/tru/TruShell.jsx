@@ -7,7 +7,6 @@ import {
   FOOTER_COLUMNS,
   FOOTER_MOTTO_LINKS,
   FOOTER_SOCIALS,
-  GENERATOR_CONTACT_FORM,
   LIBRARY_FIELDS,
   MOBILE_CTAS,
   MOBILE_MENU,
@@ -410,7 +409,7 @@ export default function TruShell({
                       </h4>
                     </div>
                     <div className="small-12 medium-3 large-2 columns">
-                      <a className="button nomargin radius yellowbg m1top" href={GENERATOR_CONTACT_FORM}>
+                      <a className="button nomargin radius yellowbg m1top" href="/tru-generator/contact">
                         Join TRU Generator
                       </a>
                     </div>

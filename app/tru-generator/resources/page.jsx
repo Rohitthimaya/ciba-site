@@ -208,9 +208,18 @@ function toAccordionItems(items) {
 }
 
 const STARTUP_LINKS = [
+  { label: "Lean Startup Principles", href: "https://theleanstartup.com/principles" },
+  { label: "Lab2Market", href: "https://www.lab2market.ca/" },
+  { label: "Y Combinator", href: "https://www.ycombinator.com/" },
+  { label: "YC Startup School", href: "https://www.startupschool.org/" },
+  { label: "YC Startup Library", href: "https://www.ycombinator.com/library" },
+  { label: "Innovate BC", href: "https://www.innovatebc.ca/" },
+  { label: "New Ventures BC", href: "https://www.newventuresbc.com/" },
+  { label: "Futurpreneur", href: "https://futurpreneur.ca/en/" },
+  { label: "BDC", href: "https://www.bdc.ca/en" },
   {
-    label: "Lean Startup Principles",
-    href: "http://theleanstartup.com/principles",
+    label: "B.C. Small Business",
+    href: "https://www2.gov.bc.ca/gov/content/employment-business/business/small-business",
   },
 ];
 
@@ -250,12 +259,11 @@ export default function TruGeneratorResourcesPage() {
             <h4 className="altHead">Startup resources</h4>
             <ul className="block nopadding arrowlist">
               {STARTUP_LINKS.map((link) => (
-                <Fragment key={link.href}>
-                  <li>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                  {/* inline-block items: keep the word space TRU's markup has between them */}{" "}
-                </Fragment>
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noreferrer">
+                    {link.label}
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
