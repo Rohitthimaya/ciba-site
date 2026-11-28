@@ -11,7 +11,7 @@ export const SECTION_NAV = [
   { key: "home", label: "TRU Generator", href: "/tru-generator" },
   { key: "events", label: "Events", href: "/tru-generator#calendar" },
   { key: "programs", label: "Programs", href: "/tru-generator/programs" },
-  { key: "contact", label: "Contact Us", href: GENERATOR_CONTACT_FORM },
+  { key: "contact", label: "Contact Us", href: "/tru-generator/contact" },
   { key: "resources", label: "Resources", href: "/tru-generator/resources" },
 ];
 

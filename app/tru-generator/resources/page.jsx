@@ -2,7 +2,6 @@ import { Fragment } from "react";
 import Link from "next/link";
 import TruShell from "@/components/tru/TruShell";
 import TruAccordion from "@/components/tru/TruAccordion";
-import { GENERATOR_CONTACT_FORM } from "@/components/tru/truLinks";
 import { findImage } from "@/lib/serverImages";
 
 /*
@@ -108,7 +107,7 @@ const CIBA_FAQ_SECTIONS = [
         q: "How can I connect with a business mentor?",
         a: (
           <p>
-            Simply reach out through our <Link href="/#contact">Contact Us</Link> page and tell us
+            Simply reach out through our <Link href="/tru-generator/contact">Contact Us</Link> page and tell us
             about your business, goals, and challenges. Our team can help you identify suitable
             mentorship opportunities based on your specific needs.
           </p>
@@ -190,7 +189,7 @@ const CIBA_FAQ_SECTIONS = [
         q: "How do I get started with CIBA?",
         a: (
           <p>
-            Getting started is simple. Visit our <Link href="/#contact">Contact Us</Link> page or
+            Getting started is simple. Visit our <Link href="/tru-generator/contact">Contact Us</Link> page or
             email us at <a href="mailto:hello@acceleratebusiness.ca">hello@acceleratebusiness.ca</a>.
             Share a little about your business, your goals, and the support you are looking for. Our
             team will help you identify the right next steps.
@@ -243,7 +242,7 @@ export default function TruGeneratorResourcesPage() {
           ))}
           <p>
             I want to volunteer for events. Sure, let us know through our{" "}
-            <a href={GENERATOR_CONTACT_FORM}>contact form</a>.
+            <Link href="/tru-generator/contact">Contact Us</Link> page.
           </p>
         </div>
         <div className="medium-3 columns sidebar-right">
