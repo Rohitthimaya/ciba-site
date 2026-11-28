@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { NAV_MODULES, ROLE_LABELS } from "@/lib/roles";
@@ -9,6 +10,12 @@ export default function AdminShell({ profile, children }) {
   const pathname = usePathname();
   const router = useRouter();
   const role = profile?.role;
+  const [open, setOpen] = useState(false);
+
+  // close the phone menu after navigating
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   const links = NAV_MODULES.filter((m) => m.roles.includes(role));
 
@@ -21,10 +28,23 @@ export default function AdminShell({ profile, children }) {
 
   return (
     <div className="shell">
-      <aside className="sidebar">
+      <aside className={`sidebar${open ? " is-open" : ""}`}>
         <div className="sidebar__brand">
-          <strong>CIBA Admin</strong>
-          <span>Calendar</span>
+          <div className="sidebar__brand-text">
+            <strong>CIBA Admin</strong>
+            <span>Calendar</span>
+          </div>
+          <button
+            type="button"
+            className="sidebar__toggle"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
         <nav className="sidebar__nav">
           {links.map((l) => {
