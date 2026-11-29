@@ -267,6 +267,29 @@ img { max-width: 100%; display: block; }
   white-space: pre-wrap;
 }
 
+.form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+.announce-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0.35rem 0 0.75rem;
+}
+.announce-preview img {
+  display: block;
+  width: min(280px, 100%);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #eee;
+}
+
 .table-wrap {
   overflow: auto;
   border: 1px solid var(--border);
