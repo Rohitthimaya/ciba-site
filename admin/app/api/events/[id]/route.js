@@ -3,7 +3,11 @@ import path from "path";
 import { NextResponse } from "next/server";
 import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
-import { updateCalendarEvent, vancouverStamp } from "@/lib/programPlan/store.mjs";
+import {
+  deleteCalendarEvent,
+  updateCalendarEvent,
+  vancouverStamp,
+} from "@/lib/programPlan/store.mjs";
 
 export const runtime = "nodejs";
 
@@ -110,5 +114,25 @@ export async function PATCH(request, { params }) {
     });
   } catch (err) {
     return NextResponse.json({ error: err.message || "The session could not be saved." }, { status: 500 });
+  }
+}
+
+export async function DELETE(_request, { params }) {
+  const { allowed, profile, supabase } = await requireStaff();
+  if (!allowed || !canWriteContent(profile?.role)) {
+    return NextResponse.json({ error: "You need editor access to delete a session." }, { status: 403 });
+  }
+
+  const { id } = await params;
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {
+    return NextResponse.json({ error: "That session was not found." }, { status: 404 });
+  }
+
+  try {
+    const removed = await deleteCalendarEvent(supabase, id);
+    if (!removed) return NextResponse.json({ error: "That session was not found." }, { status: 404 });
+    return NextResponse.json({ ok: true, id: removed.id, title: removed.title || "" });
+  } catch (err) {
+    return NextResponse.json({ error: err.message || "The session could not be deleted." }, { status: 500 });
   }
 }

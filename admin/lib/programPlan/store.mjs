@@ -158,6 +158,15 @@ export async function updateCalendarEvent(supabase, id, input) {
   return unpackEvent({ ...row, ...payload });
 }
 
+export async function deleteCalendarEvent(supabase, id) {
+  const { data: row, error } = await supabase.from("events").select("id, title").eq("id", id).maybeSingle();
+  if (error) throw error;
+  if (!row) return null;
+  const { error: deleteError } = await supabase.from("events").delete().eq("id", id);
+  if (deleteError) throw deleteError;
+  return row;
+}
+
 export async function listPlans(supabase) {
   if (await plansTableReady(supabase)) {
     const { data, error } = await supabase

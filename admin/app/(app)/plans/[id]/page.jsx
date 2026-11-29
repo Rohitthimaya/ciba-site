@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
 import PlanActions from "@/components/PlanActions";
+import DeleteSessionButton from "@/components/DeleteSessionButton";
 import { getPlan } from "@/lib/programPlan/store.mjs";
 
 function whenLabel(event) {
@@ -106,6 +107,12 @@ export default async function PlanDetailPage({ params }) {
                   <a className="btn btn--ghost btn--sm" href={`${site}/tru-generator/events/${event.id}`} target="_blank" rel="noreferrer">
                     On the site
                   </a>
+                  {writable && (
+                    <>
+                      {" "}
+                      <DeleteSessionButton id={event.id} title={event.title} />
+                    </>
+                  )}
                 </td>
               </tr>
             ))}

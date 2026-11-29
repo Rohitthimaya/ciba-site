@@ -3,6 +3,7 @@ import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
 import PlanUpload from "@/components/PlanUpload";
 import CalendarTable from "@/components/CalendarTable";
+import DeletePlanButton from "@/components/DeletePlanButton";
 import { listCalendarEvents, listPlans } from "@/lib/programPlan/store.mjs";
 
 export default async function CalendarHomePage() {
@@ -39,6 +40,7 @@ export default async function CalendarHomePage() {
               <th>File</th>
               <th>Sessions</th>
               <th>Imported</th>
+              {writable && <th></th>}
             </tr>
           </thead>
           <tbody>
@@ -53,12 +55,17 @@ export default async function CalendarHomePage() {
                   <td>{plan.filename}</td>
                   <td>{total}</td>
                   <td>{new Date(plan.created_at).toLocaleString()}</td>
+                  {writable && (
+                    <td>
+                      <DeletePlanButton id={plan.id} title={plan.title} />
+                    </td>
+                  )}
                 </tr>
               );
             })}
             {!error && !plans?.length && (
               <tr>
-                <td colSpan={4}>
+                <td colSpan={writable ? 5 : 4}>
                   <p className="empty">Nothing on the calendar yet. Drop a Word document above.</p>
                 </td>
               </tr>

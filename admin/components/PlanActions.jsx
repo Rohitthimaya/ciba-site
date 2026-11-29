@@ -19,7 +19,7 @@ export default function PlanActions({ id }) {
       setBusy(false);
       return;
     }
-    router.push("/plans");
+    router.push("/");
     router.refresh();
   }
 

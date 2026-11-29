@@ -171,6 +171,30 @@ export default function CalendarTable({ events, writable, site }) {
     }
   }
 
+  async function remove(row) {
+    if (!writable || !row) return;
+    const label = row.title || "this session";
+    if (!window.confirm(`Delete “${label}” from the calendar? This cannot be undone.`)) return;
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      const res = await fetch(`/api/events/${row.id}`, { method: "DELETE" });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "The session could not be deleted.");
+      setRows((current) => current.filter((item) => item.id !== row.id));
+      if (editing === row.id) {
+        setEditing(null);
+        setDraft(null);
+      }
+      setNotice(`Deleted “${label}”.`);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   const tagOptions = [...new Set([...TAGS, ...tags, draft?.tag].filter(Boolean))];
 
   return (
@@ -370,6 +394,14 @@ export default function CalendarTable({ events, writable, site }) {
               <a className="btn btn--ghost" href={`${site}/tru-generator/events/${editing}`} target="_blank" rel="noreferrer">
                 View on the site
               </a>
+              <button
+                type="button"
+                className="btn btn--danger"
+                disabled={saving}
+                onClick={() => remove({ id: editing, title: draft.title })}
+              >
+                Delete session
+              </button>
             </div>
           )}
         </form>
@@ -406,10 +438,21 @@ export default function CalendarTable({ events, writable, site }) {
                 <td>{row.program || "—"}</td>
                 <td>{row.location || "—"}</td>
                 <td>{row.published ? "Published" : "Hidden"}</td>
-                <td>
+                <td style={{ whiteSpace: "nowrap" }}>
                   <button type="button" className="btn btn--ghost btn--sm" onClick={() => edit(row)}>
                     Edit
                   </button>
+                  {writable && (
+                    <button
+                      type="button"
+                      className="btn btn--danger btn--sm"
+                      style={{ marginLeft: "0.35rem" }}
+                      disabled={saving}
+                      onClick={() => remove(row)}
+                    >
+                      Delete
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}
