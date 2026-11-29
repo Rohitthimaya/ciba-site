@@ -222,7 +222,7 @@ export default function AnnouncementBoard({ initial, siteUrl, writable }) {
                   {writable && (
                     <button
                       type="button"
-                      className="btn btn--ghost btn--sm"
+                      className="btn btn--danger btn--sm"
                       onClick={() => remove(row)}
                       style={{ marginLeft: "0.35rem" }}
                     >
@@ -342,6 +342,16 @@ export default function AnnouncementBoard({ initial, siteUrl, writable }) {
               <button type="submit" className="btn btn--primary" disabled={saving || uploading}>
                 {saving ? "Saving…" : "Save announcement"}
               </button>
+              {draft.id && (
+                <button
+                  type="button"
+                  className="btn btn--danger"
+                  disabled={saving || uploading}
+                  onClick={() => remove(draft)}
+                >
+                  Delete announcement
+                </button>
+              )}
             </div>
           )}
         </form>

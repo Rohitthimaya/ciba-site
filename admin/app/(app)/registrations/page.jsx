@@ -1,9 +1,10 @@
 import { requireStaff } from "@/lib/auth";
+import { canWriteContent } from "@/lib/roles";
 import RegistrationTable from "@/components/RegistrationTable";
 import { listRegistrations } from "@/lib/registrations.mjs";
 
 export default async function RegistrationsPage() {
-  const { allowed, supabase } = await requireStaff();
+  const { allowed, profile, supabase } = await requireStaff();
   if (!allowed) return null;
   const { rows, error } = await listRegistrations(supabase);
 
@@ -17,7 +18,9 @@ export default async function RegistrationsPage() {
       </p>
       {error && <div className="alert alert--error">{error.message}</div>}
       {!error && !rows.length && <p className="empty">No registrations yet.</p>}
-      {!error && rows.length > 0 && <RegistrationTable rows={rows} />}
+      {!error && rows.length > 0 && (
+        <RegistrationTable rows={rows} writable={canWriteContent(profile.role)} />
+      )}
     </>
   );
 }

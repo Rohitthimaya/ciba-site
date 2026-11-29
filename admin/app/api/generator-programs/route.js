@@ -58,9 +58,6 @@ export async function PATCH(request) {
   }
 
   const value = normalize(body);
-  if (!value.programs.length) {
-    return NextResponse.json({ error: "Keep at least one program." }, { status: 400 });
-  }
 
   const { error } = await supabase.from("site_settings").upsert({ key: KEY, value });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

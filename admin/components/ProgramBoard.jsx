@@ -176,6 +176,31 @@ export default function ProgramBoard({ initial, siteUrl, writable }) {
     }
   }
 
+  async function removeProgram(program) {
+    if (!writable || !program) return;
+    const label = program.title || "this program";
+    if (!window.confirm(`Delete “${label}” from the public Programs page? This cannot be undone.`)) return;
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      const next = {
+        ...content,
+        programs: content.programs.filter((item) => item.id !== program.id),
+      };
+      await persist(next);
+      if (editing === program.id) {
+        setEditing(null);
+        setDraft(null);
+      }
+      setNotice(`Deleted “${label}”.`);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <>
       <div className="table-wrap">
@@ -200,10 +225,21 @@ export default function ProgramBoard({ initial, siteUrl, writable }) {
                     View
                   </a>
                 </td>
-                <td>
+                <td style={{ whiteSpace: "nowrap" }}>
                   <button type="button" className="btn btn--ghost btn--sm" onClick={() => edit(program)}>
                     Edit
                   </button>
+                  {writable && (
+                    <button
+                      type="button"
+                      className="btn btn--danger btn--sm"
+                      style={{ marginLeft: "0.35rem" }}
+                      disabled={saving}
+                      onClick={() => removeProgram(program)}
+                    >
+                      Delete
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}
@@ -298,6 +334,14 @@ export default function ProgramBoard({ initial, siteUrl, writable }) {
             <div className="form__actions">
               <button className="btn btn--primary" type="submit" disabled={saving || uploading}>
                 {saving ? "Saving…" : uploading ? "Uploading…" : "Save program"}
+              </button>
+              <button
+                type="button"
+                className="btn btn--danger"
+                disabled={saving || uploading}
+                onClick={() => removeProgram(draft)}
+              >
+                Delete program
               </button>
             </div>
           )}

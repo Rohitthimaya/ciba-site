@@ -31,7 +31,8 @@ export default async function TruGeneratorProgramsPage() {
     >
       <div className="row">
         <div className="columns">
-          <p>{content.intro}</p>
+          {content.intro && <p>{content.intro}</p>}
+          {!content.programs.length && <p>No programs are listed right now. Check back soon.</p>}
           {content.programs.map((program) => (
             <article
               className={program.videoUrl ? "program-block program-split" : "program-block"}

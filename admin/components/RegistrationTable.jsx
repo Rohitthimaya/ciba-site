@@ -14,10 +14,14 @@ function whenLabel(iso) {
   }).format(new Date(iso));
 }
 
-export default function RegistrationTable({ rows }) {
+export default function RegistrationTable({ rows: initialRows, writable = false }) {
+  const [rows, setRows] = useState(initialRows || []);
   const [query, setQuery] = useState("");
   const [eventTitle, setEventTitle] = useState("");
   const [consent, setConsent] = useState("");
+  const [busyId, setBusyId] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   const events = useMemo(
     () => [...new Set(rows.map((row) => row.eventTitle).filter(Boolean))].sort(),
@@ -33,8 +37,30 @@ export default function RegistrationTable({ rows }) {
     return true;
   });
 
+  async function remove(row) {
+    if (!writable || !row) return;
+    const label = row.name || row.email || "this registration";
+    if (!window.confirm(`Delete registration for “${label}”? This cannot be undone.`)) return;
+    setBusyId(row.id);
+    setError("");
+    setNotice("");
+    try {
+      const res = await fetch(`/api/registrations/${row.id}`, { method: "DELETE" });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "The registration could not be deleted.");
+      setRows((current) => current.filter((item) => item.id !== row.id));
+      setNotice(`Deleted registration for “${label}”.`);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusyId("");
+    }
+  }
+
   return (
     <>
+      {error && <div className="alert alert--error">{error}</div>}
+      {notice && <div className="alert">{notice}</div>}
       <div className="form form--wide" style={{ marginBottom: "1rem" }}>
         <div className="form__row">
           <label>
@@ -82,6 +108,7 @@ export default function RegistrationTable({ rows }) {
               <th>Stay informed</th>
               <th>Session</th>
               <th>Registered</th>
+              {writable && <th></th>}
             </tr>
           </thead>
           <tbody>
@@ -96,11 +123,23 @@ export default function RegistrationTable({ rows }) {
                   {row.eventTag && <div className="hint">{row.eventTag}</div>}
                 </td>
                 <td style={{ whiteSpace: "nowrap" }}>{whenLabel(row.createdAt)}</td>
+                {writable && (
+                  <td>
+                    <button
+                      type="button"
+                      className="btn btn--danger btn--sm"
+                      disabled={busyId === row.id}
+                      onClick={() => remove(row)}
+                    >
+                      {busyId === row.id ? "Deleting…" : "Delete"}
+                    </button>
+                  </td>
+                )}
               </tr>
             ))}
             {!shown.length && (
               <tr>
-                <td colSpan={6}>
+                <td colSpan={writable ? 7 : 6}>
                   <p className="empty">No registrations match those filters.</p>
                 </td>
               </tr>
