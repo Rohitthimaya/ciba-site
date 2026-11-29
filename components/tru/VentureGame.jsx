@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/components/Analytics";
 
 /*
  * Venture Builder — the isometric 3D business game on the TRU Generator home page.
@@ -328,26 +329,65 @@ export default function VentureGame({ contactHref = "/tru-generator/contact" }) 
       cust: Math.max(0, stats.cust + choice.effect.cust),
       mom: clamp(stats.mom + choice.effect.mom, 0, 100),
     };
+    const nextRound = round + 1;
+    const score = next.cap + next.cust * 2 + next.mom;
+    track("game_choice", {
+      round: round + 1,
+      tone: choice.tone,
+      cap: next.cap,
+      cust: next.cust,
+      mom: next.mom,
+    });
     setStats(next);
     setFloors((f) => [...f, choice.tone]);
     setNote(choice.note);
     setLast({ ...choice.effect, id: round });
-    if (next.cap <= 0) setBust(true);
-    else setRound((r) => r + 1);
+    if (next.cap <= 0) {
+      setBust(true);
+      track("game_bust", { round: nextRound, cap: next.cap, cust: next.cust, mom: next.mom, score });
+    } else if (nextRound >= ROUNDS.length) {
+      setRound(nextRound);
+      const tier = TIERS.find((t) => score >= t.min);
+      track("game_complete", {
+        round: nextRound,
+        cap: next.cap,
+        cust: next.cust,
+        mom: next.mom,
+        score,
+        tier: tier?.title || "",
+      });
+    } else {
+      setRound(nextRound);
+    }
   }
 
   function restart() {
+    track("game_restart", { from_round: round, bust: bust || false });
     setRound(0);
     setStats(START);
     setFloors([]);
     setNote("");
     setLast(null);
     setBust(false);
+    track("game_start", { restart: true });
   }
+
+  useEffect(() => {
+    track("game_start", { restart: false });
+  }, []);
 
   const score = stats.cap + stats.cust * 2 + stats.mom;
   const tier = TIERS.find((t) => score >= t.min);
   const milestone = MILESTONES.find(([max]) => floors.length < max)[1];
+
+  function onCta(kind) {
+    track("cta_click", {
+      kind,
+      round,
+      bust: bust || false,
+      done: round >= ROUNDS.length,
+    });
+  }
 
   const deltaBadge = (key) => {
     if (!last || !last[key]) return null;
@@ -500,7 +540,11 @@ export default function VentureGame({ contactHref = "/tru-generator/contact" }) 
             </p>
             <div className="vg-actions">
               <button type="button" className="vg-btn" onClick={restart}>Try again</button>
-              <a className="vg-btn vg-btn--gold" href={contactHref}>
+              <a
+                className="vg-btn vg-btn--gold"
+                href={contactHref}
+                onClick={() => onCta("mentor")}
+              >
                 Talk to a real mentor
               </a>
             </div>
@@ -517,7 +561,11 @@ export default function VentureGame({ contactHref = "/tru-generator/contact" }) 
             </p>
             <div className="vg-actions">
               <button type="button" className="vg-btn" onClick={restart}>Play again</button>
-              <a className="vg-btn vg-btn--gold" href={contactHref}>
+              <a
+                className="vg-btn vg-btn--gold"
+                href={contactHref}
+                onClick={() => onCta("build")}
+              >
                 Build it for real — contact us
               </a>
             </div>

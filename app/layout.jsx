@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { Fraunces, Inter } from "next/font/google";
 import Script from "next/script";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -31,6 +33,9 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body>
         {children}
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
         <Script
           src="https://tag.simpli.fi/sifitag/5fa92fda-5148-457d-9d41-964bd6194640"
           strategy="afterInteractive"
