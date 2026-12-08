@@ -12,9 +12,9 @@
 .home-contact :is(a, button):focus-visible { outline-color: var(--field-sage); }
 .home ::selection { background: var(--field-sage); color: var(--field-ink); }
 .home h1, .home h2, .home h3 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
-.home h1 { font-size: clamp(3.2rem, 7.5vw, 6rem); line-height: .96; letter-spacing: -.04em; }
-.home h2 { font-size: clamp(2.35rem, 5.1vw, 4.6rem); line-height: 1; letter-spacing: -.038em; }
-.home h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.16; letter-spacing: -.02em; }
+.home h1 { font-size: clamp(3.2rem, 7.5vw, 6.35rem); line-height: var(--type-leading-display); letter-spacing: var(--type-tracking-display); }
+.home h2 { font-size: clamp(2.35rem, 5.1vw, 4.6rem); line-height: 1.04; letter-spacing: var(--type-tracking-heading); }
+.home h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: var(--type-leading-heading); letter-spacing: var(--type-tracking-heading); }
 .home p { max-width: 68ch; }
 .home h2 + p, .home p + p { margin-top: 1rem; }
 .home-block { padding-block: var(--field-space); }

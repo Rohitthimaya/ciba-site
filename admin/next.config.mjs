@@ -1,8 +1,10 @@
+import { resolve } from "node:path";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ["@ciba/shared"],
   turbopack: {
-    root: import.meta.dirname,
+    root: resolve(import.meta.dirname, ".."),
   },
   images: {
     remotePatterns: [

@@ -2,10 +2,10 @@
 /* Hallmark critique: keep the university identity visible and make calendar actions read like a directory. */
 
 :root {
-  --booking-field: #fffdf8;
-  --booking-border: #827384;
-  --booking-error: #7e2633;
-  --booking-error-paper: #f9e4e8;
+  --booking-field: var(--neutral-0);
+  --booking-border: var(--neutral-600);
+  --booking-error: var(--red-800);
+  --booking-error-paper: var(--red-50);
 }
 
 .tru.tru-editorial {
@@ -184,23 +184,24 @@
 }
 
 .tru .contentArea .event-list { padding: 0; margin: 0; border-top: 1px solid var(--site-rule); list-style: none; }
-.event-list__item {
+.tru .contentArea .event-list__item {
   display: grid;
   grid-template-columns: 4.4rem minmax(0, 1fr) auto;
   align-items: center;
   gap: .7rem clamp(1rem, 3vw, 1.8rem);
-  padding: 1.15rem 0;
+  padding: 1.3rem 0;
   border-bottom: 1px solid var(--site-rule);
 }
 .event-list__date { display: grid; justify-items: center; padding: .6rem .25rem; background: var(--field-ground); color: var(--site-text); }
 .event-list__date span { font: 600 .8rem/1.25 var(--font-sans); }
 .event-list__date strong { font: 500 1.85rem/1.15 var(--font-serif); }
-.tru .event-list__body h3 { margin: .1rem 0 .35rem; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.05; }
-.tru .event-list__body h3 a { color: var(--site-text); border: 0; text-decoration: none; }
-.tru .event-list__body h3 a:hover { text-decoration: underline; text-underline-offset: .13em; }
+.tru .event-list__body h3 { margin: .2rem 0 .3rem; font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: var(--type-leading-heading); letter-spacing: var(--type-tracking-heading); }
+.tru.tru-editorial .contentArea .event-list__body h3 a:is(:link, :visited) { color: var(--site-text); border: 0; text-decoration: none; }
+.tru.tru-editorial .contentArea .event-list__body h3 a:hover { color: var(--field-accent); text-decoration: underline; text-underline-offset: .16em; }
 .tru .event-list__body p:not(.site-label) { margin: 0; color: var(--site-muted); font-size: .9rem; }
 .tru .event-list a.event-list__link:not(.button) { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; padding: .52rem .78rem; border: 1px solid var(--booking-border); font-size: .84rem; font-weight: 700; }
 .tru .event-list a.event-list__link:hover { background: var(--field-sage); }
+.tru .contentArea .event-browser__tools input::placeholder { color: var(--site-muted); opacity: 1; }
 .event-browser__empty { padding: clamp(1.3rem, 4vw, 2.55rem); background: var(--field-ground); border: 1px solid var(--site-rule); }
 .tru .event-browser__empty h3 { margin: 0 0 .45rem; font-size: clamp(1.48rem, 2.9vw, 2rem); }
 .tru .event-browser__empty p { margin: 0 0 1rem; color: var(--site-muted); }

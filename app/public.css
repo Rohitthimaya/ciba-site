@@ -2,16 +2,16 @@
 /* Hallmark critique: common paper and ink, with a quieter opening for reading and booking. */
 
 :root {
-  --field-paper: #fbf7ed;
-  --field-ground: #eee8da;
-  --field-ink: #322735;
-  --field-muted: #615461;
-  --field-rule: #c9bec2;
-  --field-dark: #332a38;
-  --field-dark-rule: #716576;
-  --field-sage: #d3e3d4;
-  --field-accent: #5a3d58;
-  --field-focus: #714364;
+  --field-paper: var(--neutral-50);
+  --field-ground: var(--neutral-100);
+  --field-ink: var(--neutral-900);
+  --field-muted: var(--neutral-700);
+  --field-rule: var(--neutral-300);
+  --field-dark: var(--plum-900);
+  --field-dark-rule: var(--neutral-600);
+  --field-sage: var(--sage-100);
+  --field-accent: var(--plum-700);
+  --field-focus: var(--color-focus);
 }
 
 html, body { overflow-x: clip; }
@@ -203,9 +203,9 @@ html, body { overflow-x: clip; }
 .site-page .article .site-intro h1 { max-width: 23ch; margin: 0; font-size: clamp(2.3rem, 5.6vw, 5.5rem); letter-spacing: -.045em; line-height: 1.02; }
 .site-page .article__inner { max-width: 760px; }
 .article__back { margin: 1.45rem 0 1.15rem; font-size: .9rem; }
-.site-page .article__hero { border-radius: 0; box-shadow: 7px 7px 0 #d8d0dc; margin-top: 1.15rem; }
+.site-page .article__hero { border-radius: 0; box-shadow: 7px 7px 0 var(--plum-200); margin-top: 1.15rem; }
 .site-page .article__hero img { height: auto; aspect-ratio: 1.6; }
-.site-page .article__body blockquote { border-color: var(--plum); background: #eeebf1; border-radius: 0; }
+.site-page .article__body blockquote { border-color: var(--plum); background: var(--plum-50); border-radius: 0; }
 .site-page .recent-card { border-radius: 4px; box-shadow: none; border: 1px solid var(--site-rule); }
 .site-page .recent-card:hover { transform: none; }
 .site-page .recent-card:hover h3 { text-decoration: underline; text-underline-offset: .15em; }

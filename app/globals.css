@@ -1,22 +1,20 @@
 /* =========================================================
-   Central Interior Business Accelerator — styles
-   Brand: #615b73 (plum) #a9d3bd (sage) #3c352f (ink)
-          #f4f2e9 (cream) #ffffff (white)
+   Central Interior Business Accelerator
    ========================================================= */
 
 :root {
-  --plum: #615b73;
-  --plum-deep: #47425a;
-  --sage: #a9d3bd;
-  --sage-deep: #7fb096;
-  --ink: #3c352f;
-  --cream: #f4f2e9;
-  --white: #ffffff;
+  --plum: var(--plum-600);
+  --plum-deep: var(--plum-800);
+  --sage: var(--sage-300);
+  --sage-deep: var(--sage-400);
+  --ink: var(--neutral-900);
+  --cream: var(--neutral-50);
+  --white: var(--neutral-0);
   --bronze: #a98d72;
   --sand: #cbb59d;
 
-  --font-serif: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
 
   --radius-lg: 24px;
   --radius-md: 16px;
@@ -39,7 +37,7 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 
-h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.12; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: var(--type-leading-heading); }
 h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.01em; }
 h3 { font-size: 1.35rem; }
 
@@ -58,7 +56,7 @@ h3 { font-size: 1.35rem; }
 }
 .btn:hover { transform: translateY(-1px); }
 .btn--dark { background: var(--ink); color: var(--white); }
-.btn--dark:hover { background: #2b2622; }
+.btn--dark:hover { background: var(--plum-800); }
 .btn--ghost { border: 1.5px solid rgba(60, 53, 47, 0.25); color: var(--ink); background: transparent; }
 .btn--ghost:hover { border-color: var(--ink); }
 .btn--light { background: var(--white); color: var(--ink); box-shadow: 0 6px 24px rgba(0,0,0,0.12); }
@@ -276,7 +274,7 @@ h3 { font-size: 1.35rem; }
 .mission {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(140deg, var(--plum-deep) 0%, var(--plum) 55%, #7d7590 100%);
+  background: linear-gradient(140deg, var(--plum-deep) 0%, var(--plum) 55%, var(--plum-500) 100%);
   color: var(--white);
   padding: clamp(4.5rem, 10vw, 7rem) 0;
 }
@@ -453,7 +451,7 @@ h3 { font-size: 1.35rem; }
 
 /* Partners page — dark band with white logo tiles */
 .partners-hero {
-  background: linear-gradient(160deg, #3c352f 0%, #4a4038 45%, #615b73 100%);
+  background: linear-gradient(160deg, var(--ink) 0%, var(--plum-800) 45%, var(--plum-600) 100%);
   color: var(--white);
   padding: clamp(9rem, 16vw, 12rem) 0 clamp(4rem, 8vw, 6rem);
 }
@@ -493,7 +491,7 @@ h3 { font-size: 1.35rem; }
 
 /* Inner page header */
 .page-head {
-  background: linear-gradient(150deg, var(--plum-deep) 0%, var(--plum) 60%, #7d7590 100%);
+  background: linear-gradient(150deg, var(--plum-deep) 0%, var(--plum) 60%, var(--plum-500) 100%);
   color: var(--white);
   padding: clamp(9rem, 16vw, 12rem) 0 clamp(3.5rem, 6vw, 5rem);
 }
@@ -575,7 +573,7 @@ h3 { font-size: 1.35rem; }
 }
 
 .program-card--promo {
-  background: linear-gradient(150deg, var(--ink) 0%, #4a4038 60%, var(--plum-deep) 100%);
+  background: linear-gradient(150deg, var(--ink) 0%, var(--plum-900) 60%, var(--plum-deep) 100%);
   color: var(--cream);
   justify-content: center;
   text-align: center;
@@ -698,7 +696,7 @@ h3 { font-size: 1.35rem; }
 
 /* Land acknowledgment */
 .land {
-  background: linear-gradient(180deg, #d6ebdf 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage-100) 0%, var(--sage) 100%);
   padding: clamp(3rem, 6vw, 4.5rem) 0;
 }
 .land__inner { text-align: center; }
@@ -851,7 +849,7 @@ h3 { font-size: 1.35rem; }
   font-weight: 700;
   flex-shrink: 0;
 }
-.news-likes { color: #b85c5c; }
+.news-likes { color: var(--red-700); }
 
 /* Article detail page */
 .article {
@@ -1021,7 +1019,7 @@ h3 { font-size: 1.35rem; }
 
 /* CTA */
 .cta {
-  background: linear-gradient(140deg, var(--plum-deep) 0%, var(--plum) 55%, #7d7590 100%);
+  background: linear-gradient(140deg, var(--plum-deep) 0%, var(--plum) 55%, var(--plum-500) 100%);
   color: var(--white);
   padding: clamp(4.5rem, 10vw, 7.5rem) 0;
 }

@@ -1,16 +1,17 @@
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
+import "@ciba/shared/theme.css";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-fraunces",
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -21,8 +22,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={fraunces.variable}>
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className={`${newsreader.variable} ${inter.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
