@@ -1,13 +1,13 @@
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import Stats from "@/components/Stats";
-import ScrollReveal from "@/components/ScrollReveal";
 import LogoTile from "@/components/LogoTile";
-import SocialLinks from "@/components/SocialLinks";
-import { dummyImage } from "@/lib/siteImages";
-import { getPublishedNews, getSiteSettings } from "@/lib/cms";
-import { findImage, listImages } from "@/lib/serverImages";
+import { getPublishedEvents, getPublishedNews, getSiteSettings } from "@/lib/cms";
+import { getUpcomingEvents } from "@/lib/generatorEvents";
+import { findImage } from "@/lib/serverImages";
+import "./home.css";
 
 const newsImg = (n) => (n.base && findImage(n.base)) || n.image || n.fallback;
 
@@ -22,7 +22,6 @@ const SERVICES = [
 
 const GOALS = [
   {
-    tone: "goal--plum",
     title: "Driving Success",
     points: [
       "Elevate startups to achieve measurable success.",
@@ -30,7 +29,6 @@ const GOALS = [
     ],
   },
   {
-    tone: "goal--ink",
     title: "Providing Critical Knowledge",
     points: [
       "Hosting knowledge-building events, workshops, and education opportunities.",
@@ -38,7 +36,6 @@ const GOALS = [
     ],
   },
   {
-    tone: "goal--sage",
     title: "Building a Thriving Ecosystem",
     points: [
       "Growing our network throughout the Central Interior of B.C. to help you connect to a vibrant business community.",
@@ -46,7 +43,6 @@ const GOALS = [
     ],
   },
   {
-    tone: "goal--plumdeep",
     title: "Local Strength, Global Impact",
     points: [
       "Strengthening ties with local communities and industries.",
@@ -55,7 +51,6 @@ const GOALS = [
   },
 ];
 
-// Edit the url of each supporter here — tiles link out in a new tab.
 const SUPPORTERS = [
   { name: "Thompson Rivers University", url: "https://www.tru.ca" },
   { name: "Discovery Foundation", url: "https://www.discoveryfoundation.ca" },
@@ -67,184 +62,173 @@ const SUPPORTERS = [
   { name: "Innovate BC", url: "https://www.innovatebc.ca" },
 ];
 
+const DATE = new Intl.DateTimeFormat("en-CA", {
+  month: "short",
+  day: "numeric",
+  timeZone: "America/Vancouver",
+});
+
+const EVENTS_URL = "/tru-generator/events";
+
+export const revalidate = 3600;
+
+function Arrow({ diagonal = false }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+      <path d={diagonal ? "M6 18 18 6M7 6h11v11" : "M4 12h15m-6-6 6 6-6 6"} />
+    </svg>
+  );
+}
+
 export default async function Home() {
-  const [NEWS, settings] = await Promise.all([
+  const [news, settings, events] = await Promise.all([
     getPublishedNews(),
     getSiteSettings(),
+    getPublishedEvents(),
   ]);
-  const featured = NEWS[0] || NEWS[NEWS.length - 1];
-  const side = NEWS.slice(1, 3);
-  const contactEmail =
-    settings.contact?.email || "hello@acceleratebusiness.ca";
+  const [featured, ...otherNews] = news;
+  const upcoming = getUpcomingEvents(events, 3);
+  const contactEmail = settings.contact?.email || "hello@acceleratebusiness.ca";
 
   return (
     <>
+      <a href="#main-content" className="home-skip">Skip to content</a>
       <Navbar />
-      <main>
-        <Hero images={listImages("images/hero")} />
+      <main className="home" id="main-content">
+        <Hero />
 
-        <section className="section section--cream" id="about">
-          <div className="container split">
-            <div className="split__text reveal">
-              <p className="eyebrow">Who we are</p>
-              <h2>Let&apos;s build something incredible&nbsp;— together</h2>
-              <p>
-                <strong>Central Interior Business Accelerator</strong> (formerly Kamloops
-                Innovation) is a nonprofit organization dedicated to empowering emerging and
-                established organizations throughout the Central Interior region of British
-                Columbia to thrive and transform.
-              </p>
-              <p>
-                Sketching out your first business plan on the back of a napkin? Or a
-                battle-tested business owner looking to scale up? Either way, we&apos;ve got
-                your back. No more going it alone.
-              </p>
-              <a className="btn btn--dark" href="#contact">Learn more</a>
+        <section className="home-events" id="events" aria-labelledby="home-events-title">
+          <div className="container home-events__inner">
+            <div>
+              <p className="home-label"><span aria-hidden="true" /> TRU Generator events</p>
+              <h2 id="home-events-title">Get in the room.</h2>
+              <p>Meet other founders, learn something useful, and put it to work. Find and register for workshops, mentorship hours, and more.</p>
+              <a className="home-button home-button--dark" href={EVENTS_URL}>Browse &amp; register <Arrow /></a>
             </div>
-            <div className="split__media reveal">
-              <img
-                src={findImage("images/about") ?? dummyImage("ciba-about", 720, 560)}
-                alt="Entrepreneurs collaborating"
-              />
-            </div>
-          </div>
-
-          <div className="container audiences">
-            <h3 className="audiences__title">We work with organizations at every stage</h3>
-            <div className="audiences__grid">
-              <div className="audience audience--sage reveal">
-                <span className="audience__num">1</span>
-                <p>New business start ups that need support and guidance.</p>
-              </div>
-              <div className="audience audience--plum reveal" style={{ transitionDelay: "110ms" }}>
-                <span className="audience__num">2</span>
-                <p>Seasoned entrepreneurs who want to take their business to the next level.</p>
-              </div>
+            <div className="home-events__board">
+              <p className="home-index">On the calendar</p>
+              {upcoming.length ? (
+                <ul>
+                  {upcoming.map((event) => (
+                    <li key={event.id}>
+                      <a href={`${EVENTS_URL}/${event.id}`}>
+                        <time dateTime={event.start}>{DATE.format(new Date(event.start))}</time>
+                        <span>{event.title}{event.tag && <small>{event.tag}</small>}</span>
+                        <Arrow diagonal />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="home-events__empty">
+                  <p>No upcoming events are listed right now. Check the calendar for updates.</p>
+                  <a className="home-link" href={EVENTS_URL}>Open the calendar <Arrow /></a>
+                </div>
+              )}
             </div>
           </div>
         </section>
 
-        <section className="mission">
-          <div className="container mission__inner reveal">
-            <p className="eyebrow eyebrow--light">Mission</p>
-            <p className="mission__statement">
-              Inspire <em>innovation</em>, support <em>growth</em>, and empower the{" "}
-              <em>success</em> of startups and businesses across the Central Interior
-              of&nbsp;B.C.
-            </p>
+        <section className="home-block home-about" id="about">
+          <div className="container home-split">
+            <div className="home-about__copy">
+              <p className="home-label"><span aria-hidden="true" /> Who we are</p>
+              <h2>Good business starts with good company.</h2>
+              <p><strong>Central Interior Business Accelerator</strong> (formerly Kamloops Innovation) is a nonprofit that helps emerging and established businesses thrive across the Central Interior of British Columbia.</p>
+              <p>From the first sketch of a business plan to figuring out how to scale, you don&apos;t have to go it alone.</p>
+              <a className="home-link" href="/about">Meet CIBA <Arrow /></a>
+            </div>
+            <figure className="home-about__image">
+              <Image src="/images/hero/hero-6.jpeg" alt="Members of the CIBA business community gather for a group photo" width={500} height={500} sizes="(max-width: 760px) 92vw, 48vw" />
+              <figcaption>The people behind the progress</figcaption>
+            </figure>
           </div>
         </section>
 
-        <section className="section" id="what-we-do">
-          <div className="container whatwedo">
-            <div className="whatwedo__intro reveal">
-              <p className="eyebrow">What we do</p>
-              <h2>Turning &ldquo;what if&rdquo; into &ldquo;what&apos;s next&rdquo;</h2>
-              <p className="whatwedo__lead">
-                Got a business dream you can&apos;t shake? We&apos;re here for that. Whether
-                you&apos;re figuring out how to make your idea real, looking to work smarter
-                with AI, growing and scaling your enterprise, or protecting your big
-                ideas&nbsp;— <strong>Central Interior Business Accelerator</strong> helps
-                organizations like yours thrive and transform.
-              </p>
-              <p className="whatwedo__sub">
-                Find customized solutions to elevate your business through these programs
-                and services:
-              </p>
+        <section className="home-block home-path" id="what-we-do">
+          <div className="container home-split">
+            <div>
+              <p className="home-label"><span aria-hidden="true" /> What we do</p>
+              <h2>From &ldquo;what if&rdquo; to what&apos;s next.</h2>
+              <p>Whether you&apos;re validating your first idea, looking to work smarter with AI, or scaling an established business, we can help you find the right support.</p>
+              <a className="home-button home-button--dark" href="/programs">Explore our programs <Arrow /></a>
             </div>
-            <ul className="services">
-              {SERVICES.map((s, i) => (
-                <li className="service reveal" style={{ transitionDelay: `${i * 70}ms` }} key={s}>
-                  {s}
-                </li>
+            <ul className="home-services" aria-label="Business services">
+              {SERVICES.map((service, i) => (
+                <li key={service}><span aria-hidden="true">{String(i + 1).padStart(2, "0")} /</span>{service}</li>
               ))}
             </ul>
-            <div className="whatwedo__outro reveal">
-              <p>
-                Don&apos;t see a service or program you need? Get in touch today to see how
-                Central Interior Business Accelerator can elevate and strengthen your
-                organization. <strong>Ready when you are! Let&apos;s connect!</strong>
-              </p>
-              <a className="btn btn--dark" href="#contact">Connect with us</a>
-            </div>
           </div>
         </section>
 
         <Stats />
 
-        <section className="section section--cream" id="goals">
+        <section className="home-block home-goals" id="goals">
           <div className="container">
-            <p className="eyebrow">Our goals</p>
-            <h2>What we&apos;re building toward</h2>
-            <div className="goals-grid">
-              {GOALS.map((g, i) => (
-                <article
-                  className={`goal ${g.tone} reveal`}
-                  style={{ transitionDelay: `${i * 90}ms` }}
-                  key={g.title}
-                >
-                  <h3 className="goal__head">{g.title}</h3>
-                  <ul>
-                    {g.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
+            <div className="home-split home-goals__intro">
+              <div>
+                <p className="home-label"><span aria-hidden="true" /> Our mission</p>
+                <h2>Build businesses. Strengthen communities.</h2>
+              </div>
+              <p>Inspire innovation, support growth, and empower the success of startups and businesses across the Central Interior of B.C.</p>
+            </div>
+            <div className="home-goals__grid">
+              {GOALS.map(({ title, points }, i) => (
+                <article key={title}>
+                  <span className="home-index" aria-hidden="true">0{i + 1} /</span>
+                  <h3>{title}</h3>
+                  <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section" id="news">
-          <div className="container">
-            <div className="news-head reveal">
-              <div>
-                <p className="eyebrow">News</p>
-                <h2>What&apos;s happening</h2>
+        {featured && (
+          <section className="home-block home-news" id="news">
+            <div className="container">
+              <div className="home-section-head">
+                <div>
+                  <p className="home-label"><span aria-hidden="true" /> News</p>
+                  <h2>What&apos;s happening</h2>
+                </div>
+                <a className="home-link" href="/news">All news <Arrow /></a>
               </div>
-              <a className="btn btn--ghost" href="/news">More posts</a>
-            </div>
-            <div className="news-feature-grid">
-              {featured && (
-                <a href={`/news/${featured.slug}`} className="news-card news-card--featured reveal">
-                  <img src={newsImg(featured)} alt="" />
-                  <div className="news-card__body">
-                    <span className="news-card__date">{featured.tag}</span>
-                    <h3>{featured.title}</h3>
+              <div className="home-news__grid">
+                <article className="home-news__feature">
+                  <a href={`/news/${featured.slug}`}>
+                    <div className="home-news__image"><img src={newsImg(featured)} alt="" loading="lazy" /></div>
+                    <p className="home-index">{featured.tag}</p>
+                    <h3>{featured.title} <Arrow diagonal /></h3>
                     <p>{featured.text}</p>
-                    <span className="card__link">Read more</span>
-                  </div>
-                </a>
-              )}
-              <div className="news-side">
-                {side.map((n, i) => (
-                  <a
-                    href={`/news/${n.slug}`}
-                    className="news-card news-card--row reveal"
-                    style={{ transitionDelay: `${(i + 1) * 100}ms` }}
-                    key={n.slug}
-                  >
-                    <img src={newsImg(n)} alt="" />
-                    <div className="news-card__body">
-                      <span className="news-card__date">{n.tag}</span>
-                      <h3>{n.title}</h3>
-                      <p>{n.text}</p>
-                    </div>
                   </a>
-                ))}
+                </article>
+                <div className="home-news__other">
+                  {otherNews.slice(0, 2).map((item) => (
+                    <article key={item.slug}>
+                      <a href={`/news/${item.slug}`}>
+                        <p className="home-index">{item.tag}</p>
+                        <h3>{item.title} <Arrow diagonal /></h3>
+                        <p>{item.text}</p>
+                      </a>
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
-        <section className="section section--cream" id="supporters">
-          <div className="container supporters reveal">
-            <p className="eyebrow">Our supporters</p>
-            <h2>Stronger together</h2>
-            <p className="section__lead">
-              We&apos;re grateful to the partners and supporters who help open doors for
-              businesses across the Central Interior.
-            </p>
+        <section className="home-block home-supporters" id="supporters">
+          <div className="container">
+            <div className="home-section-head">
+              <div>
+                <p className="home-label"><span aria-hidden="true" /> Our supporters</p>
+                <h2>Stronger together.</h2>
+                <p>These partners help open doors for businesses across the Central Interior.</p>
+              </div>
+              <a className="home-link" href="/partners">Explore our partners <Arrow /></a>
+            </div>
             <div className="partners">
               {SUPPORTERS.map((s, i) => (
                 <LogoTile
@@ -258,8 +242,21 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="land" aria-label="Land acknowledgment">
-          <div className="container land__inner reveal">
+        <section className="home-block home-contact" id="contact">
+          <div className="container home-split">
+            <div>
+              <p className="home-label"><span aria-hidden="true" /> Get in touch</p>
+              <h2>Ready to build something?</h2>
+            </div>
+            <div>
+              <p>Tell us about your business. We&apos;ll help you find the right program, people, and path forward.</p>
+              <a className="home-button" href={`mailto:${contactEmail}`}>Contact us <Arrow /></a>
+            </div>
+          </div>
+        </section>
+
+        <section className="home-land" aria-label="Land acknowledgment">
+          <div className="container">
             <p>
               We acknowledge that Central Interior Business Accelerator operates within the
               unceded, ancestral lands of the Secwépemc, Nłeʔkepmxc, Ktunaxa, Syilx, Sníxt,
@@ -268,23 +265,8 @@ export default async function Home() {
             </p>
           </div>
         </section>
-
-        <section className="cta" id="contact">
-          <div className="container cta__inner">
-            <h2>Ready to build something?</h2>
-            <p>
-              Tell us about your business — we&apos;ll help you find the right program, people,
-              and path forward.
-            </p>
-            <a className="btn btn--light btn--lg" href={`mailto:${contactEmail}`}>
-              Contact us
-            </a>
-            <SocialLinks variant="on-dark" className="cta__socials" />
-          </div>
-        </section>
       </main>
       <Footer />
-      <ScrollReveal />
     </>
   );
 }

@@ -16,6 +16,7 @@ export default function Footer() {
             <a href="/about">About</a>
             <a href="/programs">Programs</a>
             <a href="/tru-generator">TRU Generator</a>
+            <a href="/tru-generator/events">Events</a>
           </div>
           <div>
             <h4>Connect</h4>

@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/about", label: "About" },
   { href: "/programs", label: "Programs" },
   { href: "/tru-generator", label: "TRU Generator" },
+  { href: "/tru-generator/events", label: "Events" },
   { href: "/partners", label: "Partners" },
   { href: "/news", label: "News" },
 ];
@@ -15,10 +16,12 @@ const LINKS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const isGen = pathname === "/tru-generator" || pathname?.startsWith("/tru-generator/");
+  const activeHref = LINKS.findLast(({ href }) => pathname === href || pathname?.startsWith(`${href}/`))?.href;
 
   return (
-    <header className={`nav-wrap${isGen ? " nav-wrap--gen" : ""}${open ? " open" : ""}`}>
+    <header className={`nav-wrap${isGen ? " nav-wrap--gen" : ""}${isHome ? " nav-wrap--home" : ""}${open ? " open" : ""}`}>
       <nav className="nav" aria-label="Main navigation">
         {/* On the Generator pages the TRU Generator logo sits on the banner photo instead */}
         {!isGen && (
@@ -32,19 +35,13 @@ export default function Navbar() {
         )}
 
         <ul className="nav__links">
-          {LINKS.map((l) => {
-            const active =
-              l.href === "/"
-                ? pathname === "/"
-                : pathname === l.href || pathname?.startsWith(`${l.href}/`);
-            return (
-              <li key={l.href}>
-                <a href={l.href} className={active ? "is-active" : undefined}>
-                  {l.label}
-                </a>
-              </li>
-            );
-          })}
+          {LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <a href={href} className={activeHref === href ? "is-active" : undefined} aria-current={activeHref === href ? "page" : undefined}>
+                {label}
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div className="nav__actions">
@@ -57,19 +54,21 @@ export default function Navbar() {
           className="nav__toggle"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          aria-controls="main-navigation-mobile"
+          onClick={() => setOpen((value) => !value)}
         >
           <span></span>
           <span></span>
         </button>
       </nav>
 
-      <div className="nav-mobile">
-        {LINKS.map((l) => (
-          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-            {l.label}
+      <div className="nav-mobile" id="main-navigation-mobile">
+        {LINKS.map(({ href, label }) => (
+          <a key={href} href={href} aria-current={activeHref === href ? "page" : undefined} onClick={() => setOpen(false)}>
+            {label}
           </a>
         ))}
+        <a href="/#contact" onClick={() => setOpen(false)}>Contact us</a>
       </div>
     </header>
   );
