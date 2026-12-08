@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import AdminSignInLink from "@/components/AdminSignInLink";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -64,6 +65,7 @@ export default function Navbar({ cinematic = false }) {
           </a>
         ))}
         <a href="/#contact" onClick={() => setOpen(false)}>Contact us</a>
+        <AdminSignInLink onClick={() => setOpen(false)} />
       </div>
     </header>
   );

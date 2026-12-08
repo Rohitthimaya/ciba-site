@@ -137,6 +137,7 @@ img { max-width: 100%; display: block; }
 .sidebar__avatar { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--plum-700); color: var(--white); font-weight: 700; }
 .sidebar__user strong, .sidebar__user small { display: block; overflow-wrap: anywhere; }
 .sidebar__user strong { color: var(--white); }
+.sidebar__user small { font-size: .75rem; }
 .sidebar__foot > .btn { align-self: start; color: var(--plum-50); border-color: var(--sidebar-rule); }
 .main {
   min-width: 0;
@@ -563,6 +564,10 @@ tr.is-selected td { background: var(--sage-50); }
   color: var(--muted);
   font-size: 0.92rem;
 }
+.login-password { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem; }
+.login-password label { flex: 1 1 11rem; }
+.login-password button { min-height: 2.6rem; }
+.login-card .login-help { margin: 1rem 0 0; }
 
 .media-grid {
   display: grid;

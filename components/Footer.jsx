@@ -1,3 +1,4 @@
+import AdminSignInLink from "@/components/AdminSignInLink";
 import SocialLinks from "@/components/SocialLinks";
 
 export default function Footer({ showLandAcknowledgment = false }) {
@@ -33,6 +34,7 @@ export default function Footer({ showLandAcknowledgment = false }) {
             <a href="/partners">Partners</a>
             <a href="/news">News</a>
             <a href="/#contact">Contact Us</a>
+            <AdminSignInLink />
           </div>
         </div>
       </div>

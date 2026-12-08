@@ -4,6 +4,17 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
+function signInDestination(next) {
+  if (!next?.startsWith("/")) return "/";
+  const origin = window.location.origin;
+  try {
+    const url = new URL(next, origin);
+    return url.origin === origin && !url.pathname.startsWith("//") ? url.pathname + url.search + url.hash : "/";
+  } catch {
+    return "/";
+  }
+}
+
 export default function LoginClient() {
   const router = useRouter();
   const params = useSearchParams();
@@ -12,6 +23,7 @@ export default function LoginClient() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [mode, setMode] = useState("password");
   const [message, setMessage] = useState("");
   const [error, setError] = useState(
@@ -41,29 +53,31 @@ export default function LoginClient() {
       return;
     }
 
-    const supabase = createClient();
-
     try {
+      const supabase = createClient();
       if (mode === "magic") {
         const { error: err } = await supabase.auth.signInWithOtp({
-          email,
+          email: email.trim(),
           options: {
             emailRedirectTo: `${window.location.origin}/auth/callback`,
+            shouldCreateUser: false,
           },
         });
         if (err) throw err;
         setMessage("Check your email for the magic link.");
       } else {
         const { error: err } = await supabase.auth.signInWithPassword({
-          email,
+          email: email.trim(),
           password,
         });
         if (err) throw err;
-        router.replace(params.get("next") || "/");
+        router.replace(signInDestination(params.get("next")));
         router.refresh();
       }
     } catch (err) {
-      setError(err.message || "Sign in failed");
+      setError(err.code === "invalid_credentials"
+        ? "That email and password did not match. Try again or use an email sign-in link."
+        : "We couldn't sign you in right now. Try again or contact your CIBA admin.");
     } finally {
       setLoading(false);
     }
@@ -107,23 +121,30 @@ export default function LoginClient() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
+                autoFocus
               />
             </label>
             {mode === "password" && (
-              <label>
-                Password
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                />
-              </label>
+              <div className="login-password">
+                <label>
+                  Password
+                  <input
+                    id="staff-password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                  />
+                </label>
+                <button type="button" className="btn btn--ghost btn--sm" aria-controls="staff-password" onClick={() => setShowPassword((visible) => !visible)}>
+                  {showPassword ? "Hide password" : "Show password"}
+                </button>
+              </div>
             )}
             <div className="form__actions">
               <button className="btn btn--primary" type="submit" disabled={loading}>
-                {loading ? "Please wait…" : mode === "magic" ? "Send magic link" : "Sign in"}
+                {loading ? "Please wait…" : mode === "magic" ? "Email me a link" : "Sign in"}
               </button>
               <button
                 type="button"
@@ -131,14 +152,16 @@ export default function LoginClient() {
                 disabled={loading}
                 onClick={() => {
                   setMode(mode === "password" ? "magic" : "password");
+                  setShowPassword(false);
                   setError("");
                   setMessage("");
                 }}
               >
-                Use {mode === "password" ? "magic link" : "password"}
+                {mode === "password" ? "Use an email link instead" : "Use password instead"}
               </button>
             </div>
           </form>
+          <p className="login-help">Need access or a password reset? Contact your CIBA admin.</p>
         </div>
       </main>
     </div>
