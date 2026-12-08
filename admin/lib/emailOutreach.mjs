@@ -33,7 +33,9 @@ export function summarizeAudiences(rows, events) {
 }
 
 export function mergeEmailText(text, fields) {
-  return text.replace(/\{([a-z_]+)\}/g, (token, field) =>
-    Object.hasOwn(fields, field) ? fields[field] : token,
-  );
+  return text.replace(/\{([a-z_]+)\}(\.?)/g, (token, field, period) => {
+    if (!Object.hasOwn(fields, field)) return token;
+    const value = String(fields[field]);
+    return value.endsWith(".") ? value : value + period;
+  });
 }
