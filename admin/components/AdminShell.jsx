@@ -13,6 +13,7 @@ const icons = {
   "/generator-programs": "programs",
   "/announcements": "announcements",
   "/registrations": "registrations",
+  "/email": "email",
   "/analytics": "analytics",
 };
 
