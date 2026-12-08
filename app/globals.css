@@ -505,94 +505,6 @@ h3 { font-size: 1.35rem; }
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Programs page */
-.program-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  align-items: stretch;
-}
-.program-card {
-  background: var(--white);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-  padding: 2rem 2rem 1.9rem;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.program-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 50px rgba(60, 53, 47, 0.16);
-}
-.program-card__logo {
-  height: 64px;
-  display: flex;
-  align-items: center;
-  margin-bottom: 1.2rem;
-}
-.program-card__logo img {
-  max-height: 64px;
-  max-width: 75%;
-  object-fit: contain;
-}
-.program-card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 0.8rem;
-}
-.program-card p {
-  font-size: 0.93rem;
-  color: rgba(60, 53, 47, 0.78);
-  margin-bottom: 0.9rem;
-}
-.program-card a {
-  color: var(--plum);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.program-card__cta { margin-top: auto; }
-
-.workshops {
-  margin-top: 0.3rem;
-}
-.workshops li {
-  padding: 0.7rem 0;
-  border-top: 1px solid rgba(60, 53, 47, 0.1);
-  font-size: 0.88rem;
-  line-height: 1.45;
-}
-.workshops__date {
-  display: block;
-  font-size: 0.73rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--sage-deep);
-  margin-bottom: 0.2rem;
-}
-
-.program-card--promo {
-  background: linear-gradient(150deg, var(--ink) 0%, var(--plum-900) 60%, var(--plum-deep) 100%);
-  color: var(--cream);
-  justify-content: center;
-  text-align: center;
-  gap: 0.3rem;
-}
-.program-card--promo h3 {
-  font-size: 1.7rem;
-  color: var(--white);
-}
-.program-card--promo p { color: rgba(244, 242, 233, 0.8); }
-.program-promo__eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--sage) !important;
-}
-.program-card--promo .btn { align-self: center; margin-top: 0.8rem; }
-
 /* About page */
 .about-intro p {
   max-width: 72ch;
@@ -1112,7 +1024,6 @@ h3 { font-size: 1.35rem; }
   .partners, .partners--page { grid-template-columns: 1fr 1fr; }
   .team-exec { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr; }
-  .program-grid { grid-template-columns: 1fr; }
   .news-row { grid-template-columns: 1fr; }
   .news-row__media img { min-height: 180px; aspect-ratio: 16 / 10; }
   .recent-posts__grid { grid-template-columns: 1fr; }
