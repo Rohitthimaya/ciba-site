@@ -4,18 +4,17 @@ import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const PHOTOS = [
-  ["/images/generator/hero.png", "Field testing a drone", "Two people with a drone in a field", "field"],
-  ["/images/hero/hero-3.jpeg", "Learning together at CIBA", "An audience watching a presentation"],
-  ["/images/hero/hero-1.jpeg", "The CIBA community", "A group posing behind the CIBA banner"],
-  ["/images/hero/hero-2.jpeg", "A room full of ideas", "People seated around tables during a talk"],
-  ["/images/hero/hero-4.jpeg", "Sharing work with the community", "Three presenters next to a projection screen"],
-  ["/images/hero/hero-5.jpeg", "Together at a CIBA event", "Five attendees posing for a photograph"],
-  ["/images/hero/hero-6.jpeg", "Meeting the CIBA community", "Attendees posing together in a meeting room"],
-  ["/images/hero/hero-7.jpeg", "A talk at TRU", "A speaker at a lectern in front of an audience"],
-  ["/images/hero/hero-8.jpeg", "Regional innovation networking", "Attendees behind a welcome sign at a networking event"],
+  ["/images/generator/drone-field.webp", "Field testing a drone", "A drone hovering in a field with its operators", "field"],
+  ["/images/about.jpg", "A workshop with CIBA", "Entrepreneurs discussing their work around a meeting table", "workshop"],
+  ["/images/generator/tru-campus.webp", "Thompson Rivers University", "People walking past a building at Thompson Rivers University", "campus"],
 ];
-const ROTATION_MS = 7000;
+const ROTATION_MS = 8000;
 const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const SLIDE_SIZES = "(max-width: 820px) 73vw, (max-width: 1390px) 55vw, 756px";
+const STATIC_SIZES = [
+  "(max-width: 480px) 92vw, (max-width: 1390px) 30vw, 421px",
+  "(max-width: 480px) 45vw, (max-width: 1390px) 30vw, 421px",
+];
 const wrap = index => (index + PHOTOS.length) % PHOTOS.length;
 
 function subscribeMotion(notify) {
@@ -47,7 +46,7 @@ export default function HeroGallery() {
     const updateVisibility = () => setVisible(!document.hidden);
     updateVisibility();
     document.addEventListener("visibilitychange", updateVisibility);
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= 0.25), { threshold: 0.25 });
     observer.observe(gallery.current);
     setEnhanced(true);
     return () => {
@@ -57,6 +56,7 @@ export default function HeroGallery() {
   }, []);
 
   const rotating = playing && !hovered && !reduced && inView && visible;
+  const next = wrap(index + 1);
   useEffect(() => {
     if (!rotating) return;
     const timeout = window.setTimeout(() => setIndex(wrap(index + 1)), ROTATION_MS);
@@ -110,8 +110,8 @@ export default function HeroGallery() {
         onPointerUp={endSwipe}
         onLostPointerCapture={() => { gesture.current = null; }}
       >
-        {PHOTOS.map(([src, caption, alt, crop], photo) => {
-          const position = photo === index ? "current" : photo === wrap(index - 1) ? "previous" : photo === wrap(index + 1) ? "next" : "rest";
+        {PHOTOS.map(([src, , alt, crop], photo) => {
+          const position = photo === index ? "current" : photo === next ? "next" : "previous";
           return (
             <li className="hero-gallery__print" key={src} data-position={position} data-crop={crop} aria-hidden={!reduced && position !== "current" ? true : undefined}>
               <Image
@@ -120,7 +120,7 @@ export default function HeroGallery() {
                 fill
                 preload={photo === 0}
                 loading={photo === 0 ? undefined : "lazy"}
-                sizes={reduced ? "(max-width: 740px) 31vw, 230px" : "(max-width: 740px) 73vw, (max-width: 1110px) 46vw, 510px"}
+                sizes={reduced ? STATIC_SIZES[photo === 0 ? 0 : 1] : SLIDE_SIZES}
                 draggable={false}
               />
             </li>
@@ -128,18 +128,15 @@ export default function HeroGallery() {
         })}
       </ul>
       <div className="hero-gallery__footer">
-        <p className="hero-gallery__caption" aria-live={playing ? "off" : "polite"} aria-atomic="true">
-          <span className="hero-gallery__number">{String(index + 1).padStart(2, "0")} / {String(PHOTOS.length).padStart(2, "0")}</span>
-          <span>{PHOTOS[index][1]}</span>
-        </p>
+        <p className="hero-gallery__caption" aria-live={playing ? "off" : "polite"} aria-atomic="true">{PHOTOS[index][1]}</p>
         <div className="hero-gallery__controls">
-          <button type="button" onClick={() => setPlaying(current => !current)} aria-label={playing ? "Pause photo rotation" : "Play photo rotation"}>
+          <button type="button" className="hero-gallery__previous" onClick={() => step(-1)} aria-label="Previous photo"><Arrow direction="back" /></button>
+          <button type="button" className="hero-gallery__next" onClick={() => step(1)} aria-label="Next photo"><Arrow direction="forward" /></button>
+          <button type="button" className="hero-gallery__pause" onClick={() => setPlaying(current => !current)} aria-label={playing ? "Pause photo rotation" : "Play photo rotation"}>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
               <path d={playing ? "M9 5v14m6-14v14" : "M8 5l11 7-11 7z"} />
             </svg>
           </button>
-          <button type="button" onClick={() => step(-1)} aria-label="Previous photo"><Arrow direction="back" /></button>
-          <button type="button" onClick={() => step(1)} aria-label="Next photo"><Arrow direction="forward" /></button>
         </div>
       </div>
     </div>

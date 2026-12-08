@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import PageIntro from "@/components/PageIntro";
+import SitePhoto from "@/components/SitePhoto";
 import Footer from "@/components/Footer";
 import LogoTile from "@/components/LogoTile";
 import { findImage } from "@/lib/serverImages";
@@ -33,7 +34,7 @@ export default function PartnersPage() {
     <>
       <Navbar />
       <main className="site-page site-page--partners">
-        <PageIntro label="Partners" title="Better together." note="A regional network">
+        <PageIntro label="Partners" title="Better together." aside={<SitePhoto scene="networking" />}>
           We work with local organizations to support entrepreneurs and build a stronger business community across the Central Interior of B.C.
         </PageIntro>
         <section className="section">

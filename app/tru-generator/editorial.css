@@ -97,7 +97,8 @@
   margin: 0;
   background: var(--site-ground);
   color: var(--site-paper);
-  border-radius: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--depth-control);
   border: 0;
   font: 700 .88rem/1.35 var(--font-sans);
   text-decoration: none;
@@ -105,10 +106,13 @@
 }
 .tru :is(a, button).generator-button:hover { background: var(--field-accent); color: var(--site-paper); }
 .tru .generator-button.button:hover { background: var(--field-accent) !important; }
-.tru :is(a, button).generator-button:active { transform: scale(.98); }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .tru :is(a, button).generator-button:hover:not(:disabled) { transform: translateY(-2px); }
+  .tru :is(a, button).generator-button:active:not(:disabled) { transform: translateY(1px); }
+}
 
 .tru .generator-content .contentArea a:not(.button) { color: var(--plum-deep); }
-.tru .generator-content .contentArea .button.tealbg { background: var(--site-ground); color: var(--site-paper); border-radius: 4px; }
+.tru .generator-content .contentArea .button.tealbg { background: var(--site-ground); color: var(--site-paper); border-radius: var(--radius-control); }
 .tru .generator-content .contentArea .button.tealbg:hover { background: var(--plum-deep); }
 .tru .generator-content .sidebar-right { background: var(--field-ground); }
 .tru .generator-content .program-more .button { margin-bottom: 0; }
@@ -192,14 +196,14 @@
   padding: 1.3rem 0;
   border-bottom: 1px solid var(--site-rule);
 }
-.event-list__date { display: grid; justify-items: center; padding: .6rem .25rem; background: var(--field-ground); color: var(--site-text); }
+.event-list__date { display: grid; justify-items: center; padding: .6rem .25rem; background: var(--field-ground); color: var(--site-text); border-radius: var(--radius-photo); }
 .event-list__date span { font: 600 .8rem/1.25 var(--font-sans); }
 .event-list__date strong { font: 500 1.85rem/1.15 var(--font-serif); }
 .tru .event-list__body h3 { margin: .2rem 0 .3rem; font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: var(--type-leading-heading); letter-spacing: var(--type-tracking-heading); }
 .tru.tru-editorial .contentArea .event-list__body h3 a:is(:link, :visited) { color: var(--site-text); border: 0; text-decoration: none; }
 .tru.tru-editorial .contentArea .event-list__body h3 a:hover { color: var(--field-accent); text-decoration: underline; text-underline-offset: .16em; }
 .tru .event-list__body p:not(.site-label) { margin: 0; color: var(--site-muted); font-size: .9rem; }
-.tru .event-list a.event-list__link:not(.button) { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; padding: .52rem .78rem; border: 1px solid var(--booking-border); font-size: .84rem; font-weight: 700; }
+.tru .event-list a.event-list__link:not(.button) { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; padding: .52rem .78rem; border: 1px solid var(--booking-border); border-radius: var(--radius-control); font-size: .84rem; font-weight: 700; }
 .tru .event-list a.event-list__link:hover { background: var(--field-sage); }
 .tru .contentArea .event-browser__tools input::placeholder { color: var(--site-muted); opacity: 1; }
 .event-browser__empty { padding: clamp(1.3rem, 4vw, 2.55rem); background: var(--field-ground); border: 1px solid var(--site-rule); }
@@ -234,7 +238,7 @@
 .booking__description { white-space: pre-line; }
 .tru .booking a.booking__jump:is(:link, :visited) { display: none; }
 .tru a.booking__jump::after { content: none; }
-.booking__panel { padding: clamp(1.15rem, 3vw, 2rem); border: 1px solid var(--site-rule); background: var(--field-sage); scroll-margin-top: 90px; }
+.booking__panel { padding: clamp(1.15rem, 3vw, 2rem); border: 1px solid var(--site-rule); border-radius: var(--radius-surface); box-shadow: var(--depth-surface); background: var(--field-sage); scroll-margin-top: 90px; }
 .booking__panel > :last-child { margin-bottom: 0; }
 .tru .booking-form { display: grid; gap: .85rem; margin: 0; }
 .tru .booking-form :is(h2, p) { margin: 0; }

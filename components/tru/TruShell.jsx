@@ -1,10 +1,11 @@
 import PageIntro from "@/components/PageIntro";
 import TruIcon from "./TruIcon";
+import SitePhoto from "@/components/SitePhoto";
 import { FOOTER_COLUMNS, FOOTER_MOTTO_LINKS, FOOTER_SOCIALS, SECTION_NAV } from "./truLinks";
 
 const HOME = "/tru-generator";
 
-export default function TruShell({ active = "home", title, summary, crumbs = [], banner, children }) {
+export default function TruShell({ active = "home", title, summary, crumbs = [], banner, photo, children }) {
   return (
     <div className="tru tru-editorial">
       <div className="generator-bar">
@@ -30,8 +31,8 @@ export default function TruShell({ active = "home", title, summary, crumbs = [],
         <PageIntro
           label={active === "home" ? "Thompson Rivers University · Kamloops, B.C." : "TRU Generator"}
           title={title}
-          note={!banner && "Entrepreneurship at TRU"}
-          aside={banner && (
+          note={!banner && !photo && "Entrepreneurship at TRU"}
+          aside={photo ? <SitePhoto scene={photo} /> : banner && (
             <figure className="generator-intro__photo">
               <img src={banner} alt="" />
             </figure>

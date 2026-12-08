@@ -1,13 +1,22 @@
 import Image from "next/image";
+import { Bricolage_Grotesque } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import Stats from "@/components/Stats";
 import LogoTile from "@/components/LogoTile";
+import SitePhoto from "@/components/SitePhoto";
 import { getPublishedEvents, getPublishedNews, getSiteSettings } from "@/lib/cms";
 import { getUpcomingEvents } from "@/lib/generatorEvents";
 import { findImage } from "@/lib/serverImages";
 import "./home.css";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
 
 const newsImg = (n) => (n.base && findImage(n.base)) || n.image || n.fallback;
 
@@ -82,15 +91,16 @@ export default async function Home() {
     <>
       <a href="#main-content" className="home-skip">Skip to content</a>
       <Navbar cinematic />
-      <main className="home" id="main-content">
+      <main className={`home ${bricolage.variable}`} id="main-content">
         <Hero />
 
         <section className="home-events" id="events" aria-labelledby="home-events-title">
           <div className="container home-events__inner">
             <div>
               <h2 id="home-events-title">TRU Generator events</h2>
-              <p>Meet other founders, learn something useful, and put it to work. Find and register for workshops, mentorship hours, and more.</p>
+              <p>Test an idea, ask a mentor, or meet other founders. Find your next workshop or office hour and register online.</p>
               <a className="home-button home-button--dark" href={EVENTS_URL}>Browse &amp; register <Arrow /></a>
+              <SitePhoto scene="talks" className="home-section-photo" />
             </div>
             <div className="home-events__board">
               <p className="home-index">On the calendar</p>
@@ -119,7 +129,7 @@ export default async function Home() {
         <section className="home-block home-about" id="about">
           <div className="container home-split">
             <div className="home-about__copy">
-              <h2>Local support, at every stage.</h2>
+              <h2>Build with people who know this region.</h2>
               <p><strong>Central Interior Business Accelerator</strong> (formerly Kamloops Innovation) is a nonprofit that helps emerging and established businesses thrive across the Central Interior of British Columbia.</p>
               <p>From the first sketch of a business plan to figuring out how to scale, you don&apos;t have to go it alone.</p>
               <a className="home-link" href="/about">Meet CIBA <Arrow /></a>
@@ -135,8 +145,9 @@ export default async function Home() {
           <div className="container home-split">
             <div>
               <h2>Programs for your next step.</h2>
-              <p>Whether you&apos;re validating your first idea, looking to work smarter with AI, or scaling an established business, we can help you find the right support.</p>
+              <p>Validate your first idea, put AI to work, or plan your next stage of growth. Find the program that fits where you are now.</p>
               <a className="home-button home-button--dark" href="/programs">Explore our programs <Arrow /></a>
+              <SitePhoto scene="programs" className="home-section-photo" />
             </div>
             <ul className="home-services" aria-label="Business services">
               {SERVICES.map((service) => (
@@ -161,10 +172,7 @@ export default async function Home() {
                   ))}
                 </div>
               </div>
-              <figure className="home-goals__photo">
-                <Image src="/images/hero/hero-3.jpeg" alt="An audience watching a presentation at a CIBA event" width={500} height={500} sizes="(max-width: 740px) 92vw, 500px" />
-                <figcaption>Learning together at a CIBA event</figcaption>
-              </figure>
+              <SitePhoto scene="community" className="home-goals__photo" />
             </div>
           </div>
         </section>
@@ -211,6 +219,7 @@ export default async function Home() {
               </div>
               <a className="home-link" href="/partners">Explore our partners <Arrow /></a>
             </div>
+            <SitePhoto scene="networking" className="home-section-photo home-partners-photo" />
             <div className="partners">
               {SUPPORTERS.map((s, i) => (
                 <LogoTile

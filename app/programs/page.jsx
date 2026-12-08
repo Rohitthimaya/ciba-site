@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import PageIntro from "@/components/PageIntro";
+import SitePhoto from "@/components/SitePhoto";
 import Footer from "@/components/Footer";
 import { findImage } from "@/lib/serverImages";
 
@@ -42,7 +43,7 @@ export default function ProgramsPage() {
     <>
       <Navbar />
       <main className="site-page site-page--programs">
-        <PageIntro label="Programs" title="Support at every stage." note="Find your next step">
+        <PageIntro label="Programs" title="Support at every stage." aside={<SitePhoto scene="workshop" />}>
           Mentorship, practical training, and connections for Central Interior businesses, from the first idea to the next stage of growth.
         </PageIntro>
 

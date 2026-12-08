@@ -17,6 +17,7 @@ export default async function TruGeneratorEventsPage() {
     <TruShell
       active="events"
       title="Events"
+      photo="talks"
       summary="Find hands-on workshops, mentorship sessions, speaker events, and other ways to meet the Generator community."
       crumbs={[
         { label: "TRU Home", href: "https://www.tru.ca/home.html" },

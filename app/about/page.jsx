@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Image from "next/image";
 import PageIntro from "@/components/PageIntro";
+import SitePhoto from "@/components/SitePhoto";
 import Footer from "@/components/Footer";
 import TeamCard, { Avatar } from "@/components/TeamCard";
 import { findImage, slugify } from "@/lib/serverImages";
@@ -118,6 +119,7 @@ export default function AboutPage() {
               <figcaption>Central Interior Business Accelerator</figcaption>
             </figure>
             <div className="tru-callout">
+              <SitePhoto scene="campus" />
               <h3>Powering the TRU Generator</h3>
               <p>
                 We also power the TRU Generator, the on-campus accelerator at Thompson Rivers

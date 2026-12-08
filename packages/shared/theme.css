@@ -41,4 +41,9 @@
   --type-tracking-heading: -.022em;
   --type-leading-display: .98;
   --type-leading-heading: 1.12;
+  --radius-control: 999px;
+  --radius-surface: .9rem;
+  --radius-photo: .7rem;
+  --depth-control: inset 0 1px color-mix(in srgb, var(--neutral-0) 30%, transparent), 0 2px 0 color-mix(in srgb, var(--plum-900) 23%, transparent);
+  --depth-surface: 0 2px 0 var(--plum-100), 0 8px 20px color-mix(in srgb, var(--plum-900) 8%, transparent);
 }

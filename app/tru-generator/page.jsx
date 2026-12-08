@@ -14,7 +14,6 @@ export const metadata = {
 const VIDEO_ID = "teA9WDKivuY";
 
 export default async function TruGeneratorPage() {
-  const banner = findImage("images/generator/hero") ?? undefined;
   const quoteImg = findImage("images/generator/quote") ?? dummyImage("ciba-gen-quote", 1100, 300);
   const cibaLogo = findImage("images/generator/ciba-logo") ?? "/images/ciba-logo.png";
   const settings = await getSiteSettings();
@@ -25,7 +24,7 @@ export default async function TruGeneratorPage() {
       active="home"
       title="TRU Generator"
       summary="Mentorship, workshops, and venture support for Thompson Rivers University students, faculty, staff, and alumni."
-      banner={banner}
+      photo="campus"
       crumbs={[{ label: "TRU Home", href: "https://www.tru.ca/home.html" }, { label: "TRU Generator" }]}
     >
       {/* Video + intro */}

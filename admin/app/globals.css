@@ -21,7 +21,7 @@
   --reverse-muted: var(--plum-200);
   --focus: var(--color-focus);
   --field-border: var(--neutral-600);
-  --radius: 3px;
+  --radius: var(--radius-surface);
   --font: var(--font-body);
   --display: var(--font-display);
 }
@@ -185,6 +185,7 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.1rem 1.2rem;
+  box-shadow: var(--depth-surface);
 }
 .card + .card { margin-top: 1rem; }
 
@@ -220,12 +221,17 @@ img { max-width: 100%; display: block; }
   gap: 0.35rem;
   border: none;
   min-height: 40px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-control);
   padding: 0.55rem 0.9rem;
   font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
-  transition: filter 0.15s ease, background 0.15s ease;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.btn:is(.btn--primary, .btn--teal) { box-shadow: var(--depth-control); }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .btn:hover:not(:disabled) { transform: translateY(-2px); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
 }
 .btn:hover { filter: brightness(1.05); }
 .btn:active:not(:disabled) { filter: brightness(.9); }
