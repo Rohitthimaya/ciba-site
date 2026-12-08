@@ -5,7 +5,7 @@ export default function Hero() {
     <section className="home-hero" id="home" aria-labelledby="home-title">
       <div className="container">
         <div className="home-hero__grid">
-          <h1 id="home-title">Build a business.<br />Build it here.</h1>
+          <h1 id="home-title">Build a business.<br /><span>Build it here.</span></h1>
           <div className="home-hero__copy">
             <p className="home-hero__lead">Mentorship and programs for entrepreneurs in B.C.&apos;s Central Interior.</p>
             <div className="home-hero__actions">

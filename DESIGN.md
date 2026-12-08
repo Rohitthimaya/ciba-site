@@ -1,6 +1,6 @@
 # CIBA Field Journal
 
-The public site takes its composition from a regional field journal: a quiet masthead, a large typographic opener, and a landing gallery of people at work and learning together. Show what starting a business here looks like; then make programs and the next events easy to find.
+The public site takes its composition from a regional field journal. The landing opens on a cinematic plum stage, with a large typographic opener and a gallery of people at work and learning together. Show what starting a business here looks like; then make programs and the next events easy to find.
 
 - Use warm paper, deep plum ink, and restrained sage. Use generous margins and fine rules instead of cards and ornamental contours.
 - Set headlines in Newsreader and body text in Inter. Keep captions in sentence case. Align list rows and date columns like a printed directory.

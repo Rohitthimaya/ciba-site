@@ -81,7 +81,7 @@ export default async function Home() {
   return (
     <>
       <a href="#main-content" className="home-skip">Skip to content</a>
-      <Navbar />
+      <Navbar cinematic />
       <main className="home" id="main-content">
         <Hero />
 
