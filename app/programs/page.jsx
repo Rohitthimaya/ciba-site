@@ -53,22 +53,22 @@ export default function ProgramsPage() {
             <h2>Find the right support.</h2>
             <div className="program-grid">
 
-              <article className="program-card">
-                <ProgramLogo slug="tru-generator" alt="TRU Generator" />
-                <h3>TRU Generator Program</h3>
-                <p>
-                  TRU Generator is an on-campus accelerator based in Kamloops, jointly
-                  operated by Thompson Rivers University and Central Interior Business
-                  Accelerator to support students, faculty, staff, and alumni with
-                  mentorship, workshops, and events.
-                </p>
-                <p className="program-card__cta">
-                  <a href="/tru-generator">Explore TRU Generator</a>
-                  {" · "}
-                  <a href="mailto:generator@acceleratebusiness.ca">
-                    generator@acceleratebusiness.ca
-                  </a>
-                </p>
+              <article className="program-card program-card--featured">
+                <SitePhoto scene="campus" className="program-card__photo" />
+                <div className="program-card__body">
+                  <ProgramLogo slug="tru-generator" alt="TRU Generator" />
+                  <h3>TRU Generator Program</h3>
+                  <p>
+                    TRU Generator is an on-campus accelerator based in Kamloops, jointly
+                    operated by Thompson Rivers University and Central Interior Business
+                    Accelerator to support students, faculty, staff, and alumni with
+                    mentorship, workshops, and events.
+                  </p>
+                  <p className="program-card__cta">
+                    <a className="program-next" href="/tru-generator">Explore TRU Generator <span aria-hidden="true">↗</span></a>
+                    <a href="mailto:generator@acceleratebusiness.ca">Email TRU Generator</a>
+                  </p>
+                </div>
               </article>
 
               <article className="program-card">
@@ -80,12 +80,10 @@ export default function ProgramsPage() {
                   pitch at Web Summit Vancouver.
                 </p>
                 <p>
-                  Entrepreneurs interested in showcasing their venture can inquire by
-                  emailing{" "}
-                  <a href="mailto:info@acceleratebusiness.ca?subject=R2WSV">
-                    info@acceleratebusiness.ca
-                  </a>{" "}
-                  with &ldquo;R2WSV&rdquo; in the subject line. More details coming soon.
+                  Interested in showcasing your venture? Contact CIBA to ask about the program.
+                </p>
+                <p className="program-card__cta">
+                  <a className="program-next" href="mailto:info@acceleratebusiness.ca?subject=R2WSV">Ask about Web Summit <span aria-hidden="true">↗</span></a>
                 </p>
               </article>
 
@@ -100,9 +98,8 @@ export default function ProgramsPage() {
                   protect their ideas and intellectual assets.
                 </p>
                 <p className="program-card__cta">
-                  Learn more here:{" "}
-                  <a href="https://www.accelerateip.ca" target="_blank" rel="noopener noreferrer">
-                    www.accelerateip.ca
+                  <a className="program-next" href="https://www.accelerateip.ca" target="_blank" rel="noopener noreferrer">
+                    Explore AccelerateIP <span aria-hidden="true">↗</span>
                   </a>
                 </p>
               </article>
@@ -118,21 +115,20 @@ export default function ProgramsPage() {
                   opportunities to accelerate growth and navigate key inflection points.
                 </p>
                 <p className="program-card__cta">
-                  Click to learn more:{" "}
                   <a
+                    className="program-next"
                     href="https://www.accelerateokanagan.com/programs/threesixty/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    ThreeSixty
-                  </a>{" "}
-                  ·{" "}
+                    Explore ThreeSixty <span aria-hidden="true">↗</span>
+                  </a>
                   <a
                     href="https://www.accelerateokanagan.com/programs/delta/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Delta
+                    Explore Delta <span aria-hidden="true">↗</span>
                   </a>
                 </p>
               </article>
@@ -147,9 +143,17 @@ export default function ProgramsPage() {
                   and competitiveness.
                 </p>
                 <p>
-                  Register below for our fall workshop series to find your AI opportunity,
-                  design and test your workflow, and build a practical rollout plan.
+                  Ask CIBA about future workshops. The fall 2026 series covered finding an AI
+                  opportunity, testing a workflow, and planning a rollout.
                 </p>
+                <p className="program-card__cta">
+                  <a className="program-next" href="mailto:info@acceleratebusiness.ca?subject=AI%20Workshops%20Fall%20Series">Ask about AI clinics <span aria-hidden="true">↗</span></a>
+                </p>
+              </article>
+
+              <article className="program-card program-card--promo">
+                <h3>Fall 2026 Workshop Series</h3>
+                <p>Applied AI Implementation Clinics for Interior B.C.</p>
                 <ul className="workshops">
                   {WORKSHOPS.map((w) => (
                     <li key={w.title}>
@@ -160,18 +164,9 @@ export default function ProgramsPage() {
                     </li>
                   ))}
                 </ul>
-              </article>
-
-              <article className="program-card program-card--promo">
-                <p className="program-promo__eyebrow">Fall series</p>
-                <h3>AI Workshop Fall&nbsp;Series</h3>
-                <p>
-                  Applied AI Implementation Clinics — Health, Clean &amp; Green —
-                  Interior&nbsp;BC.
+                <p className="program-card__cta">
+                  <a className="program-next" href="mailto:info@acceleratebusiness.ca?subject=AI%20Workshops%20Fall%20Series">Ask about future workshops <span aria-hidden="true">↗</span></a>
                 </p>
-                <a className="btn btn--light" href="mailto:info@acceleratebusiness.ca?subject=AI%20Workshops%20Fall%20Series">
-                  Register interest
-                </a>
               </article>
 
             </div>
