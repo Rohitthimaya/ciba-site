@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
+import PageIntro from "@/components/PageIntro";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import LogoTile from "@/components/LogoTile";
 import { findImage } from "@/lib/serverImages";
 
@@ -32,39 +32,29 @@ export default function PartnersPage() {
   return (
     <>
       <Navbar />
-      <main>
-        <section className="partners-hero">
-          <div className="container partners-hero__inner reveal">
-            <p className="eyebrow eyebrow--light">Partners</p>
-            <h1>Our partners</h1>
-            <p className="partners-hero__lead">
-              We collaborate with local partners to empower and support entrepreneurship
-              in the Central Interior of B.C. region to help foster a thriving environment
-              where businesses can thrive. Here are some of the key organizations we
-              collaborate with.
-            </p>
-
+      <main className="site-page site-page--partners">
+        <PageIntro label="Partners" title="Better together." note="A regional network">
+          We work with local organizations to support entrepreneurs and build a stronger business community across the Central Interior of B.C.
+        </PageIntro>
+        <section className="section">
+          <div className="container">
+            <p className="eyebrow">Our network</p>
+            <h2>Meet our partners.</h2>
             <div className="partners partners--page">
               {PARTNERS.map((p, i) => (
-                <div
-                  className="reveal"
-                  style={{ transitionDelay: `${(i % 5) * 70}ms` }}
+                <LogoTile
+                  name={p.name}
+                  url={p.url}
+                  src={findImage(`images/partners/partner-${i + 1}`)}
+                  variant="logo"
                   key={p.name}
-                >
-                  <LogoTile
-                    name={p.name}
-                    url={p.url}
-                    src={findImage(`images/partners/partner-${i + 1}`)}
-                    variant="logo"
-                  />
-                </div>
+                />
               ))}
             </div>
           </div>
         </section>
       </main>
       <Footer />
-      <ScrollReveal />
     </>
   );
 }

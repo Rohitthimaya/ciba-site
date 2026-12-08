@@ -22,37 +22,7 @@
 
 .home-skip:focus { transform: none; }
 
-.nav-wrap.nav-wrap--home {
-  position: sticky;
-  top: 0;
-  left: 0;
-  width: 100%;
-  transform: none;
-  background: var(--cream);
-  border-bottom: 1px solid #d8d3cd;
-}
-
-.nav-wrap--home .nav {
-  width: min(1240px, 92%);
-  margin-inline: auto;
-  min-height: 76px;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
-}
-
-.nav-wrap--home .nav__logo { flex-shrink: 0; mix-blend-mode: multiply; }
-.nav-wrap--home .nav__links { margin-inline: auto; }
-.nav-wrap--home .nav__links a { display: block; border-radius: 4px; }
-.nav-wrap--home .nav__links a:hover,
-.nav-wrap--home a[href="/tru-generator/events"] { background: #dce9db; color: #302b3a; }
-.nav-wrap--home [aria-current="page"] { text-decoration: underline; text-underline-offset: .35em; }
-.nav-wrap--home .nav__actions .btn { border-radius: 4px; background: #292637; }
-.nav-wrap--home .nav-mobile { margin: 0; border-radius: 0; background: var(--cream); }
-
-.home :is(a, button):focus-visible,
-.nav-wrap--home :is(a, button):focus-visible {
+.home :is(a, button):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -138,17 +108,6 @@
   background: var(--ground);
   color: var(--paper);
   padding-block: clamp(3.6rem, 5.6vw, 5rem);
-}
-
-.home-hero__contours {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: #615b73;
-  opacity: .55;
-  pointer-events: none;
 }
 
 .home-hero__grid, .home-split {
@@ -310,12 +269,7 @@
 }
 
 @media (max-width: 960px) {
-  .nav-wrap--home .nav { min-height: 62px; }
   .home-goals__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 961px) {
-  .nav-wrap.nav-wrap--home.open .nav-mobile { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -337,6 +291,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home *, .nav-wrap--home * { transition: none; }
+  .home * { transition: none; }
   .home-button:active, .home-news a:hover img { transform: none; }
 }

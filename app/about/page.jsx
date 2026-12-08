@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
+import Image from "next/image";
+import PageIntro from "@/components/PageIntro";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import TeamCard, { Avatar } from "@/components/TeamCard";
 import { findImage, slugify } from "@/lib/serverImages";
 
@@ -82,39 +83,40 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main>
-        <section className="page-head">
-          <div className="container">
-            <p className="eyebrow eyebrow--light">About us</p>
-            <h1>A decade of momentum</h1>
-            <p className="page-head__sub">
-              Empowering startups, growth-stage, and scaling companies across the Central
-              Interior since 2012.
-            </p>
-          </div>
-        </section>
+      <main className="site-page site-page--about">
+        <PageIntro label="About us" title="A decade of momentum" note="Regional roots. Real results.">
+          Empowering startups, growth-stage, and scaling companies across the Central Interior since 2012.
+        </PageIntro>
 
         <section className="section">
-          <div className="container about-intro reveal">
-            <p>
-              For over a decade, <strong>Central Interior Business Accelerator (CIBA)</strong>{" "}
-              has empowered startups, growth-stage, and scaling companies to thrive and
-              transform. Since 2012, we&apos;ve supported over 100 ventures, creating 150+
-              jobs, generating over $40M+ in revenue, and securing around $10M in new
-              investment. Our one-on-one mentorship has guided more than 300 entrepreneurs
-              on their journey to success.
-            </p>
-            <p>
-              Our programs foster valuable connections with seasoned mentors, advisors, and
-              industry experts. We deliver customized business training in strategy, finance,
-              market validation, marketing, technology integration, and communications. Our
-              growing network provides access to entrepreneurs, investors, potential
-              partners, and industry connections.
-            </p>
-            <p>
-              We&apos;re dedicated to nurturing the business ecosystem across the
-              Thompson-Nicola Regional District and South Cariboo.
-            </p>
+          <div className="container about-intro">
+            <div className="about-intro__copy">
+              <p className="eyebrow">Our story</p>
+              <h2>Rooted in the Central Interior.</h2>
+              <p>
+                For over a decade, <strong>Central Interior Business Accelerator (CIBA)</strong>{" "}
+                has empowered startups, growth-stage, and scaling companies to thrive and
+                transform. Since 2012, we&apos;ve supported over 100 ventures, creating 150+
+                jobs, generating over $40M+ in revenue, and securing around $10M in new
+                investment. Our one-on-one mentorship has guided more than 300 entrepreneurs
+                on their journey to success.
+              </p>
+              <p>
+                Our programs foster valuable connections with seasoned mentors, advisors, and
+                industry experts. We deliver customized business training in strategy, finance,
+                market validation, marketing, technology integration, and communications. Our
+                growing network provides access to entrepreneurs, investors, potential
+                partners, and industry connections.
+              </p>
+              <p>
+                We&apos;re dedicated to nurturing the business ecosystem across the
+                Thompson-Nicola Regional District and South Cariboo.
+              </p>
+            </div>
+            <figure className="about-intro__photo">
+              <Image src="/images/hero/hero-1.jpeg" alt="Members of the CIBA community together at a CIBA event" width={500} height={500} sizes="(max-width: 760px) 92vw, 42vw" />
+              <figcaption>Central Interior Business Accelerator</figcaption>
+            </figure>
             <div className="tru-callout">
               <h3>Powering the TRU Generator</h3>
               <p>
@@ -122,6 +124,7 @@ export default function AboutPage() {
                 University, where we fuel innovation by streamlining pathways to research and
                 commercialization for industry, students, and faculty at TRU.
               </p>
+              <a href="/tru-generator">Meet TRU Generator <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </section>
@@ -131,7 +134,7 @@ export default function AboutPage() {
             <p className="eyebrow">Our team</p>
             <h2>The people behind CIBA</h2>
 
-            <div className="team-exec reveal">
+            <div className="team-exec">
               <Avatar name={EXEC.name} photo={teamPhoto(EXEC.name)} className="avatar--lg" />
               <div className="team-exec__body">
                 <h3>{EXEC.name}</h3>
@@ -142,21 +145,20 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <p className="team-governance reveal">
+            <p className="team-governance">
               Central Interior Business Accelerator Society is governed by a board
               of&nbsp;directors.
             </p>
 
             <div className="team-grid">
-              {BOARD.map((m, i) => (
-                <TeamCard key={m.name} {...m} photo={teamPhoto(m.name)} delay={(i % 2) * 100} />
+              {BOARD.map((m) => (
+                <TeamCard key={m.name} {...m} photo={teamPhoto(m.name)} />
               ))}
             </div>
           </div>
         </section>
       </main>
       <Footer />
-      <ScrollReveal />
     </>
   );
 }

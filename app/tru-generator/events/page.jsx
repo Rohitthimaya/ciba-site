@@ -1,7 +1,8 @@
 import TruShell from "@/components/tru/TruShell";
-import GenCalendar from "@/components/GenCalendar";
-import { findImage } from "@/lib/serverImages";
+import EventBrowser from "@/components/EventBrowser";
 import { getPublishedEvents } from "@/lib/cms";
+
+export const revalidate = 3600;
 
 export const metadata = {
   title: "Events — TRU Generator",
@@ -10,15 +11,13 @@ export const metadata = {
 };
 
 export default async function TruGeneratorEventsPage() {
-  const banner = findImage("images/generator/hero") ?? undefined;
   const events = await getPublishedEvents();
 
   return (
     <TruShell
       active="events"
       title="Events"
-      truBar={false}
-      banner={banner}
+      summary="Find hands-on workshops, mentorship sessions, speaker events, and other ways to meet the Generator community."
       crumbs={[
         { label: "TRU Home", href: "https://www.tru.ca/home.html" },
         { label: "TRU Generator", href: "/tru-generator" },
@@ -26,11 +25,7 @@ export default async function TruGeneratorEventsPage() {
       ]}
     >
       <section id="calendar" aria-label="Events calendar">
-        <p>
-          Workshops, mentorship hours, speaker nights, and more — browse by month, week, day, or
-          year.
-        </p>
-        <GenCalendar events={events} renderedAt={new Date().toISOString()} />
+        <EventBrowser events={events} renderedAt={new Date().toISOString()} />
       </section>
     </TruShell>
   );

@@ -1,6 +1,5 @@
 import TruShell from "@/components/tru/TruShell";
 import TruIcon from "@/components/tru/TruIcon";
-import { findImage } from "@/lib/serverImages";
 
 export const metadata = {
   title: "Contact Us — TRU Generator",
@@ -13,14 +12,12 @@ const SOCIALS = [
 ];
 
 export default function TruGeneratorContactPage() {
-  const banner = findImage("images/generator/hero") ?? undefined;
 
   return (
     <TruShell
       active="contact"
       title="Contact Us"
-      truBar={false}
-      banner={banner}
+      summary="Visit us on campus, ask a question, or book an appointment with the Generator team."
       crumbs={[
         { label: "TRU Home", href: "https://www.tru.ca/home.html" },
         { label: "TRU Generator", href: "/tru-generator" },

@@ -29,6 +29,14 @@ See **[DEPLOY.md](./DEPLOY.md)** for a step-by-step handoff guide (domain + serv
 
 Printable PDF: [`docs/CIBA-Hosting-Domain-Handoff-Guide.pdf`](./docs/CIBA-Hosting-Domain-Handoff-Guide.pdf)
 
+### Preview events and registration locally
+
+With the public dev server stopped, run `node scripts/preview-events.mjs`.
+It starts the site on port 3000 with realistic upcoming events and a loopback
+Supabase fixture. Registration runs through the real site API but only the
+fixture receives and discards submissions. No production access is needed.
+Add `--empty` to preview the site with only past sessions.
+
 ## Adding your own images
 
 Local images live in **`public/images/`**. Replace the landing photos at their

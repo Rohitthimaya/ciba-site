@@ -3,6 +3,7 @@ import { Fraunces, Inter } from "next/font/google";
 import Script from "next/script";
 import Analytics from "@/components/Analytics";
 import "./globals.css";
+import "./public.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],

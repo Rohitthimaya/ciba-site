@@ -5,13 +5,6 @@ import { findImage } from "@/lib/serverImages";
 import { dummyImage } from "@/lib/siteImages";
 import { getSiteSettings } from "@/lib/cms";
 
-/*
- * TRU Generator home — a like-for-like rebuild of https://www.tru.ca/generator.html, plus the
- * Venture Builder game (which tru.ca does not have; the events calendar moved to its own page
- * at /tru-generator/events). Markup and class names follow TRU's page so the ported stylesheet
- * (./tru-port.css) applies unchanged.
- */
-
 export const metadata = {
   title: "TRU Generator — Central Interior Business Accelerator",
   description:
@@ -31,16 +24,16 @@ export default async function TruGeneratorPage() {
     <TruShell
       active="home"
       title="TRU Generator"
-      hideTitle
-      truBar={false}
+      summary="Mentorship, workshops, and venture support for Thompson Rivers University students, faculty, staff, and alumni."
       banner={banner}
       crumbs={[{ label: "TRU Home", href: "https://www.tru.ca/home.html" }, { label: "TRU Generator" }]}
     >
       {/* Video + intro */}
-      <div className="row">
+      <div className="row generator-welcome">
         <div className="medium-8 columns">
           <div className="flex-video widescreen">
             <iframe
+              loading="lazy"
               src={`https://www.youtube.com/embed/${videoId}?rel=0`}
               title="Visit TRU Generator"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -61,7 +54,6 @@ export default async function TruGeneratorPage() {
 
       <hr className="spacer" />
 
-      {/* Venture Builder game — our addition; everything else on this page mirrors tru.ca */}
       <section id="venture-game" aria-labelledby="venture-heading">
         <h2 id="venture-heading">Think you could run a startup? Prove it.</h2>
         <p className="vg-lead">

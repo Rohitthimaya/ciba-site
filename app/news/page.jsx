@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
+import PageIntro from "@/components/PageIntro";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import { getPublishedNews } from "@/lib/cms";
 import { findImage } from "@/lib/serverImages";
 
@@ -15,29 +15,21 @@ export default async function NewsPage() {
   return (
     <>
       <Navbar />
-      <main>
-        <section className="page-head">
-          <div className="container">
-            <p className="eyebrow eyebrow--light">News</p>
-            <h1>What&apos;s happening</h1>
-            <p className="page-head__sub">
-              Announcements, press releases, and success stories from across the
-              Central Interior.
-            </p>
-          </div>
-        </section>
+      <main className="site-page site-page--news">
+        <PageIntro label="News" title="What’s happening." note="From the Central Interior">
+          Announcements, press releases, and success stories from across the Central Interior.
+        </PageIntro>
 
-        <section className="section section--cream">
+        <section className="section">
           <div className="container news-list">
             {NEWS.map((n, i) => (
               <a
                 href={`/news/${n.slug}`}
-                className="news-row reveal"
-                style={{ transitionDelay: `${i * 80}ms` }}
+                className={`news-row${i === 0 ? " news-row--lead" : ""}`}
                 key={n.slug}
               >
                 <div className="news-row__media">
-                  <img src={(n.base && findImage(n.base)) || n.image || n.fallback} alt="" />
+                  <img src={(n.base && findImage(n.base)) || n.image || n.fallback} alt="" loading={i === 0 ? "eager" : "lazy"} />
                 </div>
                 <div className="news-row__body">
                   <div className="news-meta">
@@ -64,7 +56,6 @@ export default async function NewsPage() {
         </section>
       </main>
       <Footer />
-      <ScrollReveal />
     </>
   );
 }

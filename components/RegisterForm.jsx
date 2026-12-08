@@ -1,15 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function RegisterForm({ eventId, eventTitle }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const confirmation = useRef(null);
+
+  useEffect(() => {
+    if (done) confirmation.current?.focus({ preventScroll: true });
+  }, [done]);
 
   async function onSubmit(event) {
     event.preventDefault();
-    const data = new FormData(event.target);
+    if (busy) return;
+    const data = new FormData(event.currentTarget);
     setBusy(true);
     setError("");
     try {
@@ -24,44 +30,51 @@ export default function RegisterForm({ eventId, eventTitle }) {
           consent: data.get("consent"),
         }),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Could not register.");
-      setDone(true);
-    } catch (err) {
-      setError(err.message);
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.ok) {
+        setError(json?.error || "We couldn't save your registration. Please try again.");
+      } else {
+        setDone(true);
+      }
+    } catch {
+      setError("We couldn't reach the registration service. Please try again.");
+    } finally {
       setBusy(false);
     }
   }
 
   if (done) {
     return (
-      <p className="event-register__done">
-        You’re registered for {eventTitle}.
-      </p>
+      <div className="booking-form__done" ref={confirmation} tabIndex={-1}>
+        <p className="site-label">Registration complete</p>
+        <h2>You&apos;re registered.</h2>
+        <p>We&apos;ve saved your spot for <strong>{eventTitle}</strong>.</p>
+        <a href="/tru-generator/events">Browse more events <span aria-hidden="true">↗</span></a>
+      </div>
     );
   }
 
   return (
-    <form className="event-register" onSubmit={onSubmit}>
-      <h3>Register</h3>
-      <p className="event-register__required">* Required</p>
+    <form className="booking-form" onSubmit={onSubmit} aria-busy={busy}>
+      <p className="site-label">Save your spot</p>
+      <h2>Register for this event</h2>
+      <p className="booking-form__hint">Fields marked with an asterisk are required.</p>
       <label>
-        Name *
-        <input name="name" autoComplete="name" required maxLength={120} />
+        Full name *
+        <input name="name" autoComplete="name" required minLength={2} maxLength={120} />
       </label>
       <label>
         Email *
         <input name="email" type="email" autoComplete="email" required maxLength={180} />
       </label>
       <label>
-        Business idea
-        <span>Already have an idea or want to explore a new one? Both are welcome.</span>
-        <textarea name="businessIdea" rows={4} maxLength={2000} />
+        Business idea <span className="booking-form__optional">(optional)</span>
+        <span id="booking-idea-hint" className="booking-form__hint">Already have an idea or looking to explore one? Both are welcome.</span>
+        <textarea name="businessIdea" rows={3} maxLength={2000} aria-describedby="booking-idea-hint" />
       </label>
       <fieldset>
         <legend>
-          I consent to receiving information from TRU Generator/CIBA about upcoming programs, events,
-          workshops, and other activities. I would like to stay informed. *
+          Would you like to receive updates from TRU Generator and CIBA about upcoming programs, events, workshops, and other activities? *
         </legend>
         <label>
           <input type="radio" name="consent" value="yes" required /> Yes
@@ -70,9 +83,9 @@ export default function RegisterForm({ eventId, eventTitle }) {
           <input type="radio" name="consent" value="no" /> No
         </label>
       </fieldset>
-      {error && <p className="event-register__error">{error}</p>}
-      <button className="button tealbg" type="submit" disabled={busy}>
-        {busy ? "Sending…" : "Submit"}
+      {error && <p className="booking-form__error" role="alert">{error}</p>}
+      <button className="generator-button" type="submit" disabled={busy}>
+        {busy ? "Saving your spot…" : "Confirm registration"} <span aria-hidden="true">→</span>
       </button>
     </form>
   );

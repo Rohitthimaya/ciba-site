@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
+import PageIntro from "@/components/PageIntro";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import { findImage } from "@/lib/serverImages";
 
 function ProgramLogo({ slug, alt = "" }) {
@@ -41,23 +41,18 @@ export default function ProgramsPage() {
   return (
     <>
       <Navbar />
-      <main>
-        <section className="page-head">
-          <div className="container">
-            <p className="eyebrow eyebrow--light">Programs</p>
-            <h1>More support. More growth.</h1>
-            <p className="page-head__sub">
-              Find customized solutions to elevate your business through our programs
-              and services.
-            </p>
-          </div>
-        </section>
+      <main className="site-page site-page--programs">
+        <PageIntro label="Programs" title="Support at every stage." note="Find your next step">
+          Mentorship, practical training, and connections for Central Interior businesses, from the first idea to the next stage of growth.
+        </PageIntro>
 
-        <section className="section section--cream">
+        <section className="section">
           <div className="container">
+            <p className="eyebrow">Programs and workshops</p>
+            <h2>Find the right support.</h2>
             <div className="program-grid">
 
-              <article className="program-card reveal">
+              <article className="program-card">
                 <ProgramLogo slug="tru-generator" alt="TRU Generator" />
                 <h3>TRU Generator Program</h3>
                 <p>
@@ -75,7 +70,7 @@ export default function ProgramsPage() {
                 </p>
               </article>
 
-              <article className="program-card reveal" style={{ transitionDelay: "80ms" }}>
+              <article className="program-card">
                 <ProgramLogo slug="innovate-bc" alt="Innovate BC" />
                 <h3>Road to Web Summit Vancouver</h3>
                 <p>
@@ -93,7 +88,7 @@ export default function ProgramsPage() {
                 </p>
               </article>
 
-              <article className="program-card reveal" style={{ transitionDelay: "160ms" }}>
+              <article className="program-card">
                 <ProgramLogo slug="accelerate-ip" alt="AccelerateIP" />
                 <h3>AccelerateIP Program</h3>
                 <p>
@@ -111,7 +106,7 @@ export default function ProgramsPage() {
                 </p>
               </article>
 
-              <article className="program-card reveal">
+              <article className="program-card">
                 <ProgramLogo slug="accelerate-okanagan" alt="Accelerate Okanagan" />
                 <h3>ThreeSixty &amp; Delta Programs</h3>
                 <p>
@@ -141,7 +136,7 @@ export default function ProgramsPage() {
                 </p>
               </article>
 
-              <article className="program-card reveal" style={{ transitionDelay: "80ms" }}>
+              <article className="program-card">
                 <ProgramLogo slug="discovery-foundation" alt="Discovery Foundation" />
                 <h3>Applied AI Implementation Clinics Program</h3>
                 <p>
@@ -166,7 +161,7 @@ export default function ProgramsPage() {
                 </ul>
               </article>
 
-              <article className="program-card program-card--promo reveal" style={{ transitionDelay: "160ms" }}>
+              <article className="program-card program-card--promo">
                 <p className="program-promo__eyebrow">Fall series</p>
                 <h3>AI Workshop Fall&nbsp;Series</h3>
                 <p>
@@ -183,7 +178,6 @@ export default function ProgramsPage() {
         </section>
       </main>
       <Footer />
-      <ScrollReveal />
     </>
   );
 }

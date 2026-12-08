@@ -16,23 +16,18 @@ const LINKS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
-  const isGen = pathname === "/tru-generator" || pathname?.startsWith("/tru-generator/");
   const activeHref = LINKS.findLast(({ href }) => pathname === href || pathname?.startsWith(`${href}/`))?.href;
 
   return (
-    <header className={`nav-wrap${isGen ? " nav-wrap--gen" : ""}${isHome ? " nav-wrap--home" : ""}${open ? " open" : ""}`}>
+    <header className={`nav-wrap nav-wrap--editorial${open ? " open" : ""}`}>
       <nav className="nav" aria-label="Main navigation">
-        {/* On the Generator pages the TRU Generator logo sits on the banner photo instead */}
-        {!isGen && (
-          <a className="nav__logo" href="/">
-            <img
-              src="/images/ciba-logo.png"
-              alt="Central Interior Business Accelerator"
-              className="nav__logo-img"
-            />
-          </a>
-        )}
+        <a className="nav__logo" href="/">
+          <img
+            src="/images/ciba-logo.png"
+            alt="Central Interior Business Accelerator"
+            className="nav__logo-img"
+          />
+        </a>
 
         <ul className="nav__links">
           {LINKS.map(({ href, label }) => (
@@ -45,7 +40,7 @@ export default function Navbar() {
         </ul>
 
         <div className="nav__actions">
-          <a className={`btn ${isGen ? "btn--gen" : "btn--dark"}`} href="/#contact">
+          <a className="btn btn--dark" href="/#contact">
             Contact us
           </a>
         </div>
