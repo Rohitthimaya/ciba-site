@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const TAGS = ["Workshop", "Mentorship", "CEL", "SFT", "Assessment", "Placement", "Deadline"];
 
@@ -97,8 +97,13 @@ export default function CalendarTable({ events, writable, site }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [saving, setSaving] = useState(false);
+  const editorTitle = useRef(null);
+  const editTrigger = useRef(null);
 
   useEffect(() => setRows(events), [events]);
+  useEffect(() => {
+    if (editing) editorTitle.current?.focus();
+  }, [editing]);
 
   const tags = useMemo(() => unique(rows, "tag"), [rows]);
   const programs = useMemo(() => unique(rows, "program"), [rows]);
@@ -136,7 +141,8 @@ export default function CalendarTable({ events, writable, site }) {
     return sorted;
   }, [rows, query, tag, program, month, location, visibility, from, to, sort]);
 
-  function edit(row) {
+  function edit(row, trigger) {
+    editTrigger.current = trigger;
     setEditing(row.id);
     setDraft(draftFrom(row));
     setError("");
@@ -198,21 +204,21 @@ export default function CalendarTable({ events, writable, site }) {
   const tagOptions = [...new Set([...TAGS, ...tags, draft?.tag].filter(Boolean))];
 
   return (
-    <section>
-      <div className="toolbar">
-        <h2>Sessions</h2>
-        <p className="hint" style={{ margin: 0 }}>
-          {shown.length} of {rows.length}
+    <section className="workspace-section" aria-labelledby="sessions-title">
+      <div className="toolbar toolbar--sessions">
+        <h2 id="sessions-title">Sessions</h2>
+        <p className="table-result" role="status">
+          Showing {shown.length} of {rows.length} sessions
         </p>
       </div>
       <p className="hint" style={{ marginTop: 0 }}>
         Filter the calendar, then edit a session. Times are Pacific.
       </p>
 
-      <div className="form form--filters">
-        <label>
+      <div className="form form--filters" role="group" aria-label="Session filters">
+        <label className="session-filter--wide">
           Search
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Title, place, or detail" />
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Title, place, or detail" />
         </label>
         <label>
           Type
@@ -258,7 +264,7 @@ export default function CalendarTable({ events, writable, site }) {
             ))}
           </select>
         </label>
-        <label>
+        <label className="session-filter--wide">
           On the site
           <select value={visibility} onChange={(event) => setVisibility(event.target.value)}>
             <option value="">Published and hidden</option>
@@ -274,7 +280,7 @@ export default function CalendarTable({ events, writable, site }) {
           To
           <input type="date" value={to} onChange={(event) => setTo(event.target.value)} />
         </label>
-        <label>
+        <label className="session-filter--wide">
           Sort
           <select value={sort} onChange={(event) => setSort(event.target.value)}>
             <option value="date">Date</option>
@@ -286,22 +292,23 @@ export default function CalendarTable({ events, writable, site }) {
       </div>
 
       {draft && (
-        <form className="form card session-editor" onSubmit={save}>
+        <form className="form card session-editor" onSubmit={save} aria-labelledby="session-editor-title">
           <div className="toolbar">
-            <h3 style={{ margin: 0 }}>Edit session</h3>
+            <h3 id="session-editor-title" ref={editorTitle} tabIndex={-1}>{writable ? "Edit session" : "Session details"}</h3>
             <button
               type="button"
               className="btn btn--ghost btn--sm"
               onClick={() => {
                 setEditing(null);
                 setDraft(null);
+                editTrigger.current?.focus();
               }}
             >
               Close
             </button>
           </div>
-          {error && <div className="alert alert--error">{error}</div>}
-          {notice && <div className="alert alert--ok">{notice}</div>}
+          {error && <div className="alert alert--error" role="alert">{error}</div>}
+          {notice && <div className="alert alert--ok" role="status">{notice}</div>}
           <label>
             Title
             <input required disabled={!writable} value={draft.title} onChange={(event) => setField("title", event.target.value)} />
@@ -407,7 +414,7 @@ export default function CalendarTable({ events, writable, site }) {
         </form>
       )}
 
-      <div className="table-wrap">
+      <div className="table-wrap" role="region" aria-label="Calendar sessions" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -418,7 +425,7 @@ export default function CalendarTable({ events, writable, site }) {
               <th>Program</th>
               <th>Location</th>
               <th>On the site</th>
-              <th></th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -429,7 +436,7 @@ export default function CalendarTable({ events, writable, site }) {
                   {row.allDay ? "All day" : `${timeLabel(row.start_at)} – ${timeLabel(row.end_at)}`}
                 </td>
                 <td>
-                  {row.title}
+                  <strong>{row.title}</strong>
                   {row.outcome && <div className="hint">{row.outcome}</div>}
                 </td>
                 <td>
@@ -437,10 +444,10 @@ export default function CalendarTable({ events, writable, site }) {
                 </td>
                 <td>{row.program || "—"}</td>
                 <td>{row.location || "—"}</td>
-                <td>{row.published ? "Published" : "Hidden"}</td>
+                <td><span className={`badge ${row.published ? "badge--ok" : "badge--warn"}`}>{row.published ? "Published" : "Hidden"}</span></td>
                 <td style={{ whiteSpace: "nowrap" }}>
-                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => edit(row)}>
-                    Edit
+                  <button type="button" className="btn btn--ghost btn--sm" onClick={(event) => edit(row, event.currentTarget)}>
+                    {writable ? "Edit" : "View"}
                   </button>
                   {writable && (
                     <button
@@ -459,7 +466,7 @@ export default function CalendarTable({ events, writable, site }) {
             {!shown.length && (
               <tr>
                 <td colSpan={8}>
-                  <p className="empty">No sessions match those filters.</p>
+                  <p className="empty"><strong>{rows.length ? "No matching sessions." : "No sessions yet."}</strong><br />{rows.length ? "Try another search or broaden your filters." : writable ? "Import a Word program plan to add sessions to the calendar." : "Sessions will appear when a program plan is imported."}</p>
                 </td>
               </tr>
             )}

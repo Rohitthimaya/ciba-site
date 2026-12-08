@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import WorkspaceIcon from "@/components/WorkspaceIcon";
 
 export default function PlanUpload() {
   const router = useRouter();
@@ -38,7 +39,7 @@ export default function PlanUpload() {
 
   return (
     <form
-      className="card"
+      className="plan-upload"
       onSubmit={(event) => {
         event.preventDefault();
       }}
@@ -60,14 +61,15 @@ export default function PlanUpload() {
           upload(event.dataTransfer.files?.[0]);
         }}
       >
-        <strong>{busy ? "Reading the document…" : "Drop the Word document here"}</strong>
-        <span>
-          {busy && name
-            ? name
-            : "Or click to choose a .docx. Sessions, deadlines, and details go straight onto the calendar."}
+        <span className="plan-upload__icon"><WorkspaceIcon name="upload" /></span>
+        <span className="plan-upload__copy" aria-live="polite">
+          <strong>{busy ? "Reading the document…" : "Import a program plan"}</strong>
+          <span>{busy && name ? name : "Drop a Word document to publish its sessions and deadlines."}</span>
         </span>
+        <span className="btn btn--primary plan-upload__button">{busy ? "Importing…" : "Choose .docx"}</span>
         <input
           type="file"
+          aria-label="Choose a Word document to import"
           accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
           disabled={busy}
           onChange={(event) => {
@@ -77,7 +79,7 @@ export default function PlanUpload() {
           }}
         />
       </label>
-      {error && <div className="alert alert--error">{error}</div>}
+      {error && <div className="alert alert--error" role="alert">{error}</div>}
     </form>
   );
 }

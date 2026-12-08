@@ -1,6 +1,7 @@
 import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
 import AnnouncementBoard from "@/components/AnnouncementBoard";
+import WorkspaceHeading from "@/components/WorkspaceHeading";
 
 export const dynamic = "force-dynamic";
 
@@ -21,8 +22,7 @@ export default async function AnnouncementsAdminPage() {
 
   return (
     <>
-      <div className="toolbar">
-        <h2>Announcements</h2>
+      <WorkspaceHeading title="Announcements" actions={
         <a
           className="btn btn--ghost btn--sm"
           href={`${siteUrl}/tru-generator/announcements`}
@@ -31,10 +31,9 @@ export default async function AnnouncementsAdminPage() {
         >
           View announcements page
         </a>
-      </div>
-      <p className="hint" style={{ marginTop: 0 }}>
+      }>
         Post updates for the TRU Generator site. Each one has a title, text, and optional image.
-      </p>
+      </WorkspaceHeading>
       {missing && (
         <div className="alert">
           The announcements table is not set up yet. Ask to apply the{" "}

@@ -4,6 +4,7 @@ import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
 import PlanActions from "@/components/PlanActions";
 import DeleteSessionButton from "@/components/DeleteSessionButton";
+import WorkspaceHeading from "@/components/WorkspaceHeading";
 import { getPlan } from "@/lib/programPlan/store.mjs";
 
 function whenLabel(event) {
@@ -37,17 +38,13 @@ export default async function PlanDetailPage({ params }) {
 
   return (
     <>
-      <div className="toolbar">
-        <div>
-          <h2 style={{ marginBottom: "0.25rem" }}>{plan.title}</h2>
-          <p className="hint" style={{ margin: 0 }}>
-            {plan.filename} · {(events || []).length} sessions on the calendar
-          </p>
-        </div>
+      <WorkspaceHeading title={plan.title} actions={
         <Link className="btn btn--ghost btn--sm" href="/">
-          Calendar
+          Back to calendar
         </Link>
-      </div>
+      }>
+        {plan.filename} · {(events || []).length} sessions on the calendar
+      </WorkspaceHeading>
 
       {writable && <PlanActions id={plan.id} />}
 
@@ -76,7 +73,7 @@ export default async function PlanDetailPage({ params }) {
         </div>
       )}
 
-      <div className="table-wrap" style={{ marginTop: "1rem" }}>
+      <div className="table-wrap" role="region" aria-label="Imported sessions" tabIndex={0} style={{ marginTop: "1rem" }}>
         <table>
           <thead>
             <tr>

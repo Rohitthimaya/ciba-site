@@ -71,56 +71,78 @@ export default function LoginClient() {
 
   return (
     <div className="login-page">
-      <div className="login-card">
-        <h1>CIBA Admin</h1>
-        <p>Sign in to drop a program document onto the calendar.</p>
+      <div className="login-brand">
+        <div className="login-brand__identity">
+          <span className="workspace-mark" aria-hidden="true"><i /><i /></span>
+          <strong>CIBA Admin</strong>
+        </div>
+        <svg className="login-brand__contours" aria-hidden="true" viewBox="0 0 640 480" preserveAspectRatio="xMidYMax slice">
+          {Array.from({ length: 11 }, (_, index) => (
+            <path key={index} d="M-112 365C16 195 144 407 274 290S469 65 702 105" transform={`translate(0 ${index * 17})`} />
+          ))}
+        </svg>
+        <div className="login-brand__copy">
+          <p>TRU Generator</p>
+          <p>Manage the calendar, programs and registrations in one place.</p>
+        </div>
+      </div>
+      <main className="login-panel">
+        <div className="login-card">
+          <h1>Sign in to CIBA Admin</h1>
+          <p>{mode === "magic" ? "Enter your email to receive a sign-in link." : "Use your staff account to access the workspace."}</p>
 
-        {setup && (
-          <div className="alert alert--info">
-            Configure <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-            <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in <code>admin/.env.local</code>.
-          </div>
-        )}
-        {error && <div className="alert alert--error">{error}</div>}
-        {message && <div className="alert alert--ok">{message}</div>}
+          {setup && (
+            <div className="alert alert--info">
+              Configure <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
+              <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in <code>admin/.env.local</code>.
+            </div>
+          )}
+          {error && <div className="alert alert--error" role="alert">{error}</div>}
+          {message && <div className="alert alert--ok" role="status">{message}</div>}
 
-        <form className="form" onSubmit={onSubmit}>
-          <label>
-            Email
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="email"
-            />
-          </label>
-          {mode === "password" && (
+          <form className="form" onSubmit={onSubmit}>
             <label>
-              Password
+              Email
               <input
-                type="password"
+                type="email"
                 required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
               />
             </label>
-          )}
-          <div className="form__actions">
-            <button className="btn btn--primary" type="submit" disabled={loading}>
-              {loading ? "Please wait…" : mode === "magic" ? "Send magic link" : "Sign in"}
-            </button>
-            <button
-              type="button"
-              className="btn btn--ghost"
-              onClick={() => setMode(mode === "password" ? "magic" : "password")}
-            >
-              Use {mode === "password" ? "magic link" : "password"}
-            </button>
-          </div>
-        </form>
-      </div>
+            {mode === "password" && (
+              <label>
+                Password
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                />
+              </label>
+            )}
+            <div className="form__actions">
+              <button className="btn btn--primary" type="submit" disabled={loading}>
+                {loading ? "Please wait…" : mode === "magic" ? "Send magic link" : "Sign in"}
+              </button>
+              <button
+                type="button"
+                className="btn btn--ghost"
+                disabled={loading}
+                onClick={() => {
+                  setMode(mode === "password" ? "magic" : "password");
+                  setError("");
+                  setMessage("");
+                }}
+              >
+                Use {mode === "password" ? "magic link" : "password"}
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
     </div>
   );
 }

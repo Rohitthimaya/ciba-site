@@ -1,6 +1,7 @@
 import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
 import RegistrationTable from "@/components/RegistrationTable";
+import WorkspaceHeading from "@/components/WorkspaceHeading";
 import { listRegistrations } from "@/lib/registrations.mjs";
 
 export default async function RegistrationsPage() {
@@ -10,14 +11,11 @@ export default async function RegistrationsPage() {
 
   return (
     <>
-      <div className="toolbar">
-        <h2>Registrations</h2>
-      </div>
-      <p className="hint" style={{ marginTop: 0 }}>
-        Each session asks for name, email, business idea, and whether they want to stay informed. Filter the answers here.
-      </p>
+      <WorkspaceHeading title="Registrations">
+        Review sign-ups across sessions and see who opted in to receive updates.
+      </WorkspaceHeading>
       {error && <div className="alert alert--error">{error.message}</div>}
-      {!error && !rows.length && <p className="empty">No registrations yet.</p>}
+      {!error && !rows.length && <div className="card"><p className="empty"><strong>No registrations yet.</strong><br />Sign-ups from the public calendar will appear here.</p></div>}
       {!error && rows.length > 0 && (
         <RegistrationTable rows={rows} writable={canWriteContent(profile.role)} />
       )}

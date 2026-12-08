@@ -4,6 +4,7 @@ import { canWriteContent } from "@/lib/roles";
 import PlanUpload from "@/components/PlanUpload";
 import CalendarTable from "@/components/CalendarTable";
 import DeletePlanButton from "@/components/DeletePlanButton";
+import WorkspaceHeading from "@/components/WorkspaceHeading";
 import { listCalendarEvents, listPlans } from "@/lib/programPlan/store.mjs";
 
 export default async function CalendarHomePage() {
@@ -16,63 +17,60 @@ export default async function CalendarHomePage() {
 
   return (
     <>
-      <div className="toolbar">
-        <h2>Calendar</h2>
-      </div>
-      <p className="hint" style={{ marginTop: 0 }}>
-        Drop in the program document. Its sessions are published on the TRU Generator calendar.
-      </p>
+      <WorkspaceHeading title="Calendar">
+        Manage the sessions and deadlines on the public TRU Generator calendar.
+      </WorkspaceHeading>
 
       {error && <div className="alert alert--error">{error.message}</div>}
       {eventError && <div className="alert alert--error">{eventError.message}</div>}
       {writable && !error && <PlanUpload />}
 
-      <div style={{ marginTop: "1.5rem" }}>
-        <CalendarTable events={events} writable={writable} site={site} />
-      </div>
+      <CalendarTable events={events} writable={writable} site={site} />
 
-      <h3 style={{ marginTop: "1.75rem" }}>Imported documents</h3>
-      <div className="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Plan</th>
-              <th>File</th>
-              <th>Sessions</th>
-              <th>Imported</th>
-              {writable && <th></th>}
-            </tr>
-          </thead>
-          <tbody>
-            {(plans || []).map((plan) => {
-              const counts = plan.summary?.counts || {};
-              const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
-              return (
-                <tr key={plan.id}>
-                  <td>
-                    <Link href={`/plans/${plan.id}`}>{plan.title}</Link>
-                  </td>
-                  <td>{plan.filename}</td>
-                  <td>{total}</td>
-                  <td>{new Date(plan.created_at).toLocaleString()}</td>
-                  {writable && (
-                    <td>
-                      <DeletePlanButton id={plan.id} title={plan.title} />
-                    </td>
-                  )}
-                </tr>
-              );
-            })}
-            {!error && !plans?.length && (
+      <section className="workspace-section" aria-labelledby="imported-documents-title">
+        <h2 id="imported-documents-title">Imported documents</h2>
+        <div className="table-wrap" role="region" aria-label="Imported documents" tabIndex={0}>
+          <table>
+            <thead>
               <tr>
-                <td colSpan={writable ? 5 : 4}>
-                  <p className="empty">Nothing on the calendar yet. Drop a Word document above.</p>
-                </td>
+                <th>Plan</th>
+                <th>File</th>
+                <th>Sessions</th>
+                <th>Imported</th>
+                {writable && <th></th>}
               </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {(plans || []).map((plan) => {
+                const counts = plan.summary?.counts || {};
+                const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+                return (
+                  <tr key={plan.id}>
+                    <td>
+                      <Link href={`/plans/${plan.id}`}>{plan.title}</Link>
+                    </td>
+                    <td>{plan.filename}</td>
+                    <td>{total}</td>
+                    <td>{new Date(plan.created_at).toLocaleString()}</td>
+                    {writable && (
+                      <td>
+                        <DeletePlanButton id={plan.id} title={plan.title} />
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}
+              {!error && !plans?.length && (
+                <tr>
+                  <td colSpan={writable ? 5 : 4}>
+                    <p className="empty">Nothing on the calendar yet. Drop a Word document above.</p>
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </>
   );
 }
