@@ -55,9 +55,10 @@ export default function EventEditor({ initial, profile }) {
 
     try {
       if (isNew) {
-        const { data, error: err } = await supabase.from("events").insert(payload).select("id").single();
+        const { error: err } = await supabase.from("events").insert(payload);
         if (err) throw err;
-        router.replace(`/events/${data.id}`);
+        router.push("/calendar?added=1");
+        router.refresh();
       } else {
         const { error: err } = await supabase.from("events").update(payload).eq("id", initial.id);
         if (err) throw err;
@@ -80,12 +81,11 @@ export default function EventEditor({ initial, profile }) {
   return (
     <>
       <div className="toolbar">
-        <h2>{isNew ? "New event" : "Edit event"}</h2>
-        <Link className="btn btn--ghost btn--sm" href="/events">
-          Back
-        </Link>
+        <h1>{isNew ? "Add session" : "Edit session"}</h1>
+        {isNew ? <Link className="btn btn--ghost btn--sm" href="/calendar">Back to calendar</Link>
+          : <Link className="btn btn--ghost btn--sm" href="/events">Back to events</Link>}
       </div>
-      {error && <div className="alert alert--error">{error}</div>}
+      {error && <div className="alert alert--error" role="alert">{error}</div>}
       <form className="form card" onSubmit={save}>
         <label>
           Title

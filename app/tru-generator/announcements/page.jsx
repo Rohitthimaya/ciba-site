@@ -1,5 +1,4 @@
 import TruShell from "@/components/tru/TruShell";
-import { findImage } from "@/lib/serverImages";
 import { getGeneratorAnnouncements, mediaPublicUrl } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
@@ -16,15 +15,13 @@ function imageSrc(path) {
 }
 
 export default async function TruGeneratorAnnouncementsPage() {
-  const banner = findImage("images/generator/hero") ?? undefined;
   const items = await getGeneratorAnnouncements();
 
   return (
     <TruShell
       active="announcements"
       title="Announcements"
-      truBar={false}
-      banner={banner}
+      summary="The latest news and opportunities from the TRU Generator team."
       crumbs={[
         { label: "TRU Home", href: "https://www.tru.ca/home.html" },
         { label: "TRU Generator", href: "/tru-generator" },

@@ -2,53 +2,46 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import AdminSignInLink from "@/components/AdminSignInLink";
 
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/programs", label: "Programs" },
   { href: "/tru-generator", label: "TRU Generator" },
+  { href: "/tru-generator/events", label: "Events" },
   { href: "/partners", label: "Partners" },
   { href: "/news", label: "News" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ cinematic = false }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const isGen = pathname === "/tru-generator" || pathname?.startsWith("/tru-generator/");
+  const activeHref = LINKS.findLast(({ href }) => pathname === href || pathname?.startsWith(`${href}/`))?.href;
 
   return (
-    <header className={`nav-wrap${isGen ? " nav-wrap--gen" : ""}${open ? " open" : ""}`}>
+    <header className={`nav-wrap nav-wrap--editorial${cinematic ? " nav-wrap--cinematic" : ""}${open ? " open" : ""}`}>
       <nav className="nav" aria-label="Main navigation">
-        {/* On the Generator pages the TRU Generator logo sits on the banner photo instead */}
-        {!isGen && (
-          <a className="nav__logo" href="/">
-            <img
-              src="/images/ciba-logo.png"
-              alt="Central Interior Business Accelerator"
-              className="nav__logo-img"
-            />
-          </a>
-        )}
+        <a className="nav__logo" href="/">
+          <img
+            src={cinematic ? "/images/ciba-mark.svg#reverse" : "/images/ciba-mark.svg"}
+            alt="Central Interior Business Accelerator"
+            className="nav__logo-img"
+          />
+        </a>
 
         <ul className="nav__links">
-          {LINKS.map((l) => {
-            const active =
-              l.href === "/"
-                ? pathname === "/"
-                : pathname === l.href || pathname?.startsWith(`${l.href}/`);
-            return (
-              <li key={l.href}>
-                <a href={l.href} className={active ? "is-active" : undefined}>
-                  {l.label}
-                </a>
-              </li>
-            );
-          })}
+          {LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <a href={href} className={activeHref === href ? "is-active" : undefined} aria-current={activeHref === href ? "page" : undefined}>
+                {label}
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div className="nav__actions">
-          <a className={`btn ${isGen ? "btn--gen" : "btn--dark"}`} href="/#contact">
+          <a className="btn btn--dark" href="/#contact">
             Contact us
           </a>
         </div>
@@ -57,19 +50,22 @@ export default function Navbar() {
           className="nav__toggle"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          aria-controls="main-navigation-mobile"
+          onClick={() => setOpen((value) => !value)}
         >
           <span></span>
           <span></span>
         </button>
       </nav>
 
-      <div className="nav-mobile">
-        {LINKS.map((l) => (
-          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-            {l.label}
+      <div className="nav-mobile" id="main-navigation-mobile">
+        {LINKS.map(({ href, label }) => (
+          <a key={href} href={href} aria-current={activeHref === href ? "page" : undefined} onClick={() => setOpen(false)}>
+            {label}
           </a>
         ))}
+        <a href="/#contact" onClick={() => setOpen(false)}>Contact us</a>
+        <AdminSignInLink onClick={() => setOpen(false)} />
       </div>
     </header>
   );

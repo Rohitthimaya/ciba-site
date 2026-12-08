@@ -2,14 +2,10 @@ import Navbar from "@/components/Navbar";
 import "./tru-port.css";
 import "./tru.css";
 import "./venture-game.css";
+import "./editorial.css";
 
 /*
  * Shared wrapper for /tru-generator and its sub-pages.
- *
- * These pages are a like-for-like rebuild of https://www.tru.ca/generator.html, so they use their
- * own stylesheet (scoped under `.tru`) and their own page chrome (components/tru/TruShell.jsx)
- * instead of the CIBA page layout and Footer. The one CIBA piece is the site menu: <Navbar /> sits
- * above the shell in place of TRU's own top bar (the pages pass `truBar={false}` to TruShell).
  *
  * Typeface: tru.ca uses Adelle Sans from Adobe Fonts. To load it here, add Adelle Sans to an Adobe
  * Fonts web project on an account licensed for this site and set ADOBE_FONTS_KIT_ID to that

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import TruShell from "@/components/tru/TruShell";
-import { findImage } from "@/lib/serverImages";
 import { getSiteSettings } from "@/lib/cms";
 import { GENERATOR_PROGRAMS_KEY, normalizeGeneratorPrograms } from "@/lib/generatorPrograms";
 
@@ -28,14 +27,11 @@ export default async function GeneratorProgramPage({ params }) {
   const program = await loadProgram(id);
   if (!program) notFound();
 
-  const banner = findImage("images/generator/hero") ?? undefined;
 
   return (
     <TruShell
       active="programs"
       title={program.title}
-      truBar={false}
-      banner={banner}
       crumbs={[
         { label: "TRU Home", href: "https://www.tru.ca/home.html" },
         { label: "TRU Generator", href: "/tru-generator" },

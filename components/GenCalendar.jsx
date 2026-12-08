@@ -8,15 +8,13 @@ import {
   eventStart,
   eventsInRange,
   eventsOnDay,
-  getUpcomingEvents,
   kamloopsTime,
 } from "@/lib/generatorEvents";
 import TruIcon from "@/components/tru/TruIcon";
-import { GENERATOR_CONTACT_FORM } from "@/components/tru/truLinks";
 
 /*
- * Events calendar for the TRU Generator page (month / week / day / year views plus an
- * "upcoming" sidebar). It renders inside the TRU page shell, so it is styled by the
+ * Events calendar for the TRU Generator page (month / week / day / year views).
+ * It renders inside the TRU page shell, so it is styled by the
  * "Events calendar" section of app/tru-generator/tru.css and uses TRU's button classes.
  *
  * Events are { id, title, tag, start, end, description?, location?, registerUrl?, allDay? }.
@@ -103,7 +101,10 @@ function formatRangeLabel(view, cursor) {
 function shiftCursor(view, cursor, dir) {
   const next = new Date(cursor);
   if (view === "year") next.setFullYear(next.getFullYear() + dir);
-  else if (view === "month") next.setMonth(next.getMonth() + dir);
+  else if (view === "month") {
+    next.setDate(1);
+    next.setMonth(next.getMonth() + dir);
+  }
   else if (view === "week") next.setDate(next.getDate() + 7 * dir);
   else next.setDate(next.getDate() + dir);
   return next;
@@ -152,15 +153,16 @@ function MonthGrid({ cursor, today, onSelectDay, events }) {
               ]
                 .filter(Boolean)
                 .join(" ")}
-              onClick={() => onSelectDay(day)}
             >
-              <span className="gcal-day__num">{day.getDate()}</span>
+              <button type="button" className="gcal-day__num" onClick={() => onSelectDay(day)} aria-label={formatRangeLabel("day", day)}>
+                {day.getDate()}
+              </button>
               <div className="gcal-day__events">
                 {dayEvents.slice(0, 2).map((e) => (
                   <EventChip key={e.id} event={e} compact />
                 ))}
                 {dayEvents.length > 2 && (
-                  <span className="gcal-day__more">+{dayEvents.length - 2} more</span>
+                  <button type="button" className="gcal-day__more" onClick={() => onSelectDay(day)}>+{dayEvents.length - 2} more</button>
                 )}
               </div>
             </div>
@@ -185,12 +187,11 @@ function WeekGrid({ cursor, today, onSelectDay, events }) {
             className={["gcal-week__col", sameDay(day, today) ? "is-today" : ""]
               .filter(Boolean)
               .join(" ")}
-            onClick={() => onSelectDay(day)}
           >
-            <div className="gcal-week__label">
+            <button type="button" className="gcal-week__label" onClick={() => onSelectDay(day)} aria-label={formatRangeLabel("day", day)}>
               <span>{WEEKDAYS[day.getDay()]}</span>
               <strong>{day.getDate()}</strong>
-            </div>
+            </button>
             <div className="gcal-week__events">
               {dayEvents.length === 0 && <p className="gcal-empty">No events</p>}
               {dayEvents.map((e) => (
@@ -311,7 +312,6 @@ export default function GenCalendar({ events = [], renderedAt }) {
   const [view, setView] = useState("month");
   const [picked, setCursor] = useState(null); // the date the visitor moved to, if any
   const cursor = picked ?? today;
-  const upcoming = useMemo(() => getUpcomingEvents(events, 5, now), [events, now]);
 
   function openDay(day) {
     const dayEvents = eventsOnDay(day, events);
@@ -353,13 +353,12 @@ export default function GenCalendar({ events = [], renderedAt }) {
           </h6>
         </div>
 
-        <div className="gcal__views" role="tablist" aria-label="Calendar view">
+        <div className="gcal__views" role="group" aria-label="Calendar view">
           {VIEWS.map((v) => (
             <button
               key={v.id}
               type="button"
-              role="tab"
-              aria-selected={view === v.id}
+              aria-pressed={view === v.id}
               className={view === v.id ? "is-active" : undefined}
               onClick={() => setView(v.id)}
             >
@@ -369,7 +368,7 @@ export default function GenCalendar({ events = [], renderedAt }) {
         </div>
       </div>
 
-      <div className="gcal__layout">
+      <div className="gcal__layout gcal__layout--single">
         <div className="gcal__main">
           {view === "month" && (
             <MonthGrid
@@ -401,34 +400,6 @@ export default function GenCalendar({ events = [], renderedAt }) {
           )}
         </div>
 
-        <aside className="gcal__aside">
-          <h4 className="altHead">Upcoming events</h4>
-          {upcoming.length === 0 && <p className="gcal-empty">No upcoming events.</p>}
-          <ul className="gcal-upcoming">
-            {upcoming.map((e) => {
-              const start = eventStart(e);
-              return (
-                <li key={e.id}>
-                  <Link href={`/tru-generator/events/${e.id}`}>
-                    <span className="gcal-upcoming__date">
-                      <span>{MONTHS[start.getMonth()].slice(0, 3)}</span>
-                      <strong>{start.getDate()}</strong>
-                    </span>
-                    <span className="gcal-upcoming__body">
-                      <strong>{e.title}</strong>
-                      <span className="gcal-upcoming__meta">
-                        {e.allDay ? e.tag : `${formatTime(start)} · ${e.tag}`}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <a className="button tealbg nomargin" href={GENERATOR_CONTACT_FORM}>
-            Suggest an event
-          </a>
-        </aside>
       </div>
     </div>
   );

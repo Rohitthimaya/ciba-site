@@ -29,26 +29,24 @@ See **[DEPLOY.md](./DEPLOY.md)** for a step-by-step handoff guide (domain + serv
 
 Printable PDF: [`docs/CIBA-Hosting-Domain-Handoff-Guide.pdf`](./docs/CIBA-Hosting-Domain-Handoff-Guide.pdf)
 
+### Preview events and registration locally
+
+With the public dev server stopped, run `node scripts/preview-events.mjs`.
+It starts the site on port 3000 with realistic upcoming events and a loopback
+Supabase fixture. Registration runs through the real site API but only the
+fixture receives and discards submissions. No production access is needed.
+Add `--empty` to preview the site with only past sessions.
+
 ## Adding your own images
 
-All images live in **`public/images/`** and are picked up automatically — the
-server checks which files exist, so nothing ever shows as broken. Supported
-extensions everywhere: `.jpg`, `.jpeg`, `.png`, `.webp` (logos also `.svg`).
-
-### Hero animation (floating tiles + centre image)
-
-Drop any photos into `public/images/hero/` — **any filename, no config
-needed**. They're detected automatically; dummy picsum.photos images are shown
-only while the folder is empty.
-
-**How many?** Anything from 8 to 20 works well — around 14 is the sweet spot.
-Square-ish photos around 500×500px look best.
-
-### Everything else (drop the file in — no code changes needed)
+Local images live in **`public/images/`**. Replace the landing photos at their
+exact paths. For the other entries, the server checks for `.jpg`, `.jpeg`,
+`.png`, `.webp`, or `.svg`.
 
 | Image | File to add |
 | --- | --- |
-| About section photo (home) | `public/images/about.jpg` |
+| Landing hero photo | `public/images/about.jpg` |
+| Landing about photo | `public/images/hero/hero-6.jpeg` |
 | News posts | `public/images/news/news-1.jpg` … (match each post's `base` in `lib/newsData.js`) |
 | Supporter logos (8, in order) | `public/images/partners/supporter-1.png` … `supporter-8.png` |
 | Partner logos (13, in order) | `public/images/partners/partner-1.png` … `partner-13.png` |
@@ -56,7 +54,7 @@ Square-ish photos around 500×500px look best.
 | Program logos | `public/images/programs/tru-generator.png`, `innovate-bc.png`, `accelerate-ip.png`, `accelerate-okanagan.png`, `discovery-foundation.png` |
 | TRU Generator page | `public/images/generator/hero.jpg`, `visit.jpg`, `events.jpg`, `meet.jpg`, `quote.jpg` |
 
-Missing news/about images fall back to placeholders; missing team photos show
+Missing news images fall back to placeholders; missing team photos show
 initials; missing logos show the organization's name as text until you add the file.
 
 Note: in production (`npm run build`), images are detected at build time — 

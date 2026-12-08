@@ -27,7 +27,16 @@ export async function POST(request) {
     return NextResponse.json({ error: "You need editor access to import a program plan." }, { status: 403 });
   }
 
-  const form = await request.formData();
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return NextResponse.json({ error: "Choose the Word document again." }, { status: 400 });
+  }
+  const action = form.get("action");
+  if (action !== "preview" && action !== "publish") {
+    return NextResponse.json({ error: "Choose Preview or Publish to continue." }, { status: 400 });
+  }
   const file = form.get("file");
   if (!file || typeof file === "string") {
     return NextResponse.json({ error: "Choose a Word document (.docx)." }, { status: 400 });
@@ -55,6 +64,16 @@ export async function POST(request) {
       { error: "No dated sessions were found in that document. Use a program plan with a proposed calendar." },
       { status: 400 },
     );
+  }
+
+  if (action === "preview") {
+    return NextResponse.json({
+      title: plan.title,
+      notes: plan.notes,
+      sessions: plan.sessions.map(({ title, start, end, allDay, tag, location }) => (
+        { title, start, end, allDay, tag, location }
+      )),
+    });
   }
 
   try {

@@ -30,13 +30,15 @@ export default async function EventPosterPage({ params }) {
   const svg = await posterSvg(event, url);
 
   return (
-    <div className="tru event-poster-page">
-      <div className="event-poster-actions no-print">
-        <Link href={`/tru-generator/events/${event.id}`}>Back to details</Link>
-        <DownloadPoster svg={svg} title={event.title} />
-        <PrintButton />
-      </div>
-      <EventPoster svg={svg} />
+    <div className="tru tru-editorial">
+      <main className="container event-print" aria-label={`Poster: ${event.title}`}>
+        <div className="event-poster-actions no-print">
+          <Link href={`/tru-generator/events/${event.id}`}>Back to details</Link>
+          <DownloadPoster svg={svg} title={event.title} />
+          <PrintButton className="generator-button" />
+        </div>
+        <EventPoster svg={svg} />
+      </main>
     </div>
   );
 }

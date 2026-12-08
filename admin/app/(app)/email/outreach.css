@@ -1,0 +1,118 @@
+/* Hallmark: editorial workspace, CIBA tokens and a ruled correspondence layout. */
+/* Hallmark critique: bring the audience and the message together without implying delivery. */
+
+.outreach { min-width: 0; }
+.outreach-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.25rem;
+  margin-top: 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+.outreach-nav button {
+  min-height: 44px;
+  padding: .68rem .1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+.outreach-nav button:hover,
+.outreach-nav button[aria-current] { color: var(--plum-deep); border-bottom-color: currentColor; }
+.outreach-nav button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.outreach-nav button:active { background: var(--plum-50); }
+.outreach-controls button:disabled { cursor: not-allowed; }
+.outreach-status { margin: .6rem 0; color: var(--ok); font-size: .85rem; }
+.outreach-status:empty { margin: 0; }
+.outreach-automations { margin: .4rem 0 0; padding: 0; list-style: none; }
+.outreach-automation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr) minmax(0, auto);
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.15rem .1rem;
+  border-bottom: 1px solid var(--border);
+}
+.outreach-automation h2, .outreach-compose h2, .outreach-activity h2 { margin: 0; font-size: 1.12rem; text-wrap: balance; }
+.outreach-state {
+  display: inline-block;
+  margin-top: .45rem;
+  padding: .2rem .6rem;
+  border-radius: var(--radius-control);
+  background: var(--linen);
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.outreach-state--on { background: var(--sage); color: var(--ok); }
+.outreach-automation dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: 0; font-size: .86rem; }
+.outreach-automation dt { color: var(--muted); font-size: .78rem; margin-bottom: .2rem; }
+.outreach-automation dd { margin: 0; overflow-wrap: break-word; }
+.outreach-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.outreach-automation .outreach-controls { align-items: start; flex-direction: column; }
+.outreach .outreach-check {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .83rem;
+  line-height: 1.35;
+}
+.outreach-check input { flex: none; margin: 0; accent-color: var(--plum-deep); }
+.outreach-compose {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 1.2rem;
+}
+.outreach-fields { display: grid; gap: .8rem; min-width: 0; }
+.outreach-fields .hint, .outreach-preview .hint { margin: 0; }
+.outreach-insert { display: flex; flex-wrap: wrap; gap: .35rem; }
+.outreach-insert p { flex-basis: 100%; }
+.outreach-count { margin: -.25rem 0 .1rem; color: var(--plum-deep); font-size: .87rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.outreach-preview__heading { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+.outreach-preview__heading h3 { margin: 0; font-size: 1rem; }
+.outreach-preview [aria-pressed="true"] { background: var(--sage); color: var(--ok); }
+.outreach-letter {
+  width: 100%;
+  margin: .7rem auto 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--depth-surface);
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+.outreach-letter--mobile { max-width: 20rem; }
+.outreach-letter__inbox { display: grid; gap: .25rem; padding: .85rem 1rem; font-size: .85rem; }
+.outreach-letter__inbox span { color: var(--muted); }
+.outreach-letter__brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .85rem 1rem;
+  background: var(--sidebar);
+  color: var(--white);
+  font-size: .83rem;
+  font-weight: 600;
+}
+.outreach-letter__brand svg { flex: none; width: 1.65rem; fill: currentColor; }
+.outreach-letter__brand path:last-child { fill: var(--sage); }
+.outreach-letter__body { margin: 0; padding: 1rem; white-space: pre-wrap; font-size: .88rem; line-height: 1.6; }
+.workspace-dialog--drawer:has(.outreach-template) { width: min(60rem, 100%); }
+.outreach-activity { padding: 1.5rem 0; }
+.outreach-activity p { margin: .4rem 0 0; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .outreach-automation { grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr); gap: .75rem; }
+  .outreach-automation .outreach-controls { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+}
+@media (max-width: 700px) {
+  .outreach-automation, .outreach-compose { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .outreach-automation dl { grid-template-columns: minmax(0, 1fr); }
+  .outreach-automation dl div { display: grid; grid-template-columns: minmax(0, 4rem) minmax(0, 1fr); gap: .5rem; }
+}

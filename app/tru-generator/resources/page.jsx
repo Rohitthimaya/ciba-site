@@ -231,7 +231,7 @@ export default function TruGeneratorResourcesPage() {
     <TruShell
       active="resources"
       title="Resources"
-      truBar={false}
+      summary="Practical answers, startup tools, and trusted links to help you find your next step."
       banner={banner}
       crumbs={[
         { label: "TRU Home", href: "https://www.tru.ca/home.html" },

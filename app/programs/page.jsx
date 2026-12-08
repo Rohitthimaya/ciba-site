@@ -1,15 +1,34 @@
 import Navbar from "@/components/Navbar";
+import Image from "next/image";
+import PageIntro from "@/components/PageIntro";
+import SitePhoto from "@/components/SitePhoto";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import { findImage } from "@/lib/serverImages";
 
-function ProgramLogo({ slug, alt = "" }) {
-  const src = findImage(`images/programs/${slug}`);
-  if (!src) return null;
+const CLINICS_CONTACT = "mailto:info@acceleratebusiness.ca?subject=AI%20Workshops%20Fall%20Series";
+const COVER_SIZES = "(max-width: 680px) 92vw, (max-width: 960px) 45vw, (max-width: 1390px) 30vw, 410px";
+
+function ProgramCard({ title, action, href, external, photo, position, logo, partner, children }) {
+  const mark = logo && findImage(`images/programs/${logo}`);
   return (
-    <div className="program-card__logo">
-      <img src={src} alt={alt} />
-    </div>
+    <article className="program-card">
+      <a className="program-card__link" href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+        <div className="program-card__media">
+          <div className="program-card__cover">
+            <Image src={photo} alt="" fill sizes={COVER_SIZES} style={{ objectPosition: position }} />
+            {mark && <span className="program-card__mark"><img src={mark} alt={partner} loading="lazy" /></span>}
+          </div>
+          <span className="program-card__notch" aria-hidden="true">
+            <span className="program-card__arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M6 18 18 6M7 6h11v11" /></svg>
+            </span>
+          </span>
+        </div>
+        <h3>{title}</h3>
+        <span className="program-card__action">{action}</span>
+      </a>
+      <div className="program-card__body">{children}</div>
+    </article>
   );
 }
 
@@ -41,61 +60,41 @@ export default function ProgramsPage() {
   return (
     <>
       <Navbar />
-      <main>
-        <section className="page-head">
-          <div className="container">
-            <p className="eyebrow eyebrow--light">Programs</p>
-            <h1>More support. More growth.</h1>
-            <p className="page-head__sub">
-              Find customized solutions to elevate your business through our programs
-              and services.
-            </p>
-          </div>
-        </section>
+      <main className="site-page site-page--programs">
+        <PageIntro label="Programs" title="Support at every stage." aside={<SitePhoto scene="workshop" />}>
+          Mentorship, practical training, and connections for Central Interior businesses, from the first idea to the next stage of growth.
+        </PageIntro>
 
-        <section className="section section--cream">
+        <section className="section">
           <div className="container">
+            <h2>Find the right support.</h2>
             <div className="program-grid">
 
-              <article className="program-card reveal">
-                <ProgramLogo slug="tru-generator" alt="TRU Generator" />
-                <h3>TRU Generator Program</h3>
+              <ProgramCard title="TRU Generator Program" action="Explore TRU Generator" href="/tru-generator"
+                photo="/images/generator/tru-campus.webp" position="60% center" logo="tru-generator" partner="TRU Generator">
                 <p>
                   TRU Generator is an on-campus accelerator based in Kamloops, jointly
                   operated by Thompson Rivers University and Central Interior Business
                   Accelerator to support students, faculty, staff, and alumni with
                   mentorship, workshops, and events.
                 </p>
-                <p className="program-card__cta">
-                  <a href="/tru-generator">Explore TRU Generator</a>
-                  {" · "}
-                  <a href="mailto:generator@acceleratebusiness.ca">
-                    generator@acceleratebusiness.ca
-                  </a>
-                </p>
-              </article>
+                <p><a href="mailto:generator@acceleratebusiness.ca">Email TRU Generator</a></p>
+              </ProgramCard>
 
-              <article className="program-card reveal" style={{ transitionDelay: "80ms" }}>
-                <ProgramLogo slug="innovate-bc" alt="Innovate BC" />
-                <h3>Road to Web Summit Vancouver</h3>
+              <ProgramCard title="Road to Web Summit Vancouver" action="Ask about Web Summit" href="mailto:info@acceleratebusiness.ca?subject=R2WSV"
+                photo="/images/hero/hero-8.jpeg" position="center 44%" logo="innovate-bc" partner="Innovate BC">
                 <p>
                   CIBA is proud to partner with Innovate BC on the Road to Web Summit
                   Vancouver (R2WSV) program, supporting Interior BC startups preparing to
                   pitch at Web Summit Vancouver.
                 </p>
                 <p>
-                  Entrepreneurs interested in showcasing their venture can inquire by
-                  emailing{" "}
-                  <a href="mailto:info@acceleratebusiness.ca?subject=R2WSV">
-                    info@acceleratebusiness.ca
-                  </a>{" "}
-                  with &ldquo;R2WSV&rdquo; in the subject line. More details coming soon.
+                  Interested in showcasing your venture? Contact CIBA to ask about the program.
                 </p>
-              </article>
+              </ProgramCard>
 
-              <article className="program-card reveal" style={{ transitionDelay: "160ms" }}>
-                <ProgramLogo slug="accelerate-ip" alt="AccelerateIP" />
-                <h3>AccelerateIP Program</h3>
+              <ProgramCard title="AccelerateIP Program" action="Explore AccelerateIP" href="https://www.accelerateip.ca" external
+                photo="/images/generator/drone-field.webp" position="center top" logo="accelerate-ip" partner="AccelerateIP">
                 <p>
                   In collaboration with New Ventures BC and Innovate BC, Central Interior
                   Business Accelerator offers support to protect, develop, and implement
@@ -103,17 +102,10 @@ export default function ProgramsPage() {
                   innovative startups throughout the Central Interior of B.C. to grow and
                   protect their ideas and intellectual assets.
                 </p>
-                <p className="program-card__cta">
-                  Learn more here:{" "}
-                  <a href="https://www.accelerateip.ca" target="_blank" rel="noopener noreferrer">
-                    www.accelerateip.ca
-                  </a>
-                </p>
-              </article>
+              </ProgramCard>
 
-              <article className="program-card reveal">
-                <ProgramLogo slug="accelerate-okanagan" alt="Accelerate Okanagan" />
-                <h3>ThreeSixty &amp; Delta Programs</h3>
+              <ProgramCard title="ThreeSixty &amp; Delta Programs" action="Explore ThreeSixty" href="https://www.accelerateokanagan.com/programs/threesixty/" external
+                photo="/images/hero/hero-1.jpeg" position="center 58%" logo="accelerate-okanagan" partner="Accelerate Okanagan">
                 <p>
                   <strong>CIBA</strong> is a regional delivery partner for Accelerate
                   Okanagan&apos;s PacifiCan-funded scale-up programs, supporting
@@ -121,29 +113,19 @@ export default function ProgramsPage() {
                   strategic mentorship, expert advisors, peer networks, and co-investment
                   opportunities to accelerate growth and navigate key inflection points.
                 </p>
-                <p className="program-card__cta">
-                  Click to learn more:{" "}
-                  <a
-                    href="https://www.accelerateokanagan.com/programs/threesixty/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    ThreeSixty
-                  </a>{" "}
-                  ·{" "}
+                <p>
                   <a
                     href="https://www.accelerateokanagan.com/programs/delta/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Delta
+                    Explore Delta <span aria-hidden="true">↗</span>
                   </a>
                 </p>
-              </article>
+              </ProgramCard>
 
-              <article className="program-card reveal" style={{ transitionDelay: "80ms" }}>
-                <ProgramLogo slug="discovery-foundation" alt="Discovery Foundation" />
-                <h3>Applied AI Implementation Clinics Program</h3>
+              <ProgramCard title="Applied AI Implementation Clinics Program" action="Ask about AI clinics" href={CLINICS_CONTACT}
+                photo="/images/about.jpg" position="center 58%" logo="discovery-foundation" partner="Discovery Foundation">
                 <p>
                   <strong>CIBA</strong> is pleased to launch the Discovery Foundation
                   Applied AI Implementation Clinics Program, helping SMEs identify,
@@ -151,9 +133,14 @@ export default function ProgramsPage() {
                   and competitiveness.
                 </p>
                 <p>
-                  Register below for our fall workshop series to find your AI opportunity,
-                  design and test your workflow, and build a practical rollout plan.
+                  Ask CIBA about future workshops. The fall 2026 series covered finding an AI
+                  opportunity, testing a workflow, and planning a rollout.
                 </p>
+              </ProgramCard>
+
+              <ProgramCard title="Fall 2026 Workshop Series" action="Ask about future workshops" href={CLINICS_CONTACT}
+                photo="/images/hero/hero-3.jpeg" position="center 46%">
+                <p>Applied AI Implementation Clinics for Interior B.C.</p>
                 <ul className="workshops">
                   {WORKSHOPS.map((w) => (
                     <li key={w.title}>
@@ -164,26 +151,13 @@ export default function ProgramsPage() {
                     </li>
                   ))}
                 </ul>
-              </article>
-
-              <article className="program-card program-card--promo reveal" style={{ transitionDelay: "160ms" }}>
-                <p className="program-promo__eyebrow">Fall series</p>
-                <h3>AI Workshop Fall&nbsp;Series</h3>
-                <p>
-                  Applied AI Implementation Clinics — Health, Clean &amp; Green —
-                  Interior&nbsp;BC.
-                </p>
-                <a className="btn btn--light" href="mailto:info@acceleratebusiness.ca?subject=AI%20Workshops%20Fall%20Series">
-                  Register interest
-                </a>
-              </article>
+              </ProgramCard>
 
             </div>
           </div>
         </section>
       </main>
       <Footer />
-      <ScrollReveal />
     </>
   );
 }

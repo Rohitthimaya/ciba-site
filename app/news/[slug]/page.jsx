@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
+import PageIntro from "@/components/PageIntro";
 import Footer from "@/components/Footer";
-import ScrollReveal from "@/components/ScrollReveal";
 import { NEWS } from "@/lib/newsData";
 import { getNewsPost, getPublishedNews } from "@/lib/cms";
 import { findImage } from "@/lib/serverImages";
@@ -70,10 +70,14 @@ export default async function NewsArticlePage({ params }) {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="site-page site-page--article">
         <article className="article">
+          <PageIntro label="CIBA News" title={post.title}>
+            {post.text}
+          </PageIntro>
           <div className="container article__inner">
-            <div className="news-meta reveal">
+            <a className="article__back" href="/news"><span aria-hidden="true">←</span> All news</a>
+            <div className="news-meta">
               <span className="news-meta__avatar" aria-hidden="true">
                 {post.author.slice(0, 1)}
               </span>
@@ -82,14 +86,11 @@ export default async function NewsArticlePage({ params }) {
               </span>
             </div>
 
-            <h1 className="reveal">{post.title}</h1>
-            <p className="article__dek reveal">{post.text}</p>
-
-            <div className="article__hero reveal">
+            <div className="article__hero">
               <img src={img} alt="" />
             </div>
 
-            <div className="article__body reveal">
+            <div className="article__body">
               {post.blocks.map(renderBlock)}
 
               {contact && (
@@ -138,7 +139,7 @@ export default async function NewsArticlePage({ params }) {
               )}
             </div>
 
-            <div className="article__share reveal">
+            <div className="article__share">
               <a
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
                 target="_blank"
@@ -171,7 +172,7 @@ export default async function NewsArticlePage({ params }) {
               </a>
             </div>
 
-            <div className="article__stats reveal">
+            <div className="article__stats">
               <span>{post.views} views</span>
               <span className="news-likes">
                 {post.likes > 0 ? post.likes : ""}{" "}
@@ -183,7 +184,7 @@ export default async function NewsArticlePage({ params }) {
 
         <section className="section section--cream recent-posts">
           <div className="container">
-            <div className="recent-posts__head reveal">
+            <div className="recent-posts__head">
               <h2>Recent posts</h2>
               <a href="/news">See all</a>
             </div>
@@ -191,8 +192,7 @@ export default async function NewsArticlePage({ params }) {
               {recent.map((n, i) => (
                 <a
                   href={`/news/${n.slug}`}
-                  className="recent-card reveal"
-                  style={{ transitionDelay: `${i * 80}ms` }}
+                  className="recent-card"
                   key={n.slug}
                 >
                   <img src={findImage(n.base) ?? n.fallback} alt="" />
@@ -213,7 +213,6 @@ export default async function NewsArticlePage({ params }) {
         </section>
       </main>
       <Footer />
-      <ScrollReveal />
     </>
   );
 }

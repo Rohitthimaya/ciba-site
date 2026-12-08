@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { loadAnalytics } from "@/lib/analytics.mjs";
 import { ANALYTICS_SETUP_SQL } from "@/lib/analyticsSetupSql";
+import WorkspaceHeading from "@/components/WorkspaceHeading";
 
 export const dynamic = "force-dynamic";
 
@@ -39,24 +40,22 @@ export default async function AnalyticsPage({ searchParams }) {
 
   return (
     <>
-      <div className="toolbar">
-        <h2>Analytics</h2>
-        <div className="toolbar__actions">
+      <WorkspaceHeading title="Analytics" actions={
+        <nav className="toolbar__actions" aria-label="Analytics date range">
           {[7, 30, 90].map((n) => (
             <Link
               key={n}
               href={n === 30 ? "/analytics" : `/analytics?days=${n}`}
               className={`btn btn--ghost${days === n ? " is-active" : ""}`}
+              aria-current={days === n ? "true" : undefined}
             >
               {n}d
             </Link>
           ))}
-        </div>
-      </div>
-      <p className="hint" style={{ marginTop: 0 }}>
-        Visits, time on site, and Venture Builder plays from the public site
-        (acceleratebusiness.ca). Anonymous — no names or emails.
-      </p>
+        </nav>
+      }>
+        Anonymous visits, time on site, and Venture Builder plays from acceleratebusiness.ca.
+      </WorkspaceHeading>
 
       {missing && (
         <div className="alert">
