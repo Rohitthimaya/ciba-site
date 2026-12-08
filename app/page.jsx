@@ -23,31 +23,19 @@ const SERVICES = [
 const GOALS = [
   {
     title: "Driving Success",
-    points: [
-      "Elevate startups to achieve measurable success.",
-      "Facilitate business growth in revenue, jobs, and market impact.",
-    ],
+    description: "Help startups grow revenue, create jobs, and reach new markets.",
   },
   {
     title: "Providing Critical Knowledge",
-    points: [
-      "Hosting knowledge-building events, workshops, and education opportunities.",
-      "Mobilizing knowledge and resources vital for success.",
-    ],
+    description: "Share practical knowledge through workshops, events, and resources.",
   },
   {
     title: "Building a Thriving Ecosystem",
-    points: [
-      "Growing our network throughout the Central Interior of B.C. to help you connect to a vibrant business community.",
-      "Creating connections with other business leaders to help provide support and empower entrepreneurs.",
-    ],
+    description: "Connect entrepreneurs with business leaders across the Central Interior.",
   },
   {
     title: "Local Strength, Global Impact",
-    points: [
-      "Strengthening ties with local communities and industries.",
-      "Contributing to regional economic development and resilience.",
-    ],
+    description: "Strengthen ties between local communities and industries for a more resilient regional economy.",
   },
 ];
 
@@ -158,23 +146,25 @@ export default async function Home() {
           </div>
         </section>
 
-        <Stats />
-
-        <section className="home-block home-goals" id="goals">
-          <div className="container">
-            <div className="home-split home-goals__intro">
+        <section aria-label="CIBA’s impact and mission">
+          <Stats />
+          <div className="home-block home-goals" id="goals">
+            <div className="container home-split">
               <div>
                 <h2>Build businesses. Strengthen communities.</h2>
+                <div className="home-goals__grid">
+                  {GOALS.map(({ title, description }) => (
+                    <article key={title}>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </article>
+                  ))}
+                </div>
               </div>
-              <p>Help entrepreneurs start and grow businesses across the Central Interior of B.C.</p>
-            </div>
-            <div className="home-goals__grid">
-              {GOALS.map(({ title, points }) => (
-                <article key={title}>
-                  <h3>{title}</h3>
-                  <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
-                </article>
-              ))}
+              <figure className="home-goals__photo">
+                <Image src="/images/hero/hero-3.jpeg" alt="An audience watching a presentation at a CIBA event" width={500} height={500} sizes="(max-width: 740px) 92vw, 500px" />
+                <figcaption>Learning together at a CIBA event</figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -203,7 +193,6 @@ export default async function Home() {
                       <a href={`/news/${item.slug}`}>
                         <p className="home-index">{item.tag}</p>
                         <h3>{item.title} <Arrow diagonal /></h3>
-                        <p>{item.text}</p>
                       </a>
                     </article>
                   ))}

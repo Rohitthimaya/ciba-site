@@ -94,14 +94,14 @@ html:has(.home), body:has(.home) { overflow-x: clip; }
 .home-events h2 { font-size: clamp(2.2rem, 4.2vw, 3.75rem); }
 .home-events p:not(.home-index) { margin-top: .85rem; }
 .home-events .home-button, .home-path .home-button, .home-contact .home-button { margin-top: 1.2rem; }
-.home-index { font-size: .82rem; font-weight: 600; }
+.home-index { font-size: .82rem; font-weight: 500; }
 .home-events__board > .home-index { padding-bottom: .65rem; }
 .home-events__board li, .home-events__empty { border-top: 1px solid var(--field-muted); }
 .home-events__board li:last-child { border-bottom: 1px solid var(--field-muted); }
 .home-events__board li a { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding-block: .85rem; }
 .home-events__board li a:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .home-events__board time { font-size: .84rem; font-variant-numeric: tabular-nums; }
-.home-events__board span { font-weight: 600; }
+.home-events__board span { font-weight: 500; }
 .home-events__board small { display: block; font-weight: 400; }
 .home-about .home-split { align-items: center; }
 .home-about__copy .home-link { margin-top: .9rem; }
@@ -117,11 +117,13 @@ html:has(.home), body:has(.home) { overflow-x: clip; }
 .home-impact__grid dd { color: var(--field-sage); font-size: clamp(2rem, 4.8vw, 3.8rem); line-height: 1.16; font-variant-numeric: tabular-nums; }
 .home-impact__grid dt { font-size: .87rem; }
 .home-goals { border-bottom: 1px solid var(--field-rule); }
-.home-goals__intro { align-items: end; margin-bottom: 2.5rem; }
-.home-goals__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--field-gap); }
-.home-goals__grid article { padding-block: 1.25rem 1.7rem; border-top: 1px solid var(--field-rule); }
-.home-goals__grid ul { padding-inline-start: 1.2rem; margin-top: .75rem; list-style: disc; color: var(--field-muted); }
-.home-goals__grid li + li { margin-top: .25rem; }
+.home-goals__grid { margin-top: 1.65rem; }
+.home-goals__grid article { padding-block: .9rem; border-top: 1px solid var(--field-rule); }
+.home-goals__grid h3 { font-size: 1.45rem; }
+.home-goals__grid p { margin-top: .35rem; color: var(--field-muted); }
+.home-goals__photo { align-self: center; width: min(100%, 500px); justify-self: end; }
+.home-goals__photo img { width: 100%; height: auto; filter: saturate(.82); }
+.home-goals__photo figcaption { padding-top: .55rem; color: var(--field-muted); font-size: .8rem; }
 .home-section-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: end; gap: .5rem var(--field-gap); margin-bottom: 2rem; }
 .home-news__grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .home-news__image { aspect-ratio: 1.75; margin-bottom: 1rem; background: var(--field-ground); overflow: clip; }
@@ -161,13 +163,10 @@ html:has(.home), body:has(.home) { overflow-x: clip; }
 @media (max-width: 740px) {
   .home h1 { font-size: clamp(2.7rem, 10.5vw, 4.6rem); }
   .home-hero__grid, .home-split, .home-events__inner, .home-news__grid { grid-template-columns: minmax(0, 1fr); }
-  .home-hero__photo { aspect-ratio: 2.05; }
+  .home-hero__photo { aspect-ratio: 1.48; }
+  .home-hero__photo img { object-position: 30% top; }
   .home-hero__caption { font-size: .76rem; }
   .home-impact__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 420px) {
-  .home-goals__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,9 +9,9 @@ const STATS = [
 
 export default function Stats() {
   return (
-    <section className="home-block home-impact" aria-labelledby="home-impact-title">
+    <div className="home-block home-impact">
       <div className="container">
-        <h2 id="home-impact-title">Our impact in the Central Interior</h2>
+        <h2>Our impact in the Central Interior</h2>
         <dl className="home-impact__grid">
           {STATS.map(([value, label]) => (
             <div key={label}>
@@ -21,6 +21,6 @@ export default function Stats() {
           ))}
         </dl>
       </div>
-    </section>
+    </div>
   );
 }
