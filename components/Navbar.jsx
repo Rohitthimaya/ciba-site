@@ -13,17 +13,17 @@ const LINKS = [
   { href: "/news", label: "News" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ premium = false }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const activeHref = LINKS.findLast(({ href }) => pathname === href || pathname?.startsWith(`${href}/`))?.href;
 
   return (
-    <header className={`nav-wrap nav-wrap--editorial${open ? " open" : ""}`}>
+    <header className={`nav-wrap nav-wrap--editorial${premium ? " nav-wrap--premium" : ""}${open ? " open" : ""}`}>
       <nav className="nav" aria-label="Main navigation">
         <a className="nav__logo" href="/">
           <img
-            src="/images/ciba-logo.png"
+            src={premium ? "/images/ciba-mark.svg" : "/images/ciba-logo.png"}
             alt="Central Interior Business Accelerator"
             className="nav__logo-img"
           />

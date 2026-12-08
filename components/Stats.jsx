@@ -11,8 +11,7 @@ export default function Stats() {
   return (
     <section className="home-block home-impact" aria-labelledby="home-impact-title">
       <div className="container">
-        <p className="home-label"><span aria-hidden="true" /> Our impact</p>
-        <h2 id="home-impact-title">Growth you can see.</h2>
+        <h2 id="home-impact-title">Our impact in the Central Interior</h2>
         <dl className="home-impact__grid">
           {STATS.map(([value, label]) => (
             <div key={label}>

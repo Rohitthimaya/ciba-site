@@ -93,15 +93,14 @@ export default async function Home() {
   return (
     <>
       <a href="#main-content" className="home-skip">Skip to content</a>
-      <Navbar />
+      <Navbar premium />
       <main className="home" id="main-content">
         <Hero />
 
         <section className="home-events" id="events" aria-labelledby="home-events-title">
           <div className="container home-events__inner">
             <div>
-              <p className="home-label"><span aria-hidden="true" /> TRU Generator events</p>
-              <h2 id="home-events-title">Get in the room.</h2>
+              <h2 id="home-events-title">TRU Generator events</h2>
               <p>Meet other founders, learn something useful, and put it to work. Find and register for workshops, mentorship hours, and more.</p>
               <a className="home-button home-button--dark" href={EVENTS_URL}>Browse &amp; register <Arrow /></a>
             </div>
@@ -132,15 +131,14 @@ export default async function Home() {
         <section className="home-block home-about" id="about">
           <div className="container home-split">
             <div className="home-about__copy">
-              <p className="home-label"><span aria-hidden="true" /> Who we are</p>
-              <h2>Good business starts with good company.</h2>
+              <h2>Local support, at every stage.</h2>
               <p><strong>Central Interior Business Accelerator</strong> (formerly Kamloops Innovation) is a nonprofit that helps emerging and established businesses thrive across the Central Interior of British Columbia.</p>
               <p>From the first sketch of a business plan to figuring out how to scale, you don&apos;t have to go it alone.</p>
               <a className="home-link" href="/about">Meet CIBA <Arrow /></a>
             </div>
             <figure className="home-about__image">
-              <Image src="/images/hero/hero-6.jpeg" alt="Members of the CIBA business community gather for a group photo" width={500} height={500} sizes="(max-width: 760px) 92vw, 48vw" />
-              <figcaption>The people behind the progress</figcaption>
+              <Image src="/images/about.jpg" alt="Entrepreneurs discussing their work around a meeting table" width={2048} height={1536} sizes="(max-width: 760px) 92vw, 45vw" />
+              <figcaption>A small-group workshop with CIBA</figcaption>
             </figure>
           </div>
         </section>
@@ -148,14 +146,13 @@ export default async function Home() {
         <section className="home-block home-path" id="what-we-do">
           <div className="container home-split">
             <div>
-              <p className="home-label"><span aria-hidden="true" /> What we do</p>
-              <h2>From &ldquo;what if&rdquo; to what&apos;s next.</h2>
+              <h2>Programs for your next step.</h2>
               <p>Whether you&apos;re validating your first idea, looking to work smarter with AI, or scaling an established business, we can help you find the right support.</p>
               <a className="home-button home-button--dark" href="/programs">Explore our programs <Arrow /></a>
             </div>
             <ul className="home-services" aria-label="Business services">
-              {SERVICES.map((service, i) => (
-                <li key={service}><span aria-hidden="true">{String(i + 1).padStart(2, "0")} /</span>{service}</li>
+              {SERVICES.map((service) => (
+                <li key={service}>{service}</li>
               ))}
             </ul>
           </div>
@@ -167,15 +164,13 @@ export default async function Home() {
           <div className="container">
             <div className="home-split home-goals__intro">
               <div>
-                <p className="home-label"><span aria-hidden="true" /> Our mission</p>
                 <h2>Build businesses. Strengthen communities.</h2>
               </div>
-              <p>Inspire innovation, support growth, and empower the success of startups and businesses across the Central Interior of B.C.</p>
+              <p>Help entrepreneurs start and grow businesses across the Central Interior of B.C.</p>
             </div>
             <div className="home-goals__grid">
-              {GOALS.map(({ title, points }, i) => (
+              {GOALS.map(({ title, points }) => (
                 <article key={title}>
-                  <span className="home-index" aria-hidden="true">0{i + 1} /</span>
                   <h3>{title}</h3>
                   <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
                 </article>
@@ -189,8 +184,7 @@ export default async function Home() {
             <div className="container">
               <div className="home-section-head">
                 <div>
-                  <p className="home-label"><span aria-hidden="true" /> News</p>
-                  <h2>What&apos;s happening</h2>
+                  <h2>News from the network</h2>
                 </div>
                 <a className="home-link" href="/news">All news <Arrow /></a>
               </div>
@@ -223,8 +217,7 @@ export default async function Home() {
           <div className="container">
             <div className="home-section-head">
               <div>
-                <p className="home-label"><span aria-hidden="true" /> Our supporters</p>
-                <h2>Stronger together.</h2>
+                <h2>Our supporters</h2>
                 <p>These partners help open doors for businesses across the Central Interior.</p>
               </div>
               <a className="home-link" href="/partners">Explore our partners <Arrow /></a>
@@ -245,7 +238,6 @@ export default async function Home() {
         <section className="home-block home-contact" id="contact">
           <div className="container home-split">
             <div>
-              <p className="home-label"><span aria-hidden="true" /> Get in touch</p>
               <h2>Ready to build something?</h2>
             </div>
             <div>
@@ -254,19 +246,8 @@ export default async function Home() {
             </div>
           </div>
         </section>
-
-        <section className="home-land" aria-label="Land acknowledgment">
-          <div className="container">
-            <p>
-              We acknowledge that Central Interior Business Accelerator operates within the
-              unceded, ancestral lands of the Secwépemc, Nłeʔkepmxc, Ktunaxa, Syilx, Sníxt,
-              and Nlaka&apos;pamux Nations. We are thankful to be able to work, build, and
-              live on this land.
-            </p>
-          </div>
-        </section>
       </main>
-      <Footer />
+      <Footer premium />
     </>
   );
 }
