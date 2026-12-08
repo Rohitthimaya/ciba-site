@@ -5,9 +5,10 @@ import WorkspaceHeading from "@/components/WorkspaceHeading";
 
 export const dynamic = "force-dynamic";
 
-export default async function AnnouncementsAdminPage() {
+export default async function AnnouncementsAdminPage({ searchParams }) {
   const { allowed, profile, supabase } = await requireStaff();
   if (!allowed) return null;
+  const { compose } = await searchParams;
 
   const { data, error } = await supabase
     .from("generator_announcements")
@@ -43,6 +44,8 @@ export default async function AnnouncementsAdminPage() {
       {error && !missing && <div className="alert alert--error">{error.message}</div>}
       {!missing && (
         <AnnouncementBoard
+          key={compose}
+          compose={compose === "1"}
           initial={data || []}
           siteUrl={siteUrl}
           writable={canWriteContent(profile.role)}

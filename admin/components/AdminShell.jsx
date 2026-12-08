@@ -8,7 +8,8 @@ import { createClient } from "@/lib/supabase/client";
 import WorkspaceIcon from "@/components/WorkspaceIcon";
 
 const icons = {
-  "/": "calendar",
+  "/": "home",
+  "/calendar": "calendar",
   "/generator-programs": "programs",
   "/announcements": "announcements",
   "/registrations": "registrations",
@@ -27,7 +28,8 @@ export default function AdminShell({ profile, children }) {
   }, [pathname]);
 
   const links = NAV_MODULES.filter((m) => m.roles.includes(role));
-  const activeLink = links.find(({ href }) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)));
+  const section = /^\/(events|plans)(\/|$)/.test(pathname) ? "/calendar" : pathname;
+  const activeLink = links.find(({ href }) => section === href || (href !== "/" && section.startsWith(`${href}/`)));
   const name = profile?.full_name || profile?.email;
 
   async function signOut() {
@@ -101,7 +103,7 @@ export default function AdminShell({ profile, children }) {
             target="_blank"
             rel="noreferrer"
           >
-            View public site <WorkspaceIcon name="external" />
+            Public site <WorkspaceIcon name="external" />
           </a>
         </header>
         <main className="content" id="workspace-main" tabIndex={-1}>{children}</main>

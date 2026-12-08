@@ -1,4 +1,5 @@
 const paths = {
+  home: "m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9",
   calendar: "M8 3v4m8-4v4M4 10h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
   programs: "M4 5h6a2 2 0 0 1 2 2v14a4 4 0 0 0-4-4H4Zm16 0h-6a2 2 0 0 0-2 2v14a4 4 0 0 1 4-4h4Z",
   announcements: "M4 10v5h4l9 4V6l-9 4Zm4 5 2 5m11-10v5",

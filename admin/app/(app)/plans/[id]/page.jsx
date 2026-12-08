@@ -24,11 +24,12 @@ function whenLabel(event) {
   return `${date} · ${time}`;
 }
 
-export default async function PlanDetailPage({ params }) {
+export default async function PlanDetailPage({ params, searchParams }) {
   const { id } = await params;
   const { allowed, profile, supabase } = await requireStaff();
   if (!allowed) return null;
   const writable = canWriteContent(profile.role);
+  const { imported } = await searchParams;
 
   const { plan, events } = await getPlan(supabase, id);
   if (!plan) notFound();
@@ -39,12 +40,14 @@ export default async function PlanDetailPage({ params }) {
   return (
     <>
       <WorkspaceHeading title={plan.title} actions={
-        <Link className="btn btn--ghost btn--sm" href="/">
+        <Link className="btn btn--ghost btn--sm" href="/calendar">
           Back to calendar
         </Link>
       }>
-        {plan.filename} · {(events || []).length} sessions on the calendar
+        {plan.filename}, {(events || []).length} sessions on the calendar
       </WorkspaceHeading>
+
+      {imported === "1" && <p className="alert alert--ok" role="status">Plan imported. Its sessions are now on the public calendar.</p>}
 
       {writable && <PlanActions id={plan.id} />}
 

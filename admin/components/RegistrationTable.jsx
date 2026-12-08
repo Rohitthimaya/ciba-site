@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { registrationCsv } from "@/lib/registrationCsv.mjs";
 
 function whenLabel(iso) {
   if (!iso) return "";
@@ -37,6 +38,15 @@ export default function RegistrationTable({ rows: initialRows, writable = false 
     return true;
   });
 
+  function exportCsv() {
+    const url = URL.createObjectURL(new Blob(["\uFEFF", registrationCsv(shown)], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ciba-registrations.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   async function remove(row) {
     if (!writable || !row) return;
     const label = row.name || row.email || "this registration";
@@ -59,12 +69,13 @@ export default function RegistrationTable({ rows: initialRows, writable = false 
 
   return (
     <>
-      {error && <div className="alert alert--error">{error}</div>}
-      {notice && <div className="alert">{notice}</div>}
+      {error && <div className="alert alert--error" role="alert">{error}</div>}
+      {notice && <div className="alert alert--ok" role="status">{notice}</div>}
       <div className="form form--filters form--registration-filters" role="group" aria-label="Registration filters">
         <label>
           Search
           <input
+            type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Name, email, or business idea"
@@ -82,7 +93,7 @@ export default function RegistrationTable({ rows: initialRows, writable = false 
           </select>
         </label>
         <label>
-          Stay informed
+          Updates opt-in
           <select value={consent} onChange={(event) => setConsent(event.target.value)}>
             <option value="">Yes and no</option>
             <option value="yes">Yes</option>
@@ -91,9 +102,10 @@ export default function RegistrationTable({ rows: initialRows, writable = false 
         </label>
       </div>
 
-      <p className="table-result" role="status">
-        Showing {shown.length} of {rows.length} registrations
-      </p>
+      <div className="toolbar registration-export">
+        <p className="table-result" role="status">Showing {shown.length} of {rows.length} registrations</p>
+        <button type="button" className="btn btn--ghost" disabled={!shown.length} onClick={exportCsv}>Download CSV</button>
+      </div>
       <div className="table-wrap" role="region" aria-label="Registration results" tabIndex={0}>
         <table>
           <thead>
@@ -101,7 +113,7 @@ export default function RegistrationTable({ rows: initialRows, writable = false 
               <th>Name</th>
               <th>Email</th>
               <th>Business idea</th>
-              <th>Stay informed</th>
+              <th>Updates opt-in</th>
               <th>Session</th>
               <th>Registered</th>
               {writable && <th>Actions</th>}
@@ -112,7 +124,7 @@ export default function RegistrationTable({ rows: initialRows, writable = false 
               <tr key={row.id}>
                 <td><strong>{row.name}</strong></td>
                 <td>{row.email}</td>
-                <td>{row.businessIdea || "—"}</td>
+                <td>{row.businessIdea || "Not provided"}</td>
                 <td><span className={`badge${row.consent ? " badge--ok" : ""}`}>{row.consent ? "Yes" : "No"}</span></td>
                 <td>
                   {row.eventTitle}

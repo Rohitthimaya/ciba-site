@@ -282,7 +282,7 @@ export default function ProgramBoard({ initial, siteUrl, writable }) {
             <textarea disabled={!writable} value={draft.summary} onChange={(event) => setField("summary", event.target.value)} />
           </label>
           {draft.sections.map((section, index) => (
-            <div key={`${draft.id}-section-${index}`} className="card">
+            <div key={`${draft.id}-section-${index}`} className="program-editor-section">
               <div className="toolbar">
                 <strong>Section {index + 1}</strong>
                 {writable && (

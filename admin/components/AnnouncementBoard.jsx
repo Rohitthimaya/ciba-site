@@ -19,9 +19,9 @@ function publicImageUrl(path) {
   return `${base}/storage/v1/object/public/media/${path}`;
 }
 
-export default function AnnouncementBoard({ initial, siteUrl, writable }) {
+export default function AnnouncementBoard({ initial, siteUrl, writable, compose }) {
   const [rows, setRows] = useState(initial || []);
-  const [draft, setDraft] = useState(null);
+  const [draft, setDraft] = useState(() => writable && compose ? emptyDraft() : null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [saving, setSaving] = useState(false);
@@ -244,7 +244,7 @@ export default function AnnouncementBoard({ initial, siteUrl, writable }) {
       </div>
 
       {draft && (
-        <form className="form card" onSubmit={save} style={{ marginTop: "1rem" }}>
+        <form id="announcement-editor" className="form card" onSubmit={save} style={{ marginTop: "1rem" }}>
           <div className="toolbar">
             <h3 style={{ margin: 0 }}>{draft.id ? "Edit announcement" : "New announcement"}</h3>
             <div className="toolbar__actions">

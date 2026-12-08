@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import WorkspaceDialog from "@/components/WorkspaceDialog";
 
 const TAGS = ["Workshop", "Mentorship", "CEL", "SFT", "Assessment", "Placement", "Deadline"];
 
@@ -97,13 +98,12 @@ export default function CalendarTable({ events, writable, site }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [saving, setSaving] = useState(false);
-  const editorTitle = useRef(null);
-  const editTrigger = useRef(null);
+  const [deleting, setDeleting] = useState(null);
+  const sessionHeading = useRef(null);
+  const editorOpener = useRef(null);
+  const deleteOpener = useRef(null);
 
   useEffect(() => setRows(events), [events]);
-  useEffect(() => {
-    if (editing) editorTitle.current?.focus();
-  }, [editing]);
 
   const tags = useMemo(() => unique(rows, "tag"), [rows]);
   const programs = useMemo(() => unique(rows, "program"), [rows]);
@@ -141,16 +141,29 @@ export default function CalendarTable({ events, writable, site }) {
     return sorted;
   }, [rows, query, tag, program, month, location, visibility, from, to, sort]);
 
-  function edit(row, trigger) {
-    editTrigger.current = trigger;
+  function edit(row, opener) {
+    editorOpener.current = opener;
     setEditing(row.id);
     setDraft(draftFrom(row));
     setError("");
     setNotice("");
   }
 
+  function confirmDeletion(row, opener) {
+    deleteOpener.current = opener;
+    setError("");
+    setDeleting(row);
+  }
+
   function setField(key, value) {
     setDraft((current) => ({ ...current, [key]: value }));
+  }
+
+  function closeEditor() {
+    if (saving) return;
+    setEditing(null);
+    setDraft(null);
+    setError("");
   }
 
   async function save(event) {
@@ -169,7 +182,7 @@ export default function CalendarTable({ events, writable, site }) {
       if (!res.ok) throw new Error(json.error || "The session could not be saved.");
       setRows((current) => current.map((row) => (row.id === json.event.id ? json.event : row)));
       setDraft(draftFrom(json.event));
-      setNotice("Saved. The public calendar and poster use this version.");
+      setNotice(json.event.published ? "Saved. This session is visible on the public calendar." : "Saved. This session is hidden from the public calendar.");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -178,9 +191,8 @@ export default function CalendarTable({ events, writable, site }) {
   }
 
   async function remove(row) {
-    if (!writable || !row) return;
+    if (!writable || !row || saving) return;
     const label = row.title || "this session";
-    if (!window.confirm(`Delete “${label}” from the calendar? This cannot be undone.`)) return;
     setSaving(true);
     setError("");
     setNotice("");
@@ -189,11 +201,13 @@ export default function CalendarTable({ events, writable, site }) {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || "The session could not be deleted.");
       setRows((current) => current.filter((item) => item.id !== row.id));
+      setDeleting(null);
       if (editing === row.id) {
         setEditing(null);
         setDraft(null);
       }
       setNotice(`Deleted “${label}”.`);
+      requestAnimationFrame(() => sessionHeading.current?.focus());
     } catch (err) {
       setError(err.message);
     } finally {
@@ -206,16 +220,16 @@ export default function CalendarTable({ events, writable, site }) {
   return (
     <section className="workspace-section" aria-labelledby="sessions-title">
       <div className="toolbar toolbar--sessions">
-        <h2 id="sessions-title">Sessions</h2>
+        <h2 id="sessions-title" ref={sessionHeading} tabIndex={-1}>Sessions</h2>
         <p className="table-result" role="status">
           Showing {shown.length} of {rows.length} sessions
         </p>
       </div>
       <p className="hint" style={{ marginTop: 0 }}>
-        Filter the calendar, then edit a session. Times are Pacific.
+        Search by title, place, or detail. All times are Pacific.
       </p>
 
-      <div className="form form--filters" role="group" aria-label="Session filters">
+      <div className="form form--filters form--calendar-filters" role="group" aria-label="Session filters">
         <label className="session-filter--wide">
           Search
           <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Title, place, or detail" />
@@ -243,6 +257,17 @@ export default function CalendarTable({ events, writable, site }) {
           </select>
         </label>
         <label>
+          On the site
+          <select value={visibility} onChange={(event) => setVisibility(event.target.value)}>
+            <option value="">Published and hidden</option>
+            <option value="published">Published</option>
+            <option value="hidden">Hidden</option>
+          </select>
+        </label>
+        <details className="session-more">
+          <summary>More filters{[month, location, from, to, sort !== "date"].some(Boolean) && " (active)"}</summary>
+          <div className="session-more__fields">
+        <label>
           Month
           <select value={month} onChange={(event) => setMonth(event.target.value)}>
             <option value="">All months</option>
@@ -264,14 +289,6 @@ export default function CalendarTable({ events, writable, site }) {
             ))}
           </select>
         </label>
-        <label className="session-filter--wide">
-          On the site
-          <select value={visibility} onChange={(event) => setVisibility(event.target.value)}>
-            <option value="">Published and hidden</option>
-            <option value="published">Published</option>
-            <option value="hidden">Hidden</option>
-          </select>
-        </label>
         <label>
           From
           <input type="date" value={from} onChange={(event) => setFrom(event.target.value)} />
@@ -289,25 +306,26 @@ export default function CalendarTable({ events, writable, site }) {
             <option value="location">Location</option>
           </select>
         </label>
+          </div>
+        </details>
       </div>
 
+      {!draft && !deleting && notice && <p className="alert alert--ok" role="status">{notice}</p>}
       {draft && (
-        <form className="form card session-editor" onSubmit={save} aria-labelledby="session-editor-title">
+        <WorkspaceDialog label="session-editor-title" onDismiss={closeEditor} returnFocus={editorOpener} drawer>
+        <form className="form session-editor" onSubmit={save}>
           <div className="toolbar">
-            <h3 id="session-editor-title" ref={editorTitle} tabIndex={-1}>{writable ? "Edit session" : "Session details"}</h3>
+            <h3 id="session-editor-title" data-dialog-focus tabIndex={-1}>{writable ? "Edit session" : "Session details"}</h3>
             <button
               type="button"
               className="btn btn--ghost btn--sm"
-              onClick={() => {
-                setEditing(null);
-                setDraft(null);
-                editTrigger.current?.focus();
-              }}
+              disabled={saving}
+              onClick={closeEditor}
             >
               Close
             </button>
           </div>
-          {error && <div className="alert alert--error" role="alert">{error}</div>}
+          {!deleting && error && <div className="alert alert--error" role="alert">{error}</div>}
           {notice && <div className="alert alert--ok" role="status">{notice}</div>}
           <label>
             Title
@@ -362,6 +380,9 @@ export default function CalendarTable({ events, writable, site }) {
             Description
             <textarea disabled={!writable} value={draft.description} onChange={(event) => setField("description", event.target.value)} />
           </label>
+          <details className="session-more">
+            <summary>More session details</summary>
+            <div className="form">
           <label>
             What you leave with
             <textarea disabled={!writable} value={draft.outcome} onChange={(event) => setField("outcome", event.target.value)} />
@@ -384,6 +405,8 @@ export default function CalendarTable({ events, writable, site }) {
             About this program
             <textarea disabled={!writable} value={draft.programSchedule} onChange={(event) => setField("programSchedule", event.target.value)} />
           </label>
+            </div>
+          </details>
           <label className="check">
             <input
               type="checkbox"
@@ -393,6 +416,7 @@ export default function CalendarTable({ events, writable, site }) {
             />
             Published on the public calendar
           </label>
+          {writable && <p className="hint">Uncheck this to hide the session without deleting it.</p>}
           {writable && (
             <div className="form__actions">
               <button className="btn btn--primary" type="submit" disabled={saving}>
@@ -405,13 +429,25 @@ export default function CalendarTable({ events, writable, site }) {
                 type="button"
                 className="btn btn--danger"
                 disabled={saving}
-                onClick={() => remove({ id: editing, title: draft.title })}
+                onClick={(event) => confirmDeletion(rows.find((row) => row.id === editing), event.currentTarget)}
               >
                 Delete session
               </button>
             </div>
           )}
         </form>
+        </WorkspaceDialog>
+      )}
+      {deleting && (
+        <WorkspaceDialog label="session-delete-title" returnFocus={deleteOpener} onDismiss={() => { if (!saving) { setError(""); setDeleting(null); } }}>
+          <h2 id="session-delete-title">Delete this session?</h2>
+          <p><strong>{deleting.title}</strong> will be removed from the calendar. You cannot undo this. To keep it off the public calendar without deleting it, edit it and uncheck “Published on the public calendar”.</p>
+          {error && <p className="alert alert--error" role="alert">{error}</p>}
+          <div className="form__actions">
+            <button className="btn btn--ghost" data-dialog-focus type="button" disabled={saving} onClick={() => { setError(""); setDeleting(null); }}>Keep session</button>
+            <button className="btn btn--danger" type="button" disabled={saving} onClick={() => remove(deleting)}>{saving ? "Deleting…" : "Delete session"}</button>
+          </div>
+        </WorkspaceDialog>
       )}
 
       <div className="table-wrap" role="region" aria-label="Calendar sessions" tabIndex={0}>
@@ -433,20 +469,20 @@ export default function CalendarTable({ events, writable, site }) {
               <tr key={row.id} className={editing === row.id ? "is-selected" : undefined}>
                 <td style={{ whiteSpace: "nowrap" }}>{dateLabel(row.start_at)}</td>
                 <td style={{ whiteSpace: "nowrap" }}>
-                  {row.allDay ? "All day" : `${timeLabel(row.start_at)} – ${timeLabel(row.end_at)}`}
+                  {row.allDay ? "All day" : row.end_at ? `${timeLabel(row.start_at)} to ${timeLabel(row.end_at)}` : timeLabel(row.start_at)}
                 </td>
                 <td>
                   <strong>{row.title}</strong>
                   {row.outcome && <div className="hint">{row.outcome}</div>}
                 </td>
                 <td>
-                  <span className="badge">{row.tag || "—"}</span>
+                  <span className="badge">{row.tag || "None"}</span>
                 </td>
-                <td>{row.program || "—"}</td>
-                <td>{row.location || "—"}</td>
+                <td>{row.program || "Not set"}</td>
+                <td>{row.location || "Not set"}</td>
                 <td><span className={`badge ${row.published ? "badge--ok" : "badge--warn"}`}>{row.published ? "Published" : "Hidden"}</span></td>
                 <td style={{ whiteSpace: "nowrap" }}>
-                  <button type="button" className="btn btn--ghost btn--sm" onClick={(event) => edit(row, event.currentTarget)}>
+                  <button type="button" className="btn btn--ghost btn--sm" aria-label={`${writable ? "Edit" : "View"} ${row.title}`} onClick={(event) => edit(row, event.currentTarget)}>
                     {writable ? "Edit" : "View"}
                   </button>
                   {writable && (
@@ -455,7 +491,8 @@ export default function CalendarTable({ events, writable, site }) {
                       className="btn btn--danger btn--sm"
                       style={{ marginLeft: "0.35rem" }}
                       disabled={saving}
-                      onClick={() => remove(row)}
+                      aria-label={`Delete ${row.title}`}
+                      onClick={(event) => confirmDeletion(row, event.currentTarget)}
                     >
                       Delete
                     </button>
@@ -467,6 +504,7 @@ export default function CalendarTable({ events, writable, site }) {
               <tr>
                 <td colSpan={8}>
                   <p className="empty"><strong>{rows.length ? "No matching sessions." : "No sessions yet."}</strong><br />{rows.length ? "Try another search or broaden your filters." : writable ? "Import a Word program plan to add sessions to the calendar." : "Sessions will appear when a program plan is imported."}</p>
+                  {rows.length > 0 && <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setQuery(""); setTag(""); setProgram(""); setMonth(""); setLocation(""); setVisibility(""); setFrom(""); setTo(""); setSort("date"); }}>Clear filters</button>}
                 </td>
               </tr>
             )}
