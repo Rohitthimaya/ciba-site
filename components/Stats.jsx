@@ -53,7 +53,7 @@ export default function Stats() {
   }, []);
 
   return (
-    <div className="home-block home-impact">
+    <section className="home-impact" aria-labelledby="home-impact-title">
       <div className="container">
         <h2 id="home-impact-title">Our impact in the Central Interior</h2>
         <dl className="home-impact__grid" ref={grid}>
@@ -68,6 +68,6 @@ export default function Stats() {
           ))}
         </dl>
       </div>
-    </div>
+    </section>
   );
 }

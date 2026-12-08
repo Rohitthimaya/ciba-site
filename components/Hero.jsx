@@ -1,9 +1,13 @@
+import Image from "next/image";
 import HeroGallery from "./HeroGallery";
 import { COMPANIES_SUPPORTED } from "@/lib/siteImpact";
 
 export default function Hero() {
   return (
     <section className="home-hero" id="home" aria-labelledby="home-title">
+      <div className="home-hero__scenery" aria-hidden="true">
+        <Image src="/images/generator/tru-campus.webp" alt="" fill sizes="(max-width: 640px) 100vw, 960px" loading="eager" fetchPriority="low" />
+      </div>
       <div className="container">
         <div className="home-hero__grid">
           <div className="home-hero__copy">

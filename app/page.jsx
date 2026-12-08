@@ -93,6 +93,7 @@ export default async function Home() {
       <Navbar cinematic />
       <main className={`home ${bricolage.variable}`} id="main-content">
         <Hero />
+        <Stats />
 
         <section className="home-events" id="events" aria-labelledby="home-events-title">
           <div className="container home-events__inner">
@@ -157,12 +158,11 @@ export default async function Home() {
           </div>
         </section>
 
-        <section aria-label="CIBA’s impact and mission">
-          <Stats />
+        <section aria-labelledby="home-goals-title">
           <div className="home-block home-goals" id="goals">
             <div className="container home-split">
               <div>
-                <h2>Build businesses. Strengthen communities.</h2>
+                <h2 id="home-goals-title">Build businesses. Strengthen communities.</h2>
                 <div className="home-goals__grid">
                   {GOALS.map(({ title, description }) => (
                     <article key={title}>
