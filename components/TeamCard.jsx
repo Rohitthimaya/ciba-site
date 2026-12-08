@@ -12,7 +12,7 @@ function initials(name) {
  */
 export function Avatar({ name, photo, className = "" }) {
   if (photo) {
-    return <img className={`avatar ${className}`} src={photo} alt={name} />;
+    return <img className={`avatar ${className}`} src={photo} alt="" loading="lazy" decoding="async" />;
   }
   return (
     <div className={`avatar avatar--initials ${className}`} aria-hidden="true">

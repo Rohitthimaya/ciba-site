@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Image from "next/image";
 import PageIntro from "@/components/PageIntro";
-import SitePhoto from "@/components/SitePhoto";
 import Footer from "@/components/Footer";
 import TeamCard, { Avatar } from "@/components/TeamCard";
 import { findImage, slugify } from "@/lib/serverImages";
@@ -115,18 +114,22 @@ export default function AboutPage() {
               </p>
             </div>
             <figure className="about-intro__photo">
-              <Image src="/images/hero/hero-1.jpeg" alt="Members of the CIBA community together at a CIBA event" width={500} height={500} sizes="(max-width: 760px) 92vw, 42vw" />
-              <figcaption>Central Interior Business Accelerator</figcaption>
+              <Image src="/images/about.jpg" alt="Entrepreneurs discussing their work around a meeting table" width={2048} height={1536} sizes="(max-width: 820px) 92vw, (max-width: 1390px) 48vw, 660px" />
+              <figcaption>A small-group workshop with CIBA</figcaption>
             </figure>
             <div className="tru-callout">
-              <SitePhoto scene="campus" />
-              <h3>Powering the TRU Generator</h3>
-              <p>
-                We also power the TRU Generator, the on-campus accelerator at Thompson Rivers
-                University, where we fuel innovation by streamlining pathways to research and
-                commercialization for industry, students, and faculty at TRU.
-              </p>
-              <a href="/tru-generator">Meet TRU Generator <span aria-hidden="true">↗</span></a>
+              <div className="tru-callout__photo">
+                <Image src="/images/generator/tru-campus.webp" alt="People walking past a building at Thompson Rivers University" width={1800} height={910} sizes="(max-width: 820px) 92vw, (max-width: 1390px) 47vw, 650px" />
+              </div>
+              <div className="tru-callout__body">
+                <h3>Powering the TRU Generator</h3>
+                <p>
+                  We also power the TRU Generator, the on-campus accelerator at Thompson Rivers
+                  University, where we fuel innovation by streamlining pathways to research and
+                  commercialization for industry, students, and faculty at TRU.
+                </p>
+                <a href="/tru-generator">Meet TRU Generator <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </div>
         </section>
