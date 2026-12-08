@@ -48,7 +48,10 @@ export default function AdminShell({ profile, children }) {
       }}>
         <div className="sidebar__brand">
           <Link className="sidebar__identity" href="/">
-            <span className="workspace-mark" aria-hidden="true"><i /><i /></span>
+            <svg className="workspace-mark" aria-hidden="true" viewBox="0 0 69 70">
+              <path d="M1 69 44 1h18L18 69z" />
+              <path d="m41 56 13-22 14 22z" />
+            </svg>
             <span className="sidebar__brand-text"><strong>CIBA Admin</strong><span>TRU Generator</span></span>
           </Link>
           <button

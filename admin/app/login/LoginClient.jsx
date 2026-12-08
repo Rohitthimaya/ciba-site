@@ -73,14 +73,12 @@ export default function LoginClient() {
     <div className="login-page">
       <div className="login-brand">
         <div className="login-brand__identity">
-          <span className="workspace-mark" aria-hidden="true"><i /><i /></span>
+          <svg className="workspace-mark" aria-hidden="true" viewBox="0 0 69 70">
+            <path d="M1 69 44 1h18L18 69z" />
+            <path d="m41 56 13-22 14 22z" />
+          </svg>
           <strong>CIBA Admin</strong>
         </div>
-        <svg className="login-brand__contours" aria-hidden="true" viewBox="0 0 640 480" preserveAspectRatio="xMidYMax slice">
-          {Array.from({ length: 11 }, (_, index) => (
-            <path key={index} d="M-112 365C16 195 144 407 274 290S469 65 702 105" transform={`translate(0 ${index * 17})`} />
-          ))}
-        </svg>
         <div className="login-brand__copy">
           <p>TRU Generator</p>
           <p>Manage the calendar, programs and registrations in one place.</p>
