@@ -11,7 +11,7 @@ export default function Stats() {
   return (
     <div className="home-block home-impact">
       <div className="container">
-        <h2>Our impact in the Central Interior</h2>
+        <h2 id="home-impact-title">Our impact in the Central Interior</h2>
         <dl className="home-impact__grid">
           {STATS.map(([value, label]) => (
             <div key={label}>
