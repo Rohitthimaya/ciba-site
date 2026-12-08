@@ -216,6 +216,7 @@
 .booking__facts small { display: block; color: var(--site-muted); }
 .booking__description { white-space: pre-line; }
 .tru .booking__jump { display: none; }
+.tru a.booking__jump::after { content: none; }
 .booking__panel { padding: clamp(1.15rem, 3vw, 2rem); border: 1px solid #d0c7d5; background: #eeebf1; border-radius: 4px; scroll-margin-top: 90px; }
 .booking__panel > :last-child { margin-bottom: 0; }
 .tru .booking-form { display: grid; gap: .85rem; margin: 0; }
