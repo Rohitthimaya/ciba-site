@@ -1,9 +1,9 @@
 import SocialLinks from "@/components/SocialLinks";
 
-export default function Footer({ premium = false }) {
+export default function Footer({ showLandAcknowledgment = false }) {
   return (
-    <footer className={premium ? "footer footer--premium" : "footer"}>
-      {premium && (
+    <footer className="footer footer--editorial">
+      {showLandAcknowledgment && (
         <aside className="container home-land" aria-label="Land acknowledgment">
           <p>
             We acknowledge that Central Interior Business Accelerator operates within the
@@ -15,7 +15,7 @@ export default function Footer({ premium = false }) {
       )}
       <div className="container footer__inner">
         <div className="footer__brand">
-          <img src={premium ? "/images/ciba-mark.svg#reverse" : "/images/ciba-logo.png"} alt="Central Interior Business Accelerator" />
+          <img src="/images/ciba-mark.svg#reverse" alt="Central Interior Business Accelerator" />
           <p>Helping Central Interior businesses launch, grow, and thrive.</p>
           <SocialLinks variant="on-dark" className="footer__socials" />
         </div>

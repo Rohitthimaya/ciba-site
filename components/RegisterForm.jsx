@@ -46,17 +46,15 @@ export default function RegisterForm({ eventId, eventTitle }) {
   if (done) {
     return (
       <div className="booking-form__done" ref={confirmation} tabIndex={-1}>
-        <p className="site-label">Registration complete</p>
         <h2>You&apos;re registered.</h2>
         <p>We&apos;ve saved your spot for <strong>{eventTitle}</strong>.</p>
-        <a href="/tru-generator/events">Browse more events <span aria-hidden="true">↗</span></a>
+        <a href="/tru-generator/events">Browse more events</a>
       </div>
     );
   }
 
   return (
     <form className="booking-form" onSubmit={onSubmit} aria-busy={busy}>
-      <p className="site-label">Save your spot</p>
       <h2>Register for this event</h2>
       <p className="booking-form__hint">Fields marked with an asterisk are required.</p>
       <label>
@@ -85,7 +83,7 @@ export default function RegisterForm({ eventId, eventTitle }) {
       </fieldset>
       {error && <p className="booking-form__error" role="alert">{error}</p>}
       <button className="generator-button" type="submit" disabled={busy}>
-        {busy ? "Saving your spot…" : "Confirm registration"} <span aria-hidden="true">→</span>
+        {busy ? "Saving your spot…" : "Confirm registration"}
       </button>
     </form>
   );

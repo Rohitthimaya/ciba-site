@@ -27,7 +27,6 @@ export default function EventBrowser({ events, renderedAt }) {
     <div className="event-browser">
       <div className="event-browser__heading">
         <div>
-          <p className="site-label">TRU Generator sessions</p>
           <h2>Find your next event</h2>
         </div>
         <div className="event-browser__switch" role="group" aria-label="Browse events by">

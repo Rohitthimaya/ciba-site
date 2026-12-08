@@ -81,7 +81,7 @@ export default async function Home() {
   return (
     <>
       <a href="#main-content" className="home-skip">Skip to content</a>
-      <Navbar premium />
+      <Navbar />
       <main className="home" id="main-content">
         <Hero />
 
@@ -236,7 +236,7 @@ export default async function Home() {
           </div>
         </section>
       </main>
-      <Footer premium />
+      <Footer showLandAcknowledgment />
     </>
   );
 }
