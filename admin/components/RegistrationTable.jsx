@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { registrationCsv } from "@/lib/registrationCsv.mjs";
 
 function whenLabel(iso) {
   if (!iso) return "";
@@ -37,6 +38,15 @@ export default function RegistrationTable({ rows: initialRows, writable = false 
     return true;
   });
 
+  function exportCsv() {
+    const url = URL.createObjectURL(new Blob(["\uFEFF", registrationCsv(shown)], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ciba-registrations.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   async function remove(row) {
     if (!writable || !row) return;
     const label = row.name || row.email || "this registration";
@@ -59,65 +69,63 @@ export default function RegistrationTable({ rows: initialRows, writable = false 
 
   return (
     <>
-      {error && <div className="alert alert--error">{error}</div>}
-      {notice && <div className="alert">{notice}</div>}
-      <div className="form form--wide" style={{ marginBottom: "1rem" }}>
-        <div className="form__row">
-          <label>
-            Search
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Name, email, or business idea"
-            />
-          </label>
-          <label>
-            Session
-            <select value={eventTitle} onChange={(event) => setEventTitle(event.target.value)}>
-              <option value="">All sessions</option>
-              {events.map((title) => (
-                <option key={title} value={title}>
-                  {title}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <div className="form__row">
-          <label>
-            Stay informed
-            <select value={consent} onChange={(event) => setConsent(event.target.value)}>
-              <option value="">Yes and no</option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </label>
-        </div>
+      {error && <div className="alert alert--error" role="alert">{error}</div>}
+      {notice && <div className="alert alert--ok" role="status">{notice}</div>}
+      <div className="form form--filters form--registration-filters" role="group" aria-label="Registration filters">
+        <label>
+          Search
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Name, email, or business idea"
+          />
+        </label>
+        <label>
+          Session
+          <select value={eventTitle} onChange={(event) => setEventTitle(event.target.value)}>
+            <option value="">All sessions</option>
+            {events.map((title) => (
+              <option key={title} value={title}>
+                {title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Updates opt-in
+          <select value={consent} onChange={(event) => setConsent(event.target.value)}>
+            <option value="">Yes and no</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
       </div>
 
-      <p className="hint">
-        {shown.length} of {rows.length}
-      </p>
-      <div className="table-wrap">
+      <div className="toolbar registration-export">
+        <p className="table-result" role="status">Showing {shown.length} of {rows.length} registrations</p>
+        <button type="button" className="btn btn--ghost" disabled={!shown.length} onClick={exportCsv}>Download CSV</button>
+      </div>
+      <div className="table-wrap" role="region" aria-label="Registration results" tabIndex={0}>
         <table>
           <thead>
             <tr>
               <th>Name</th>
               <th>Email</th>
               <th>Business idea</th>
-              <th>Stay informed</th>
+              <th>Updates opt-in</th>
               <th>Session</th>
               <th>Registered</th>
-              {writable && <th></th>}
+              {writable && <th>Actions</th>}
             </tr>
           </thead>
           <tbody>
             {shown.map((row) => (
               <tr key={row.id}>
-                <td>{row.name}</td>
+                <td><strong>{row.name}</strong></td>
                 <td>{row.email}</td>
-                <td>{row.businessIdea || "—"}</td>
-                <td>{row.consent ? "Yes" : "No"}</td>
+                <td>{row.businessIdea || "Not provided"}</td>
+                <td><span className={`badge${row.consent ? " badge--ok" : ""}`}>{row.consent ? "Yes" : "No"}</span></td>
                 <td>
                   {row.eventTitle}
                   {row.eventTag && <div className="hint">{row.eventTag}</div>}
@@ -140,7 +148,7 @@ export default function RegistrationTable({ rows: initialRows, writable = false 
             {!shown.length && (
               <tr>
                 <td colSpan={writable ? 7 : 6}>
-                  <p className="empty">No registrations match those filters.</p>
+                  <p className="empty"><strong>No matching registrations.</strong><br />Try another search or choose a different session.</p>
                 </td>
               </tr>
             )}

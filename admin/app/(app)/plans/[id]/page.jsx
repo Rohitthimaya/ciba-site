@@ -4,6 +4,7 @@ import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
 import PlanActions from "@/components/PlanActions";
 import DeleteSessionButton from "@/components/DeleteSessionButton";
+import WorkspaceHeading from "@/components/WorkspaceHeading";
 import { getPlan } from "@/lib/programPlan/store.mjs";
 
 function whenLabel(event) {
@@ -23,11 +24,12 @@ function whenLabel(event) {
   return `${date} · ${time}`;
 }
 
-export default async function PlanDetailPage({ params }) {
+export default async function PlanDetailPage({ params, searchParams }) {
   const { id } = await params;
   const { allowed, profile, supabase } = await requireStaff();
   if (!allowed) return null;
   const writable = canWriteContent(profile.role);
+  const { imported } = await searchParams;
 
   const { plan, events } = await getPlan(supabase, id);
   if (!plan) notFound();
@@ -37,17 +39,15 @@ export default async function PlanDetailPage({ params }) {
 
   return (
     <>
-      <div className="toolbar">
-        <div>
-          <h2 style={{ marginBottom: "0.25rem" }}>{plan.title}</h2>
-          <p className="hint" style={{ margin: 0 }}>
-            {plan.filename} · {(events || []).length} sessions on the calendar
-          </p>
-        </div>
-        <Link className="btn btn--ghost btn--sm" href="/">
-          Calendar
+      <WorkspaceHeading title={plan.title} actions={
+        <Link className="btn btn--ghost btn--sm" href="/calendar">
+          Back to calendar
         </Link>
-      </div>
+      }>
+        {plan.filename}, {(events || []).length} sessions on the calendar
+      </WorkspaceHeading>
+
+      {imported === "1" && <p className="alert alert--ok" role="status">Plan imported. Its sessions are now on the public calendar.</p>}
 
       {writable && <PlanActions id={plan.id} />}
 
@@ -76,7 +76,7 @@ export default async function PlanDetailPage({ params }) {
         </div>
       )}
 
-      <div className="table-wrap" style={{ marginTop: "1rem" }}>
+      <div className="table-wrap" role="region" aria-label="Imported sessions" tabIndex={0} style={{ marginTop: "1rem" }}>
         <table>
           <thead>
             <tr>

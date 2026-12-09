@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 70">
+  <style>
+    .primary{fill:#51475d}.secondary{fill:#6e6055}
+    #reverse:target~.primary{fill:#fbf7ed}
+    #reverse:target~.secondary{fill:#a9d3bd}
+  </style>
+  <g id="reverse"/>
+  <path class="primary" d="M1 69 44 1h18L18 69z"/>
+  <path class="secondary" d="m41 56 13-22 14 22z"/>
+  <g class="primary" font-family="Arial,sans-serif" font-weight="700">
+    <text x="88" y="17" font-size="13" letter-spacing="3.1">CENTRAL INTERIOR</text>
+    <text x="86" y="43" font-size="29" letter-spacing="4.9">BUSINESS</text>
+    <text x="87" y="65" font-size="21" letter-spacing="2.2">ACCELERATOR</text>
+  </g>
+</svg>

@@ -1,12 +1,14 @@
 import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
 import AnnouncementBoard from "@/components/AnnouncementBoard";
+import WorkspaceHeading from "@/components/WorkspaceHeading";
 
 export const dynamic = "force-dynamic";
 
-export default async function AnnouncementsAdminPage() {
+export default async function AnnouncementsAdminPage({ searchParams }) {
   const { allowed, profile, supabase } = await requireStaff();
   if (!allowed) return null;
+  const { compose } = await searchParams;
 
   const { data, error } = await supabase
     .from("generator_announcements")
@@ -21,8 +23,7 @@ export default async function AnnouncementsAdminPage() {
 
   return (
     <>
-      <div className="toolbar">
-        <h2>Announcements</h2>
+      <WorkspaceHeading title="Announcements" actions={
         <a
           className="btn btn--ghost btn--sm"
           href={`${siteUrl}/tru-generator/announcements`}
@@ -31,10 +32,9 @@ export default async function AnnouncementsAdminPage() {
         >
           View announcements page
         </a>
-      </div>
-      <p className="hint" style={{ marginTop: 0 }}>
+      }>
         Post updates for the TRU Generator site. Each one has a title, text, and optional image.
-      </p>
+      </WorkspaceHeading>
       {missing && (
         <div className="alert">
           The announcements table is not set up yet. Ask to apply the{" "}
@@ -44,6 +44,8 @@ export default async function AnnouncementsAdminPage() {
       {error && !missing && <div className="alert alert--error">{error.message}</div>}
       {!missing && (
         <AnnouncementBoard
+          key={compose}
+          compose={compose === "1"}
           initial={data || []}
           siteUrl={siteUrl}
           writable={canWriteContent(profile.role)}

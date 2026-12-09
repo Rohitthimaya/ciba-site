@@ -19,7 +19,7 @@ export default function PlanActions({ id }) {
       setBusy(false);
       return;
     }
-    router.push("/");
+    router.push("/calendar");
     router.refresh();
   }
 

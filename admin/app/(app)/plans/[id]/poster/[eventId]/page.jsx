@@ -23,7 +23,7 @@ export default async function PlanPosterPage({ params }) {
           Back to plan
         </Link>
       </div>
-      <iframe title={`${event.title} poster`} src={url} style={{ width: "100%", height: "1100px", border: 0, background: "#f6f1ee" }} />
+      <iframe title={`${event.title} poster`} src={url} style={{ width: "100%", height: "1100px", border: 0, background: "var(--linen)" }} />
     </>
   );
 }

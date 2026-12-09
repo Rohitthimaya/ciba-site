@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./index.js",
-    "./roles": "./roles.js"
+    "./roles": "./roles.js",
+    "./theme.css": "./theme.css"
   }
 }

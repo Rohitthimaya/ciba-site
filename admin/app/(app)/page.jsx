@@ -1,77 +1,64 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
-import PlanUpload from "@/components/PlanUpload";
-import CalendarTable from "@/components/CalendarTable";
-import DeletePlanButton from "@/components/DeletePlanButton";
-import { listCalendarEvents, listPlans } from "@/lib/programPlan/store.mjs";
+import { listCalendarEvents } from "@/lib/programPlan/store.mjs";
+import { listRegistrations } from "@/lib/registrations.mjs";
+import WorkspaceHeading from "@/components/WorkspaceHeading";
+import WorkspaceIcon from "@/components/WorkspaceIcon";
 
-export default async function CalendarHomePage() {
+const dateLabel = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Vancouver", weekday: "short", month: "short", day: "numeric",
+});
+
+export default async function WorkspaceHome() {
   const { allowed, profile, supabase } = await requireStaff();
   if (!allowed) return null;
-  const writable = canWriteContent(profile.role);
-  const { plans, error } = await listPlans(supabase);
-  const { events, error: eventError } = await listCalendarEvents(supabase);
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  const [{ events, error: eventError }, { rows, error: registrationError }] = await Promise.all([
+    listCalendarEvents(supabase), listRegistrations(supabase),
+  ]);
+  const now = Date.now();
+  const upcoming = events.filter((event) => Date.parse(event.end_at || event.start_at) >= now).slice(0, 5);
+  const recent = rows.filter(({ createdAt }) => {
+    const timestamp = Date.parse(createdAt);
+    return timestamp >= now - 7 * 86400000 && timestamp <= now;
+  }).length;
 
   return (
     <>
-      <div className="toolbar">
-        <h2>Calendar</h2>
-      </div>
-      <p className="hint" style={{ marginTop: 0 }}>
-        Drop in the program document. Its sessions are published on the TRU Generator calendar.
-      </p>
-
-      {error && <div className="alert alert--error">{error.message}</div>}
-      {eventError && <div className="alert alert--error">{eventError.message}</div>}
-      {writable && !error && <PlanUpload />}
-
-      <div style={{ marginTop: "1.5rem" }}>
-        <CalendarTable events={events} writable={writable} site={site} />
-      </div>
-
-      <h3 style={{ marginTop: "1.75rem" }}>Imported documents</h3>
-      <div className="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Plan</th>
-              <th>File</th>
-              <th>Sessions</th>
-              <th>Imported</th>
-              {writable && <th></th>}
-            </tr>
-          </thead>
-          <tbody>
-            {(plans || []).map((plan) => {
-              const counts = plan.summary?.counts || {};
-              const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
-              return (
-                <tr key={plan.id}>
-                  <td>
-                    <Link href={`/plans/${plan.id}`}>{plan.title}</Link>
-                  </td>
-                  <td>{plan.filename}</td>
-                  <td>{total}</td>
-                  <td>{new Date(plan.created_at).toLocaleString()}</td>
-                  {writable && (
-                    <td>
-                      <DeletePlanButton id={plan.id} title={plan.title} />
-                    </td>
-                  )}
-                </tr>
-              );
-            })}
-            {!error && !plans?.length && (
-              <tr>
-                <td colSpan={writable ? 5 : 4}>
-                  <p className="empty">Nothing on the calendar yet. Drop a Word document above.</p>
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+      <WorkspaceHeading title="Home">Manage the TRU Generator calendar, registrations, and site updates.</WorkspaceHeading>
+      {canWriteContent(profile.role) && (
+        <nav className="workspace-quick" aria-label="Quick actions">
+          <Link className="btn btn--primary" href="/calendar/new"><WorkspaceIcon name="calendar" />Add session</Link>
+          <Link className="btn btn--ghost" href="/calendar#import-plan"><WorkspaceIcon name="upload" />Import plan</Link>
+          <Link className="btn btn--ghost" href="/announcements?compose=1#announcement-editor"><WorkspaceIcon name="announcements" />Post announcement</Link>
+        </nav>
+      )}
+      <div className="workspace-overview">
+        <section className="workspace-upcoming" aria-labelledby="upcoming-title">
+          <header className="toolbar">
+            <h2 id="upcoming-title">Upcoming sessions</h2>
+            <Link className="btn btn--ghost btn--sm" href="/calendar">Open calendar</Link>
+          </header>
+          {eventError ? <p className="alert alert--error" role="alert">Could not load sessions. Refresh the page to try again.</p>
+            : upcoming.length ? (
+              <ul className="workspace-agenda">
+                {upcoming.map((event) => (
+                  <li key={event.id}>
+                    <time dateTime={event.start_at}>{dateLabel.format(new Date(event.start_at))}</time>
+                    <div><strong>{event.title}</strong>{event.location && <small>{event.location}</small>}</div>
+                    <span className={`badge ${event.published ? "badge--ok" : "badge--warn"}`}>{event.published ? "Published" : "Hidden"}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="empty">No upcoming sessions. Open the calendar to review past sessions.</p>}
+        </section>
+        <section className="workspace-registrations" aria-labelledby="recent-signups-title">
+          <h2 id="recent-signups-title">New registrations</h2>
+          {registrationError ? <p role="alert">Could not load registrations.</p> : (
+            <p><strong>{recent}</strong> <span>in the last 7 days</span></p>
+          )}
+          <Link className="btn btn--ghost btn--sm" href="/registrations">View registrations</Link>
+        </section>
       </div>
     </>
   );

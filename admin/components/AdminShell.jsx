@@ -5,6 +5,17 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { NAV_MODULES, ROLE_LABELS } from "@/lib/roles";
 import { createClient } from "@/lib/supabase/client";
+import WorkspaceIcon from "@/components/WorkspaceIcon";
+
+const icons = {
+  "/": "home",
+  "/calendar": "calendar",
+  "/generator-programs": "programs",
+  "/announcements": "announcements",
+  "/registrations": "registrations",
+  "/email": "email",
+  "/analytics": "analytics",
+};
 
 export default function AdminShell({ profile, children }) {
   const pathname = usePathname();
@@ -18,6 +29,9 @@ export default function AdminShell({ profile, children }) {
   }, [pathname]);
 
   const links = NAV_MODULES.filter((m) => m.roles.includes(role));
+  const section = /^\/(events|plans)(\/|$)/.test(pathname) ? "/calendar" : pathname;
+  const activeLink = links.find(({ href }) => section === href || (href !== "/" && section.startsWith(`${href}/`)));
+  const name = profile?.full_name || profile?.email;
 
   async function signOut() {
     const supabase = createClient();
@@ -28,17 +42,27 @@ export default function AdminShell({ profile, children }) {
 
   return (
     <div className="shell">
-      <aside className={`sidebar${open ? " is-open" : ""}`}>
+      <a className="workspace-skip" href="#workspace-main">Skip to content</a>
+      <aside className={`sidebar${open ? " is-open" : ""}`} onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          event.currentTarget.querySelector(".sidebar__toggle")?.focus();
+        }
+      }}>
         <div className="sidebar__brand">
-          <div className="sidebar__brand-text">
-            <strong>CIBA Admin</strong>
-            <span>Calendar</span>
-          </div>
+          <Link className="sidebar__identity" href="/">
+            <svg className="workspace-mark" aria-hidden="true" viewBox="0 0 69 70">
+              <path d="M1 69 44 1h18L18 69z" />
+              <path d="m41 56 13-22 14 22z" />
+            </svg>
+            <span className="sidebar__brand-text"><strong>CIBA Admin</strong><span>TRU Generator</span></span>
+          </Link>
           <button
             type="button"
             className="sidebar__toggle"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="workspace-nav"
             onClick={() => setOpen((v) => !v)}
           >
             <span />
@@ -46,14 +70,12 @@ export default function AdminShell({ profile, children }) {
             <span />
           </button>
         </div>
-        <nav className="sidebar__nav">
+        <nav className="sidebar__nav" id="workspace-nav" aria-label="Admin workspace">
           {links.map((l) => {
-            const active =
-              l.href === "/"
-                ? pathname === "/"
-                : pathname === l.href || pathname.startsWith(`${l.href}/`);
+            const active = activeLink === l;
             return (
-              <Link key={l.href} href={l.href} className={active ? "is-active" : undefined}>
+              <Link key={l.href} href={l.href} className={active ? "is-active" : undefined} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}>
+                <WorkspaceIcon name={icons[l.href]} />
                 {l.label}
               </Link>
             );
@@ -61,15 +83,13 @@ export default function AdminShell({ profile, children }) {
         </nav>
         <div className="sidebar__foot">
           <div className="sidebar__user">
-            {profile?.full_name || profile?.email}
-            <br />
-            {ROLE_LABELS[role] || role}
+            <span className="sidebar__avatar" aria-hidden="true">{name?.trim().slice(0, 1).toUpperCase()}</span>
+            <span><strong>{name}</strong><small>{ROLE_LABELS[role] || role}</small></span>
           </div>
           <button
             type="button"
             className="btn btn--ghost btn--sm"
             onClick={signOut}
-            style={{ color: "#fff", borderColor: "rgba(255,255,255,0.2)" }}
           >
             Sign out
           </button>
@@ -77,17 +97,17 @@ export default function AdminShell({ profile, children }) {
       </aside>
       <div className="main">
         <header className="topbar">
-          <h1>Central Interior Business Accelerator</h1>
+          <p>Workspace <span aria-hidden="true">/</span> <strong>{activeLink?.label || (pathname.startsWith("/plans/") ? "Imported plan" : "Admin")}</strong></p>
           <a
             className="btn btn--ghost btn--sm"
             href={process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}
             target="_blank"
             rel="noreferrer"
           >
-            View site
+            Public site <WorkspaceIcon name="external" />
           </a>
         </header>
-        <div className="content">{children}</div>
+        <main className="content" id="workspace-main" tabIndex={-1}>{children}</main>
       </div>
     </div>
   );

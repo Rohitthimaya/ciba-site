@@ -1,6 +1,7 @@
 import { requireStaff } from "@/lib/auth";
 import { canWriteContent } from "@/lib/roles";
 import ProgramBoard from "@/components/ProgramBoard";
+import WorkspaceHeading from "@/components/WorkspaceHeading";
 
 export const dynamic = "force-dynamic";
 
@@ -20,15 +21,13 @@ export default async function GeneratorProgramsPage() {
 
   return (
     <>
-      <div className="toolbar">
-        <h2>Programs</h2>
+      <WorkspaceHeading title="Programs" actions={
         <a className="btn btn--ghost btn--sm" href={`${siteUrl}/tru-generator/programs`} target="_blank" rel="noreferrer">
           View programs page
         </a>
-      </div>
-      <p className="hint" style={{ marginTop: 0 }}>
+      }>
         Edit each program. A saved change shows the next time someone opens that page.
-      </p>
+      </WorkspaceHeading>
       {error && <div className="alert alert--error">{error.message}</div>}
       <ProgramBoard initial={content} siteUrl={siteUrl} writable={canWriteContent(profile.role)} />
     </>
