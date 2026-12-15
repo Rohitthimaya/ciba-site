@@ -7,7 +7,7 @@ import Stats from "@/components/Stats";
 import LogoTile from "@/components/LogoTile";
 import SitePhoto from "@/components/SitePhoto";
 import { getPublishedEvents, getPublishedNews, getSiteSettings } from "@/lib/cms";
-import { BUSINESS_MIXER } from "@/lib/cibaLaunch";
+import CibaLaunchAnnouncements from "@/components/CibaLaunchAnnouncements";
 import { getUpcomingEvents } from "@/lib/generatorEvents";
 import { findImage } from "@/lib/serverImages";
 import "./home.css";
@@ -94,6 +94,7 @@ export default async function Home() {
       <Navbar cinematic />
       <main className={`home ${bricolage.variable}`} id="main-content">
         <Hero />
+        <CibaLaunchAnnouncements />
         <Stats />
 
         <section className="home-events" id="events" aria-labelledby="home-events-title">
@@ -126,14 +127,6 @@ export default async function Home() {
               )}
             </div>
           </div>
-          <article className="container home-mixer">
-            <SitePhoto scene="networking" />
-            <div>
-              <h3>{BUSINESS_MIXER.title}</h3>
-              <p><time dateTime={BUSINESS_MIXER.dateTime}>{BUSINESS_MIXER.date}</time><span>{BUSINESS_MIXER.location}</span></p>
-              <a className="home-button" href={BUSINESS_MIXER.path}>View the mixer <Arrow /></a>
-            </div>
-          </article>
         </section>
 
         <section className="home-block home-about" id="about">
