@@ -9,13 +9,13 @@ const PHOTOS = {
   campus: ["/images/generator/tru-campus.webp", 1800, 910, "People walking past a building at Thompson Rivers University", "Thompson Rivers University"],
 };
 
-export default function SitePhoto({ scene, className = "" }) {
+export default function SitePhoto({ scene, className = "", priority = false }) {
   const [src, width, height, alt, caption] = PHOTOS[scene];
   const sizes = width === 500 ? "(max-width: 540px) 92vw, 500px" : "(max-width: 760px) 92vw, (max-width: 1440px) 40vw, 575px";
 
   return (
     <figure className={`site-photo ${className}`} data-scene={scene} data-compact={width === 500 ? "" : undefined}>
-      <Image src={src} width={width} height={height} alt={alt} sizes={sizes} loading="lazy" />
+      <Image src={src} width={width} height={height} alt={alt} sizes={sizes} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} />
       <figcaption>{caption}</figcaption>
     </figure>
   );

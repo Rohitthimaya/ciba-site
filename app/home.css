@@ -230,6 +230,23 @@
 .home-events__board time { font-size: .84rem; font-variant-numeric: tabular-nums; }
 .home-events__board span { font-weight: 500; }
 .home-events__board small { display: block; font-weight: 400; }
+.home-mixer {
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-top: 2rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid var(--stage-rule);
+  border-radius: var(--radius-surface);
+}
+.home-mixer h3 { color: inherit; font-size: clamp(1.65rem, 3.1vw, 2.65rem); line-height: 1.04; text-wrap: balance; }
+.home-mixer p span { display: block; }
+.home-mixer .site-photo figcaption { color: var(--stage-muted); }
+@media (max-width: 620px) {
+  .home-mixer { grid-template-columns: minmax(0, 1fr); }
+  .home-mixer > div { grid-row: 1; }
+}
 .home .home-section-photo { margin-top: 1.4rem; }
 .home .home-partners-photo { margin: 0 0 1.65rem; }
 .home-section-photo figcaption { color: var(--field-muted); }
