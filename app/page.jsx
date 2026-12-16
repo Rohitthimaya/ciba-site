@@ -7,6 +7,7 @@ import Stats from "@/components/Stats";
 import LogoTile from "@/components/LogoTile";
 import SitePhoto from "@/components/SitePhoto";
 import { getPublishedEvents, getPublishedNews, getSiteSettings } from "@/lib/cms";
+import CibaLaunchAnnouncements from "@/components/CibaLaunchAnnouncements";
 import { getUpcomingEvents } from "@/lib/generatorEvents";
 import { findImage } from "@/lib/serverImages";
 import "./home.css";
@@ -93,6 +94,7 @@ export default async function Home() {
       <Navbar cinematic />
       <main className={`home ${bricolage.variable}`} id="main-content">
         <Hero />
+        <CibaLaunchAnnouncements />
         <Stats />
 
         <section className="home-events" id="events" aria-labelledby="home-events-title">

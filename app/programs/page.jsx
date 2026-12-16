@@ -3,6 +3,7 @@ import Image from "next/image";
 import PageIntro from "@/components/PageIntro";
 import SitePhoto from "@/components/SitePhoto";
 import Footer from "@/components/Footer";
+import { MASTER_CLASSES } from "@/lib/cibaLaunch";
 import { findImage } from "@/lib/serverImages";
 
 const CLINICS_CONTACT = "mailto:info@acceleratebusiness.ca?subject=AI%20Workshops%20Fall%20Series";
@@ -69,6 +70,11 @@ export default function ProgramsPage() {
           <div className="container">
             <h2>Find the right support.</h2>
             <div className="program-grid">
+
+              <ProgramCard title={MASTER_CLASSES.title} action="Explore the Master Classes" href={MASTER_CLASSES.path}
+                photo="/images/about.jpg" position="center 58%">
+                <p>{MASTER_CLASSES.lead}</p>
+              </ProgramCard>
 
               <ProgramCard title="TRU Generator Program" action="Explore TRU Generator" href="/tru-generator"
                 photo="/images/generator/tru-campus.webp" position="60% center" logo="tru-generator" partner="TRU Generator">
