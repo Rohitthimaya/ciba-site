@@ -10,6 +10,28 @@ const classes = [
   ["Leading AI Adoption & Change", "Develop a practical 90-day AI adoption plan, including team guidelines, training priorities and ways to measure progress."],
 ];
 
+const MIXER_SPONSORS = [
+  { name: "Paladin Security", image: "paladin-security", width: 600, height: 360, dark: true },
+  { name: "Standard Office Space", image: "standard-office-space", width: 720, height: 216 },
+  { name: "A Groess Underground", image: "a-groess-underground", width: 343, height: 150 },
+];
+
+export function MixerSponsors({ compact = false }) {
+  const Label = compact ? "span" : "h2";
+  return (
+    <div className={compact ? "launch-sponsors launch-sponsors--compact" : "launch-sponsors"}>
+      <Label className="launch-sponsors__label">{compact ? "Sponsored by" : "Thank you to our event sponsors"}</Label>
+      <ul className="launch-sponsors__tiles" role="list">
+        {MIXER_SPONSORS.map(({ name, image, width, height, dark }) => (
+          <li key={image} className={dark ? "launch-sponsors__tile launch-sponsors__tile--dark" : "launch-sponsors__tile"}>
+            <Image src={`/images/sponsors/${image}.webp`} alt={name} width={width} height={height} unoptimized />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function FundingCredit() {
   return (
     <span className="launch-funding">
@@ -75,7 +97,7 @@ export function LaunchDetails({ entry, related = false }) {
           {master ? "Explore the launch mixer" : "Explore the Master Classes"}
         </a>}
       </section>
-      {!master && <div className="launch-credits"><p>Thank you to our generous event sponsors: Paladin Security, Standard Office Space and A Groess Underground.</p></div>}
+      {!master && <MixerSponsors />}
     </div>
   );
 }

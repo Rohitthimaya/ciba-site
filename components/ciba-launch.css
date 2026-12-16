@@ -170,8 +170,36 @@ html:has(.launch-dialog[open]) { overflow: hidden; }
 .launch-details p { max-width: 66ch; margin: 0; color: var(--field-muted); }
 .launch-class-list { display: grid; gap: .5rem; padding: 0; margin-block: .8rem; list-style: none; }
 .launch-class-list li { padding: .7rem .85rem; border-radius: var(--radius-photo); background: var(--field-ground); }
-.launch-credits { display: grid; gap: .65rem; }
-.launch-credits p { font-size: .88rem; }
+.launch-sponsors { display: grid; gap: .65rem; }
+.launch-sponsors__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.35rem, 1.5vw, .8rem);
+  width: min(100%, 42rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.launch-sponsors__tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.65;
+  padding: clamp(.42rem, 2vw, 1.25rem);
+  border: 1px solid var(--field-rule);
+  border-radius: var(--radius-photo);
+  background: var(--neutral-0);
+  box-shadow: var(--depth-surface);
+}
+.launch-sponsors__tile--dark { background: var(--plum-900); border-color: var(--plum-900); }
+.launch-sponsors__tile img { display: block; width: 100%; height: 100%; max-height: 5rem; object-fit: contain; }
+.launch-sponsors--compact { gap: .32rem; margin-top: .7rem; padding-top: .6rem; border-top: 1px solid var(--field-rule); }
+.launch-sponsors--compact .launch-sponsors__label { color: var(--field-muted); font-size: .72rem; font-weight: 600; }
+.launch-sponsors--compact .launch-sponsors__tiles { max-width: 17rem; }
+.launch-sponsors--compact .launch-sponsors__tile { aspect-ratio: 2.1; padding: .28rem; box-shadow: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .launch-sponsors:not(.launch-sponsors--compact) .launch-sponsors__tile { transition: transform 180ms ease-out; }
+  .launch-sponsors:not(.launch-sponsors--compact) .launch-sponsors__tile:hover { transform: translateY(-3px); }
+}
 .launch-checkout { margin-top: .85rem; }
 .home .launch-checkout h3 { margin: .75rem 0; font: 500 1.65rem/1.1 var(--font-serif); }
 .home .launch-checkout__hint { margin: .6rem 0 0; color: var(--field-muted); font-size: .85rem; }

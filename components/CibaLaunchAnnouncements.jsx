@@ -1,4 +1,4 @@
-import { FundingCredit, LaunchDetails, LaunchFacts, LaunchGallery } from "@/components/CibaLaunchContent";
+import { FundingCredit, LaunchDetails, LaunchFacts, LaunchGallery, MixerSponsors } from "@/components/CibaLaunchContent";
 import LaunchCard from "@/components/LaunchCard";
 import SitePhoto from "@/components/SitePhoto";
 import { BUSINESS_MIXER, MASTER_CLASSES } from "@/lib/cibaLaunch";
@@ -25,6 +25,7 @@ export default function CibaLaunchAnnouncements() {
                 <h3>{entry.title}</h3>
                 <p>{entry.date ? <>{entry.location}<br />{entry.cost}</> : "Build practical tools for everyday business tasks."}</p>
                 <FundingCredit />
+                {entry.kind === BUSINESS_MIXER.kind && <MixerSponsors compact />}
               </div>
             </LaunchCard>
           ))}
